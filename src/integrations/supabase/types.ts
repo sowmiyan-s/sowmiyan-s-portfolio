@@ -22,6 +22,7 @@ export type Database = {
           position: number
           repo_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           github_repo_id: number
@@ -45,6 +46,7 @@ export type Database = {
           id: string
           repo_name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           github_repo_id: number
@@ -63,17 +65,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -82,6 +85,7 @@ export type Database = {
           created_at: string
           voter_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           voter_id: string
@@ -99,6 +103,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -118,7 +123,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_vote_count: { Args: never; Returns: number }
+      get_vote_count: { Args: Record<PropertyKey, never>; Returns: number }
       has_voted: { Args: { _voter_id: string }; Returns: boolean }
     }
     Enums: {
