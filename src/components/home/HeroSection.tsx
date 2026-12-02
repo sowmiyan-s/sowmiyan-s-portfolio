@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   ArrowUpRight, 
@@ -82,7 +81,7 @@ export const HeroSection: React.FC = () => {
   };
 
   return (
-    <section className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 px-4 sm:px-10 lg:px-16 bg-[#FAFAF9] overflow-hidden">
+    <section className="relative w-full pt-24 sm:pt-40 pb-14 sm:pb-28 px-4 sm:px-10 lg:px-16 bg-[#FAFAF9] overflow-hidden">
       {/* Background Decorative Mesh */}
       <div 
         className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[radial-gradient(#18181B_1px,transparent_1px)] [background-size:24px_24px]" 
@@ -119,14 +118,14 @@ export const HeroSection: React.FC = () => {
 
       <div className="w-full max-w-7xl mx-auto relative z-10">
         {/* Main Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           
           {/* Left Column: Name, Title, Bio, Social Links, CTAs */}
           <motion.div
             initial="hidden"
             animate="visible"
             variants={slideLeft}
-            className="lg:col-span-7 flex flex-col gap-6"
+            className="lg:col-span-7 flex flex-col gap-4 sm:gap-6"
           >
             {/* Main Name (Guaranteed in One Line Across All Devices) & Title */}
             <div>
@@ -157,7 +156,7 @@ export const HeroSection: React.FC = () => {
 
             {/* Social Media Dock */}
             <div className="pt-1 w-full">
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full">
+              <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full">
                 {SOCIAL_LINKS.map((social) => {
                   const Icon = social.icon;
                   return (
@@ -166,11 +165,11 @@ export const HeroSection: React.FC = () => {
                       href={social.url}
                       target="_blank"
                       rel="noreferrer"
-                      className={`w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-2 sm:px-3.5 sm:py-2.5 bg-white text-zinc-900 border-2 border-zinc-900 shadow-brutal-sm ${social.hoverBg} transition-all duration-200 active:scale-95 group`}
+                      className={`w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2 py-2 sm:px-3.5 sm:py-2.5 bg-white text-zinc-900 border-2 border-zinc-900 shadow-brutal-sm ${social.hoverBg} transition-all duration-200 active:scale-95 group`}
                       aria-label={social.name}
                     >
-                      <Icon className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" />
-                      <span className="font-sans text-xs font-bold uppercase tracking-wide">
+                      <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform group-hover:scale-110" />
+                      <span className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wide truncate">
                         {social.name}
                       </span>
                     </a>
@@ -179,12 +178,12 @@ export const HeroSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Action Buttons: Clean Neo-Brutalist CTAs */}
-            <div className="pt-2 w-full">
+            {/* Action Buttons: Clean 2x2 Neo-Brutalist CTAs on Mobile */}
+            <div className="pt-1 sm:pt-2 w-full">
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full">
                 <a
                   href="#projects"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-3 sm:py-3.5 bg-red-600 hover:bg-red-700 text-white font-sans text-xs sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all active:scale-95 text-center"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-6 py-3 sm:py-3.5 bg-red-600 hover:bg-red-700 text-white font-sans text-[11px] sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all active:scale-95 text-center whitespace-nowrap"
                 >
                   <span>Explore Projects</span>
                   <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -192,25 +191,17 @@ export const HeroSection: React.FC = () => {
 
                 <a
                   href="#hire-me"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-3 sm:py-3.5 bg-zinc-950 hover:bg-zinc-800 text-white font-sans text-xs sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all active:scale-95 text-center"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-6 py-3 sm:py-3.5 bg-zinc-950 hover:bg-zinc-800 text-white font-sans text-[11px] sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all active:scale-95 text-center whitespace-nowrap"
                 >
                   <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-500 shrink-0" />
                   <span>Hire Me</span>
                 </a>
 
-                <Link
-                  to="/about"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 sm:py-3.5 bg-white hover:bg-stone-100 text-zinc-900 font-sans text-xs sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all text-center"
-                >
-                  <span>Author Profile</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-red-600" />
-                </Link>
-
                 <a
                   href={RESUME_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 sm:py-3.5 bg-white hover:bg-stone-100 text-zinc-900 font-sans text-xs sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all text-center"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-3 sm:py-3.5 bg-white hover:bg-stone-100 text-zinc-900 font-sans text-[11px] sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all text-center whitespace-nowrap"
                 >
                   <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600 shrink-0" />
                   <span>Resume (PDF)</span>
@@ -221,7 +212,7 @@ export const HeroSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-3 sm:py-3.5 bg-white hover:bg-stone-100 text-zinc-900 font-sans text-xs sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer active:scale-95 text-center"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-3 sm:py-3.5 bg-white hover:bg-stone-100 text-zinc-900 font-sans text-[11px] sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer active:scale-95 text-center whitespace-nowrap"
                   title="Copy email to clipboard"
                 >
                   {copied ? (
@@ -247,13 +238,13 @@ export const HeroSection: React.FC = () => {
             variants={slideRight}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[320px] sm:max-w-[370px]">
+            <div className="relative w-full max-w-[260px] sm:max-w-[370px]">
               
-              {/* Floating White Japanese Cloud (Top Left Corner of Frame - Large) */}
+              {/* Floating White Japanese Cloud (Top Left Corner of Frame) */}
               <motion.div 
                 animate={{ y: [-4, 4, -4] }}
                 transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-10 -left-10 sm:-top-12 sm:-left-12 z-20 w-36 sm:w-44 lg:w-48 pointer-events-none select-none filter drop-shadow-[3px_4px_0px_rgba(0,0,0,0.85)]"
+                className="absolute -top-7 -left-7 sm:-top-12 sm:-left-12 z-20 w-28 sm:w-44 lg:w-48 pointer-events-none select-none filter drop-shadow-[3px_4px_0px_rgba(0,0,0,0.85)]"
                 aria-hidden="true"
               >
                 <img
@@ -263,11 +254,11 @@ export const HeroSection: React.FC = () => {
                 />
               </motion.div>
 
-              {/* Floating White Japanese Cloud (Bottom Right Corner of Frame - Large) */}
+              {/* Floating White Japanese Cloud (Bottom Right Corner of Frame) */}
               <motion.div 
                 animate={{ y: [4, -4, 4] }}
                 transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -bottom-10 -right-10 sm:-bottom-12 sm:-right-12 z-20 w-36 sm:w-44 lg:w-48 pointer-events-none select-none filter drop-shadow-[3px_4px_0px_rgba(0,0,0,0.85)]"
+                className="absolute -bottom-7 -right-7 sm:-bottom-12 sm:-right-12 z-20 w-28 sm:w-44 lg:w-48 pointer-events-none select-none filter drop-shadow-[3px_4px_0px_rgba(0,0,0,0.85)]"
                 aria-hidden="true"
               >
                 <img

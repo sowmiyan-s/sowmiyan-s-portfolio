@@ -32,7 +32,7 @@ export const BoundByCodeSection: React.FC = () => {
   return (
     <section 
       id="channel" 
-      className="w-full py-16 sm:py-24 px-4 sm:px-10 lg:px-16 bg-[#040108] text-white border-y-2 border-purple-950/80 relative overflow-hidden"
+      className="w-full py-10 sm:py-24 px-4 sm:px-10 lg:px-16 bg-[#040108] text-white border-y-2 border-purple-950/80 relative overflow-hidden"
     >
       {/* ─── Ambient Violet & Black Lighting Atmosphere ─── */}
       <div 
@@ -80,17 +80,17 @@ export const BoundByCodeSection: React.FC = () => {
         sizeClass="w-36 sm:w-48"
       />
 
-      <div className="w-full max-w-7xl mx-auto relative z-10 flex flex-col gap-12 sm:gap-14">
+      <div className="w-full max-w-7xl mx-auto relative z-10 flex flex-col gap-8 sm:gap-14">
         {/* ─── 00. Section Header: Channel Identity ─── */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={viewportConfig}
           variants={sectionReveal}
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-purple-900/50"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 pb-4 sm:pb-6 border-b border-purple-900/50"
         >
-          <div className="flex items-center gap-4 sm:gap-6">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 group">
+          <div className="flex items-center gap-3.5 sm:gap-6">
+            <div className="relative w-12 h-12 sm:w-20 sm:h-20 shrink-0 group">
               <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-purple-600 via-fuchsia-500 to-purple-400 blur-sm opacity-60 group-hover:opacity-100 transition-opacity" />
               <div className="relative w-full h-full rounded-full border-2 border-purple-400/80 bg-zinc-950 p-1 overflow-hidden shadow-[0_0_25px_rgba(168,85,247,0.4)]">
                 <img
@@ -220,7 +220,7 @@ export const BoundByCodeSection: React.FC = () => {
               </div>
 
               {/* Course Title in Natural Title Case */}
-              <h3 className="text-2xl sm:text-3xl font-heading font-black text-white tracking-tight leading-snug">
+              <h3 className="text-xl sm:text-3xl font-heading font-black text-white tracking-tight leading-snug">
                 Master Generative AI Without the Tech Overload
               </h3>
 

@@ -56,7 +56,7 @@ export const MediumBlogSection: React.FC = () => {
   }, []);
 
   return (
-    <section id="blog" className="w-full py-16 sm:py-24 px-4 sm:px-10 lg:px-16 bg-white relative overflow-hidden">
+    <section id="blog" className="w-full py-10 sm:py-24 px-4 sm:px-10 lg:px-16 bg-white relative overflow-hidden">
       {/* Floating Corner Clouds (Drifting Flight Animation) */}
       <FloatingCornerCloud
         position="top-right"
@@ -78,7 +78,7 @@ export const MediumBlogSection: React.FC = () => {
           whileInView="visible"
           viewport={viewportConfig}
           variants={sectionReveal}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b-2 border-zinc-900"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-10 pb-4 sm:pb-6 border-b-2 border-zinc-900"
         >
           <div>
             <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-zinc-950 leading-none">
@@ -89,24 +89,24 @@ export const MediumBlogSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-stone-100 text-zinc-900 border-2 border-zinc-900 shadow-brutal font-sans text-xs sm:text-sm font-bold uppercase tracking-wider transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 bg-white hover:bg-stone-100 text-zinc-900 border-2 border-zinc-900 shadow-brutal font-sans text-[11px] sm:text-sm font-bold uppercase tracking-wider transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:scale-95 whitespace-nowrap"
             >
-              <span>All {BLOG_POSTS.length} Blog Posts</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0 text-red-600" />
+              <span>All {BLOG_POSTS.length} Posts</span>
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-red-600" />
             </Link>
 
             <a
               href={MEDIUM_PROFILE}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-red-600 hover:bg-zinc-900 text-white border-2 border-zinc-900 shadow-brutal font-sans text-xs sm:text-sm font-bold uppercase tracking-wider transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 bg-red-600 hover:bg-zinc-900 text-white border-2 border-zinc-900 shadow-brutal font-sans text-[11px] sm:text-sm font-bold uppercase tracking-wider transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:scale-95 whitespace-nowrap"
             >
-              <BookOpen className="w-4 h-4 shrink-0" />
-              <span>Read on Medium</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" />
+              <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>Medium</span>
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             </a>
           </div>
         </motion.div>

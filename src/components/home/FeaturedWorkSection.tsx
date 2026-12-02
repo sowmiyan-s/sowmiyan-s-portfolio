@@ -51,7 +51,7 @@ const REAL_PROJECTS: Project[] = [
 
 export const FeaturedWorkSection: React.FC = () => {
   return (
-    <section id="projects" className="w-full py-16 sm:py-24 px-4 sm:px-10 lg:px-16 bg-[#FAFAF9] relative overflow-hidden">
+    <section id="projects" className="w-full py-10 sm:py-24 px-4 sm:px-10 lg:px-16 bg-[#FAFAF9] relative overflow-hidden">
       {/* Decorative Dragon & Cloud Watermarks */}
       <div 
         className="absolute -right-10 top-1/2 -translate-y-1/2 pointer-events-none select-none opacity-[0.05] w-[400px] sm:w-[500px]"
@@ -85,7 +85,7 @@ export const FeaturedWorkSection: React.FC = () => {
           whileInView="visible"
           viewport={viewportConfig}
           variants={sectionReveal}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 pb-6 border-b-2 border-zinc-900"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-10 pb-4 sm:pb-6 border-b-2 border-zinc-900"
         >
           <div>
             <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-zinc-950 leading-none">

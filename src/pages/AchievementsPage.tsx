@@ -219,11 +219,11 @@ export const AchievementsPage: React.FC = () => {
         aria-hidden="true" 
       />
 
-      <main className="relative z-10 pt-32 sm:pt-40 pb-24 px-4 sm:px-10 lg:px-16 w-full flex flex-col gap-14 sm:gap-20">
+      <main className="relative z-10 pt-24 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-10 lg:px-16 w-full flex flex-col gap-10 sm:gap-20">
         
         {/* ─── Hero Section (Clean Title, Metrics on Top Removed) ─── */}
-        <section className="flex flex-col gap-4 border-b-2 border-zinc-900 pb-8">
-          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-heading font-black uppercase tracking-tight text-zinc-950 leading-none">
+        <section className="flex flex-col gap-3 sm:gap-4 border-b-2 border-zinc-900 pb-6 sm:pb-8">
+          <h1 className="text-4xl min-[380px]:text-5xl sm:text-7xl lg:text-8xl font-heading font-black uppercase tracking-tight text-zinc-950 leading-none">
             ACHIEVEMENTS
           </h1>
 
@@ -245,7 +245,7 @@ export const AchievementsPage: React.FC = () => {
 
           <div className="p-4 sm:p-8 bg-white border-2 border-zinc-900 shadow-brutal flex flex-col lg:flex-row gap-8 items-center justify-between">
             {/* Book Cover */}
-            <div className="w-48 sm:w-56 aspect-[1/1.4] bg-stone-100 border-2 border-zinc-900 shadow-brutal shrink-0 overflow-hidden">
+            <div className="w-36 sm:w-56 aspect-[1/1.4] bg-stone-100 border-2 border-zinc-900 shadow-brutal shrink-0 overflow-hidden">
               <img
                 src="/python_ebook_cover.jpg"
                 alt="Python for Beginners Book Cover"

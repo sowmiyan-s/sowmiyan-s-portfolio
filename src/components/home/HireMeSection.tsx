@@ -102,7 +102,7 @@ export const HireMeSection: React.FC = () => {
               <BrutalistStar size={38} color="#FFFFFF" spin />
             </div>
 
-            <h2 className="text-5xl sm:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none drop-shadow-[5px_5px_0px_rgba(220,38,38,0.85)]">
+            <h2 className="text-4xl min-[380px]:text-5xl sm:text-8xl lg:text-9xl font-black uppercase tracking-tight text-white leading-none drop-shadow-[5px_5px_0px_rgba(220,38,38,0.85)]">
               HIRE ME
             </h2>
           </motion.div>
@@ -117,7 +117,7 @@ export const HireMeSection: React.FC = () => {
           {/* Clean Description */}
           <motion.p
             variants={sectionReveal}
-            className="font-sans text-sm sm:text-lg text-zinc-300 leading-relaxed max-w-2xl mb-8 sm:mb-10"
+            className="font-sans text-sm sm:text-lg text-zinc-300 leading-relaxed max-w-2xl mb-6 sm:mb-10"
           >
             AI Systems Engineer &amp; Full-Stack Developer ready to deploy production AI agents, autonomous workflows, and scalable systems. Open to full-time engineering roles anywhere in India with immediate joining.
           </motion.p>

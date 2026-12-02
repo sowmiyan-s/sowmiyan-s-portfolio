@@ -280,8 +280,8 @@ const BlogPage: React.FC = () => {
       <TechNav />
 
       {/* Full-Bleed Editorial Header */}
-      <header className="relative z-10 pt-32 sm:pt-40 w-full border-b-3 border-zinc-900 bg-white overflow-hidden">
-        <div className="w-full px-4 sm:px-10 lg:px-16 pb-10 sm:pb-14 flex flex-col gap-5">
+      <header className="relative z-10 pt-24 sm:pt-40 w-full border-b-3 border-zinc-900 bg-white overflow-hidden">
+        <div className="w-full px-4 sm:px-10 lg:px-16 pb-6 sm:pb-14 flex flex-col gap-3.5 sm:gap-5">
           <h1 className="text-5xl sm:text-7xl lg:text-9xl font-black uppercase tracking-tight text-zinc-950 leading-none">
             BLOG
           </h1>
@@ -312,7 +312,7 @@ const BlogPage: React.FC = () => {
       </header>
 
       {/* Wide Main Content */}
-      <main className="relative z-10 w-full pt-10 sm:pt-14 pb-24 px-4 sm:px-10 lg:px-16 flex flex-col gap-10 sm:gap-12">
+      <main className="relative z-10 w-full pt-6 sm:pt-14 pb-16 sm:pb-24 px-4 sm:px-10 lg:px-16 flex flex-col gap-6 sm:gap-12">
         {/* Search & Live Sync Bar (Categories Removed) */}
         <div className="w-full bg-white border-3 border-zinc-900 shadow-[6px_6px_0px_#18181B] p-4 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-xs font-mono font-bold uppercase tracking-wider text-zinc-700">
@@ -352,7 +352,7 @@ const BlogPage: React.FC = () => {
             <Link
               to={`/blog/${featuredPost.slug}`}
               state={{ post: featuredPost }}
-              className="lg:col-span-7 relative min-h-[260px] sm:min-h-[360px] bg-zinc-950 border-b-3 lg:border-b-0 lg:border-r-3 border-zinc-900 overflow-hidden block"
+              className="lg:col-span-7 relative min-h-[200px] sm:min-h-[360px] bg-zinc-950 border-b-3 lg:border-b-0 lg:border-r-3 border-zinc-900 overflow-hidden block"
             >
               {featuredPost.thumbnail && !featuredPost.thumbnail.includes('og-image.png') ? (
                 <img
@@ -385,7 +385,7 @@ const BlogPage: React.FC = () => {
               </span>
             </Link>
 
-            <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-5 p-4 sm:p-10 flex flex-col justify-between gap-4 sm:gap-6">
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center gap-3 text-xs font-mono font-bold uppercase text-zinc-500">
                   <span className="inline-flex items-center gap-1">
@@ -449,7 +449,7 @@ const BlogPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
             {gridPosts.map((post) => (
               <article
                 key={post.slug}
@@ -493,7 +493,7 @@ const BlogPage: React.FC = () => {
                     )}
                   </Link>
 
-                  <div className="p-5 sm:p-6 flex flex-col gap-2.5">
+                  <div className="p-4 sm:p-6 flex flex-col gap-2 sm:gap-2.5">
                     <div className="flex items-center justify-between text-xs font-mono font-bold text-zinc-500 uppercase">
                       <span>{post.displayDate}</span>
                       <span>{post.readTime}</span>
@@ -511,7 +511,7 @@ const BlogPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-5 sm:p-6 pt-0">
+                <div className="p-4 sm:p-6 pt-0">
                   <div className="pt-4 border-t-2 border-zinc-100 flex items-center justify-between gap-2">
                     <Link
                       to={`/blog/${post.slug}`}

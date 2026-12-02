@@ -103,7 +103,7 @@ export const SkillShowcaseSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="w-full py-14 sm:py-20 px-4 sm:px-10 lg:px-16 bg-[#FAFAF9] text-zinc-900 border-b-2 border-zinc-200 relative overflow-hidden"
+      className="w-full py-10 sm:py-20 px-4 sm:px-10 lg:px-16 bg-[#FAFAF9] text-zinc-900 border-b-2 border-zinc-200 relative overflow-hidden"
     >
       {/* Subtle Background Dot Grid & Samurai Dragon Watermark */}
       <div
@@ -124,7 +124,7 @@ export const SkillShowcaseSection: React.FC = () => {
           whileInView="visible"
           viewport={viewportConfig}
           variants={sectionReveal}
-          className="mb-10 pb-5 border-b-2 border-zinc-900"
+          className="mb-6 sm:mb-10 pb-4 sm:pb-5 border-b-2 border-zinc-900"
         >
           <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-zinc-950 leading-none">
             SKILLS
@@ -140,20 +140,20 @@ export const SkillShowcaseSection: React.FC = () => {
           whileInView="visible"
           viewport={viewportConfig}
           variants={staggerContainer}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-7 sm:gap-10"
         >
           {SKILL_GROUPS.map((group) => (
             <motion.div
               key={group.label}
               variants={sectionReveal}
-              className="flex flex-col"
+              className="flex flex-col min-w-0"
             >
               {/* Column Top Accent & Heading */}
-              <div className="pb-3 mb-2 border-b-2 border-zinc-900 flex items-baseline gap-2">
-                <span className="font-heading font-black text-base sm:text-lg text-red-600 leading-none">
+              <div className="pb-2.5 sm:pb-3 mb-1.5 sm:mb-2 border-b-2 border-zinc-900 flex items-baseline gap-1.5 sm:gap-2">
+                <span className="font-heading font-black text-sm sm:text-lg text-red-600 leading-none shrink-0">
                   {group.num}
                 </span>
-                <h3 className="font-heading font-black text-xs sm:text-sm uppercase tracking-wider text-zinc-950 leading-snug">
+                <h3 className="font-heading font-black text-[11px] sm:text-sm uppercase tracking-wide sm:tracking-wider text-zinc-950 leading-tight truncate">
                   {group.label}
                 </h3>
               </div>
@@ -166,15 +166,15 @@ export const SkillShowcaseSection: React.FC = () => {
                   return (
                     <li
                       key={skill}
-                      className="py-2 sm:py-2.5 flex items-center gap-2.5 group"
+                      className="py-1.5 sm:py-2.5 flex items-center gap-2 sm:gap-2.5 group min-w-0"
                     >
-                      <span className="w-5 h-5 flex items-center justify-center shrink-0">
+                      <span className="w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center shrink-0">
                         {showIcon ? (
                           <img
                             src={iconUrl!}
                             alt=""
                             loading="lazy"
-                            className="w-4 h-4 object-contain group-hover:scale-110 transition-transform"
+                            className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain group-hover:scale-110 transition-transform"
                             onError={() =>
                               setFailedIcons((prev) => ({ ...prev, [skill]: true }))
                             }
@@ -183,7 +183,7 @@ export const SkillShowcaseSection: React.FC = () => {
                           <span className="w-1.5 h-1.5 bg-red-600 rounded-full" />
                         )}
                       </span>
-                      <span className="font-sans text-xs sm:text-sm font-bold text-zinc-800 group-hover:text-red-600 transition-colors">
+                      <span className="font-sans text-xs sm:text-sm font-bold text-zinc-800 group-hover:text-red-600 transition-colors truncate">
                         {skill}
                       </span>
                     </li>

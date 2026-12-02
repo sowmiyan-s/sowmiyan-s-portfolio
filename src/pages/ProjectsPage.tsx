@@ -105,8 +105,8 @@ const ProjectsPage: React.FC = () => {
       <TechNav />
 
       {/* ─── Full-Bleed Editorial Header (No Japanese block) ─── */}
-      <header className="relative z-10 pt-32 sm:pt-40 w-full border-b-3 border-zinc-900 bg-white overflow-hidden">
-        <div className="w-full px-4 sm:px-10 lg:px-16 pb-10 sm:pb-14">
+      <header className="relative z-10 pt-24 sm:pt-40 w-full border-b-3 border-zinc-900 bg-white overflow-hidden">
+        <div className="w-full px-4 sm:px-10 lg:px-16 pb-6 sm:pb-14">
           <motion.div
             initial={{ opacity: 0, x: -80 }}
             animate={{ opacity: 1, x: 0 }}
@@ -132,7 +132,7 @@ const ProjectsPage: React.FC = () => {
       </header>
 
       {/* ─── Content: full-width, clean theming ─── */}
-      <main className="relative z-10 w-full pt-12 sm:pt-16 pb-24 px-4 sm:px-10 lg:px-16 flex flex-col gap-12">
+      <main className="relative z-10 w-full pt-6 sm:pt-16 pb-16 sm:pb-24 px-4 sm:px-10 lg:px-16 flex flex-col gap-8 sm:gap-12">
         {/* Featured Project Slideshow */}
         <motion.section
           initial={{ opacity: 0, y: 40 }}

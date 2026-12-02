@@ -55,7 +55,7 @@ const ProjectSlideshow: React.FC = () => {
             className="grid grid-cols-1 lg:grid-cols-12 min-h-[420px] w-full"
           >
             {/* Left Media Preview */}
-            <div className="lg:col-span-7 relative w-full h-[240px] sm:h-[340px] lg:h-full min-h-[240px] bg-zinc-950 overflow-hidden flex items-center justify-center border-b lg:border-b-0 lg:border-r-3 border-zinc-900 group">
+            <div className="lg:col-span-7 relative w-full h-[200px] sm:h-[340px] lg:h-full min-h-[200px] bg-zinc-950 overflow-hidden flex items-center justify-center border-b lg:border-b-0 lg:border-r-3 border-zinc-900 group">
               {current.image && !imgError && !current.image.includes('og-image.png') ? (
                 <img
                   src={current.image}
@@ -92,7 +92,7 @@ const ProjectSlideshow: React.FC = () => {
             </div>
 
             {/* Right Details Panel */}
-            <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between gap-6 bg-white">
+            <div className="lg:col-span-5 p-4 sm:p-10 flex flex-col justify-between gap-4 sm:gap-6 bg-white">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between border-b-2 border-zinc-900 pb-3">
                   <span className="text-xs font-sans font-bold text-red-600 uppercase tracking-wider flex items-center gap-1.5">
@@ -104,7 +104,7 @@ const ProjectSlideshow: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="text-3xl sm:text-4xl font-heading font-black text-zinc-950 uppercase tracking-tight leading-none mt-1">
+                <h3 className="text-2xl sm:text-4xl font-heading font-black text-zinc-950 uppercase tracking-tight leading-none mt-1">
                   <Link to={`/project/${current.id}`} className="hover:text-red-600 transition-colors">
                     {current.title}
                   </Link>
