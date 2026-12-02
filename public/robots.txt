@@ -19,7 +19,13 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
 User-agent: DuckDuckBot
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 User-agent: Yandex
@@ -28,11 +34,17 @@ Allow: /
 User-agent: Baiduspider
 Allow: /
 
-# AI Crawlers & LLMs
+# AI Search & Answer Engine Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-Web
@@ -42,6 +54,9 @@ User-agent: anthropic-ai
 Allow: /
 
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Google-Extended
@@ -54,4 +69,3 @@ User-agent: Cohere-ai
 Allow: /
 
 Sitemap: https://www.sowmiyan.me/sitemap.xml
-Host: https://www.sowmiyan.me

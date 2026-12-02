@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   ArrowUpRight, 
@@ -196,6 +197,14 @@ export const HeroSection: React.FC = () => {
                   <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-500 shrink-0" />
                   <span>Hire Me</span>
                 </a>
+
+                <Link
+                  to="/about"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 sm:py-3.5 bg-white hover:bg-stone-100 text-zinc-900 font-sans text-xs sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all text-center"
+                >
+                  <span>Author Profile</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-red-600" />
+                </Link>
 
                 <a
                   href={RESUME_URL}

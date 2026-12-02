@@ -6,7 +6,9 @@ const RESUME_URL = "/resume.pdf";
 
 const navItems = [
     { to: '/', label: 'Home' },
+    { to: '/about', label: 'About' },
     { to: '/projects', label: 'Projects' },
+    { to: '/blog', label: 'Blog' },
     { to: '/achievements', label: 'Achievements' },
     { to: '/contact', label: 'Contact' },
 ];
@@ -23,14 +25,14 @@ const TechNav: React.FC = () => {
     return (
         <nav className="fixed top-0 left-0 w-full z-50 px-4 sm:px-6 py-3 sm:py-4 flex justify-center pointer-events-none">
             {/* Desktop Navbar: Neo Brutal Floating Pill */}
-            <div className="hidden md:flex max-w-2xl w-full pointer-events-auto items-center justify-between px-6 py-2.5 bg-white border-2 border-zinc-900 shadow-brutal">
+            <div className="hidden md:flex max-w-3xl w-full pointer-events-auto items-center justify-between px-6 py-2.5 bg-white border-2 border-zinc-900 shadow-brutal">
                 {/* Brand / Logo */}
                 <Link to="/" className="text-xs font-mono font-black tracking-widest text-zinc-900 hover:text-red-600 uppercase transition-colors">
                     SOWMIYAN S
                 </Link>
 
                 {/* Center Navigation Links */}
-                <div className="flex items-center gap-6 text-xs font-mono font-bold uppercase tracking-wider">
+                <div className="flex items-center gap-5 text-xs font-mono font-bold uppercase tracking-wider">
                     {navItems.map(item => (
                         <Link
                             key={item.to}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TOP_FEATURED_PROJECTS, ProjectItem } from '@/data/projectsData';
 import { Github, ArrowUpRight, ExternalLink, Sparkles } from 'lucide-react';
@@ -100,7 +101,9 @@ const ProjectSlideshow: React.FC = () => {
                 </div>
 
                 <h3 className="text-3xl sm:text-4xl font-heading font-black text-zinc-950 uppercase tracking-tight leading-none mt-1">
-                  {current.title}
+                  <Link to={`/project/${current.id}`} className="hover:text-red-600 transition-colors">
+                    {current.title}
+                  </Link>
                 </h3>
 
                 <p className="text-xs sm:text-sm font-sans font-bold text-red-600 uppercase tracking-wide">
@@ -126,16 +129,23 @@ const ProjectSlideshow: React.FC = () => {
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-5 border-t-2 border-zinc-200">
+                <Link
+                  to={`/project/${current.id}`}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-sans font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] transition-all hover:translate-x-0.5 hover:translate-y-0.5"
+                >
+                  <span>Case Study</span>
+                  <ArrowUpRight size={14} />
+                </Link>
+
                 {current.githubUrl && (
                   <a
                     href={current.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-sans font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] transition-all hover:translate-x-0.5 hover:translate-y-0.5"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 bg-zinc-950 hover:bg-zinc-800 text-white text-xs sm:text-sm font-sans font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] transition-all"
                   >
                     <Github size={16} />
-                    <span>GitHub Repo</span>
-                    <ArrowUpRight size={14} />
+                    <span>GitHub</span>
                   </a>
                 )}
 
@@ -144,10 +154,10 @@ const ProjectSlideshow: React.FC = () => {
                     href={current.demoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-zinc-950 hover:bg-zinc-800 text-white border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] text-xs sm:text-sm font-sans font-bold uppercase tracking-wider transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 bg-white hover:bg-stone-100 text-zinc-950 border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] text-xs sm:text-sm font-sans font-bold uppercase tracking-wider transition-all"
                   >
                     <ExternalLink size={15} />
-                    <span>Live Demo</span>
+                    <span>{current.demoLabel || 'Demo'}</span>
                   </a>
                 )}
 

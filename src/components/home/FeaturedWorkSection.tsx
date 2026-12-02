@@ -142,7 +142,9 @@ export const FeaturedWorkSection: React.FC = () => {
 
                 {/* Title */}
                 <h3 className="font-heading font-black text-xl sm:text-2xl uppercase tracking-tight text-zinc-950 group-hover:text-red-600 transition-colors mb-1.5 sm:mb-2">
-                  {proj.title}
+                  <Link to={`/project/${proj.id}`} className="hover:underline">
+                    {proj.title}
+                  </Link>
                 </h3>
 
                 {/* Description */}
@@ -164,16 +166,23 @@ export const FeaturedWorkSection: React.FC = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-3 sm:pt-4 border-t-2 border-zinc-900 flex items-center gap-2">
+              <div className="pt-3 sm:pt-4 border-t-2 border-zinc-900 flex items-center gap-2 flex-wrap">
+                <Link
+                  to={`/project/${proj.id}`}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-2.5 bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-center"
+                >
+                  <span>Case Study</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </Link>
+
                 <a
                   href={proj.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white font-sans text-xs font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-center"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white font-sans text-xs font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-center"
                 >
                   <Github className="w-3.5 h-3.5 shrink-0" />
                   <span>GitHub</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                 </a>
 
                 {proj.demo && (
@@ -181,7 +190,7 @@ export const FeaturedWorkSection: React.FC = () => {
                     href={proj.demo}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-2.5 bg-red-600 hover:bg-red-700 text-white font-sans text-xs font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-center"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-2.5 bg-white hover:bg-stone-100 text-zinc-950 font-sans text-xs font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-center"
                   >
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                     <span>{proj.demoLabel || 'Demo'}</span>

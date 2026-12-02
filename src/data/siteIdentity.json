@@ -1,0 +1,169 @@
+{
+  "name": "Sowmiyan S",
+  "alternateName": ["sowmiyan-s", "Sowmiyan S AI", "Sowmiyan"],
+  "primaryRole": "AI Engineer",
+  "fullTitle": "AI Engineer & Full-Stack Systems Developer",
+  "organization": {
+    "name": "Bound By Code",
+    "role": "Founder & Technical Educator",
+    "youtubeUrl": "https://youtube.com/@bound-by-code",
+    "instagramUrl": "https://instagram.com/bound_by_code",
+    "udemyUrl": "https://www.udemy.com/course/master-generative-ai-without-the-tech-overload/"
+  },
+  "email": "sowmiyan.s.dev@gmail.com",
+  "whatsappUrl": "https://wa.me/919042561295",
+  "website": "https://www.sowmiyan.me",
+  "resumeUrl": "https://www.sowmiyan.me/resume.pdf",
+  "image": "https://www.sowmiyan.me/images/sowmiyan.jpg",
+  "ogImage": "https://www.sowmiyan.me/og-image.png",
+  "location": {
+    "streetAddress": "Kandampalayam",
+    "locality": "Tiruchengode",
+    "region": "Namakkal, Tamil Nadu",
+    "postalCode": "637203",
+    "country": "India",
+    "countryCode": "IN",
+    "display": "Tamil Nadu, India",
+    "availability": "Available across India (On-Site, Hybrid & Remote)"
+  },
+  "education": {
+    "degree": "Bachelor of Technology (B.Tech) in Artificial Intelligence & Data Science",
+    "institution": "VSB College of Engineering Technical Campus",
+    "shortInstitution": "VSBCETC",
+    "affiliation": "Anna University Affiliated · AICTE Approved",
+    "campusLocation": "Coimbatore, Tamil Nadu, India",
+    "url": "https://www.vsbcetc.com/"
+  },
+  "specializations": [
+    {
+      "name": "Generative AI",
+      "slug": "generative-ai",
+      "summary": "Production generative AI applications, structured outputs, prompt architectures, and developer workflows."
+    },
+    {
+      "name": "Agentic AI",
+      "slug": "agentic-ai",
+      "summary": "Goal-directed autonomous systems using iterative reasoning, tool invocation, memory, and guardrails."
+    },
+    {
+      "name": "Multi-Agent Systems",
+      "slug": "multi-agent-systems",
+      "summary": "Role-specialized agent orchestration with CrewAI, LangGraph, LiteLLM, and Model Context Protocol (MCP)."
+    },
+    {
+      "name": "Retrieval-Augmented Generation",
+      "slug": "retrieval-augmented-generation",
+      "summary": "Privacy-preserving offline RAG pipelines using FAISS vector indexing, local embeddings, and PII safeguards."
+    },
+    {
+      "name": "LLM Engineering",
+      "slug": "llm-engineering",
+      "summary": "Local LLM deployment, quantization, context engineering, inference optimization, and evaluation."
+    },
+    {
+      "name": "Edge AI",
+      "slug": "edge-ai",
+      "summary": "On-device inference for Jetson and Android hardware balancing latency, memory footprint, and accuracy."
+    },
+    {
+      "name": "Computer Vision",
+      "slug": "computer-vision",
+      "summary": "Real-time object detection and multi-object tracking using YOLOv8, ByteTrack, and OpenCV."
+    }
+  ],
+  "coreStack": [
+    "Python",
+    "TypeScript",
+    "React",
+    "FastAPI",
+    "CrewAI",
+    "LangChain",
+    "LangGraph",
+    "FAISS",
+    "Ollama",
+    "YOLOv8",
+    "OpenCV",
+    "PyTorch",
+    "PostgreSQL",
+    "Supabase",
+    "Docker",
+    "AWS"
+  ],
+  "sameAs": [
+    "https://github.com/sowmiyan-s",
+    "https://linkedin.com/in/sowmiyan-s",
+    "https://medium.com/@sowmiyan_s_",
+    "https://youtube.com/@bound-by-code",
+    "https://x.com/sowmiyan_s",
+    "https://leetcode.com/u/sowmiyan-s/",
+    "https://instagram.com/sowmiyan.s_",
+    "https://instagram.com/bound_by_code",
+    "https://www.udemy.com/course/master-generative-ai-without-the-tech-overload/",
+    "https://pypi.org/project/guard-rag/",
+    "https://www.npmjs.com/package/crewlyze",
+    "https://www.amazon.in/Python-Beginners-Complete-guide-CheetSheet-ebook/dp/B0DJFNG36Y"
+  ],
+  "publications": [
+    {
+      "type": "Book",
+      "title": "Python for Beginners: Complete Guide & CheatSheet",
+      "publisher": "Amazon Kindle Direct Publishing",
+      "identifier": "ASIN: B0DJFNG36Y",
+      "year": "2024",
+      "url": "https://www.amazon.in/Python-Beginners-Complete-guide-CheetSheet-ebook/dp/B0DJFNG36Y",
+      "summary": "Practical Python engineering guide covering 50+ programs, 50+ packages, and 50+ technical interview questions."
+    },
+    {
+      "type": "Patent",
+      "title": "Smart Waste Monitoring & Collection Protocol",
+      "publisher": "Indian Patent Office",
+      "identifier": "Filed · 2025",
+      "year": "2025",
+      "url": "https://ipindiaservices.gov.in/publicsearch",
+      "summary": "Automated IoT waste monitoring framework combining real-time fill-level sensing with dynamic municipal dispatch routing."
+    },
+    {
+      "type": "Journal",
+      "title": "Cyber Threat Analysis & Mitigation Vectors",
+      "publisher": "International Journal of Creative Research Thoughts (IJCRT)",
+      "identifier": "ISSN: 2320-2882",
+      "year": "2024",
+      "url": "https://ijcrt.org/",
+      "summary": "Peer-reviewed paper examining network breach heuristics, intrusion detection protocols, and defense architectures."
+    }
+  ],
+  "articles": [
+    {
+      "title": "The AI That Plans, Acts, and Learns — Without You Clicking a Button",
+      "pubDate": "2026-09-16",
+      "displayDate": "Sep 16, 2026",
+      "url": "https://blog.venturemagazine.net/the-ai-that-plans-acts-and-learns-without-you-clicking-a-button-a055fae796c0",
+      "summary": "Demystifying agentic AI from first principles: ReAct loops, multi-agent architecture, memory tiers, and autonomous task execution.",
+      "categories": ["AI AGENTS", "LLM"]
+    },
+    {
+      "title": "Hermes Agent: The AI That Doesn’t Just Chat — It Thinks, Learns, and Takes Action",
+      "pubDate": "2026-07-27",
+      "displayDate": "Jul 27, 2026",
+      "url": "https://blog.venturemagazine.net/hermes-agent-the-ai-that-doesnt-just-chat-it-thinks-learns-and-takes-action-ebf00a425a5e",
+      "summary": "Exploring persistent memory, autonomous reasoning, tool invocation, and real-world execution in Hermes Agent.",
+      "categories": ["LLM", "AI TOOLS"]
+    },
+    {
+      "title": "The Top 10 LLM Models (May 2026)",
+      "pubDate": "2026-05-08",
+      "displayDate": "May 8, 2026",
+      "url": "https://blog.venturemagazine.net/the-top-10-llm-models-may-2026-e811735d2ae9",
+      "summary": "Comparison of frontier foundation models, reasoning architectures, and practical coding evaluations.",
+      "categories": ["LLM", "AI BENCHMARKS"]
+    },
+    {
+      "title": "From Prompt to Production: Building a Website without Credit Limits using AI, GitHub, and Netlify",
+      "pubDate": "2026-03-16",
+      "displayDate": "Mar 16, 2026",
+      "url": "https://blog.venturemagazine.net/from-prompt-to-production-building-a-website-without-credit-limits-using-ai-github-and-netlify-0b7dbc8f7638",
+      "summary": "Engineering workflow for scaffolding, versioning, and deploying web applications with AI, GitHub, and Netlify.",
+      "categories": ["AI WORKFLOW", "DEPLOYMENT"]
+    }
+  ]
+}

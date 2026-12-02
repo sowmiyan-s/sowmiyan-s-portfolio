@@ -4,9 +4,11 @@ import TechNav from '@/components/layout/TechNav';
 import Footer from '@/components/layout/Footer';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import ProjectSlideshow from '@/components/sections/ProjectSlideshow';
-import SEOKeywords from '@/components/common/SEOKeywords';
 import SEO from '@/components/common/SEO';
 import { FloatingCornerCloud } from '@/components/common/FloatingCornerCloud';
+import { ALL_PROJECTS } from '@/data/projectsData';
+import { SITE_IDENTITY } from '@/data/siteKnowledge';
+import { buildBreadcrumbSchema, buildPersonSchema } from '@/lib/schema';
 
 const headerEase = [0.22, 1, 0.36, 1] as const;
 
@@ -31,11 +33,44 @@ const ProjectsPage: React.FC = () => {
       className="relative min-h-screen bg-[#FAFAF9] text-zinc-900 selection:bg-red-600 selection:text-white font-sans overflow-x-hidden"
     >
       <SEO
-        title="Technical Projects & Software Systems — Sowmiyan S"
-        description="Explore projects, applications, and systems built over the past 4 years by Sowmiyan S."
-        canonical="https://www.sowmiyan.me/projects"
+        title={`Technical Projects & AI Systems — ${SITE_IDENTITY.name}`}
+        description={`Explore ${ALL_PROJECTS.length} open-source AI, multi-agent, offline RAG, edge computer vision, and full-stack software systems built by ${SITE_IDENTITY.name}.`}
+        canonical={`${SITE_IDENTITY.website}/projects`}
+        keywords={[
+          'AI Projects Portfolio',
+          'CrewLyze',
+          'GUARD-RAG',
+          'PPE Detection YOLOv8',
+          'Thinai On-Device AI',
+          'Sowmiyan S Projects',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildPersonSchema(),
+            {
+              '@type': 'CollectionPage',
+              '@id': `${SITE_IDENTITY.website}/projects#collection`,
+              url: `${SITE_IDENTITY.website}/projects`,
+              name: `Technical Projects & Software Systems — ${SITE_IDENTITY.name}`,
+              author: { '@id': `${SITE_IDENTITY.website}/#person` },
+              mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: ALL_PROJECTS.map((proj, idx) => ({
+                  '@type': 'ListItem',
+                  position: idx + 1,
+                  name: proj.title,
+                  url: `${SITE_IDENTITY.website}/project/${proj.id}`,
+                })),
+              },
+            },
+            buildBreadcrumbSchema([
+              { name: 'Home', url: `${SITE_IDENTITY.website}/` },
+              { name: 'Projects', url: `${SITE_IDENTITY.website}/projects` },
+            ]),
+          ],
+        }}
       />
-      <SEOKeywords />
 
       {/* ─── Decorative Layer ─── */}
       <motion.div

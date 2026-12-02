@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast';
 import TechNav from '@/components/layout/TechNav';
 import Footer from '@/components/layout/Footer';
 import CyberBackground from '@/components/effects/CyberBackground';
+import SEO from '@/components/common/SEO';
 import PageHero from '@/components/layout/PageHero';
 import UnifiedLoader from '@/components/common/UnifiedLoader';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -283,6 +284,11 @@ const Admin = () => {
     if (!authed) {
         return (
             <div className="relative min-h-screen bg-black text-white overflow-hidden">
+                <SEO
+                    title="Admin — Sowmiyan S"
+                    description="Portfolio admin controls."
+                    robots="noindex, nofollow"
+                />
                 <CyberBackground />
                 <div className="relative z-10 min-h-screen flex items-center justify-center p-6">
                     <motion.form
@@ -350,6 +356,11 @@ const Admin = () => {
 
     return (
         <div className="relative min-h-screen bg-black text-white overflow-x-hidden">
+            <SEO
+                title="Admin — Sowmiyan S"
+                description="Portfolio admin controls."
+                robots="noindex, nofollow"
+            />
             <CyberBackground />
             <TechNav />
 

@@ -1,0 +1,1150 @@
+{
+  "sourceFeed": "https://medium.com/feed/@sowmiyan_s_",
+  "syncedAt": "2026-12-02",
+  "posts": [
+    {
+      "slug": "guard-rag-building-a-privacy-first-fully-offline-ai-document-intelligence-system",
+      "guid": "https://medium.com/p/387e6d9c97f7",
+      "title": "GUARD-RAG: Building a Privacy-First, Fully Offline AI Document Intelligence System",
+      "author": "Sowmiyan S",
+      "pubDate": "2026-11-19",
+      "updatedDate": "2026-11-19",
+      "displayDate": "Nov 19, 2026",
+      "readTime": "12 min read",
+      "wordCount": 2615,
+      "mediumUrl": "https://blog.venturemagazine.net/guard-rag-building-a-privacy-first-fully-offline-ai-document-intelligence-system-387e6d9c97f7",
+      "thumbnail": "https://cdn-images-1.medium.com/max/1024/1*zYj2g9nDtmxOrRDWvbaziA.png",
+      "categories": [
+        "PRIVACY",
+        "OPEN SOURCE",
+        "RAGS",
+        "ARTIFICIAL INTELLIGENCE",
+        "GENERATIVE AI TOOLS"
+      ],
+      "excerpt": "Artificial Intelligence is changing how we interact with information. Today, we can upload a PDF, ask questions, summarize reports, extract important information, and receive answers within seconds.",
+      "headings": [
+        {
+          "id": "what-if-you-could-build-a-chatgpt-like-document-assistant-that-understands-your-private-documents-without-sending-your-data-to-the-cloud",
+          "text": "What if you could build a ChatGPT-like document assistant that understands your private documents without sending your data to the cloud?",
+          "level": 3
+        },
+        {
+          "id": "1-the-problem-ai-needs-context-but-privacy-matters",
+          "text": "1. The Problem: AI Needs Context, but Privacy Matters",
+          "level": 3
+        },
+        {
+          "id": "2-introducing-guard-rag",
+          "text": "2. Introducing GUARD-RAG",
+          "level": 3
+        },
+        {
+          "id": "3-understanding-the-architecture",
+          "text": "3. Understanding the Architecture",
+          "level": 3
+        },
+        {
+          "id": "a-document-ingestion-pipeline",
+          "text": "A. Document Ingestion Pipeline",
+          "level": 3
+        },
+        {
+          "id": "b-retrieval-and-generation-pipeline",
+          "text": "B. Retrieval and Generation Pipeline",
+          "level": 3
+        },
+        {
+          "id": "c-persistence-and-auditing",
+          "text": "C. Persistence and Auditing",
+          "level": 3
+        },
+        {
+          "id": "4-the-four-tier-security-model",
+          "text": "4. The Four-Tier Security Model",
+          "level": 3
+        },
+        {
+          "id": "tier-1-public",
+          "text": "Tier 1: PUBLIC",
+          "level": 3
+        },
+        {
+          "id": "tier-2-internal",
+          "text": "Tier 2: INTERNAL",
+          "level": 3
+        },
+        {
+          "id": "tier-3-confidential",
+          "text": "Tier 3: CONFIDENTIAL",
+          "level": 3
+        },
+        {
+          "id": "tier-4-restricted",
+          "text": "Tier 4: RESTRICTED",
+          "level": 3
+        },
+        {
+          "id": "5-why-i-chose-this-technology-stack",
+          "text": "5. Why I Chose This Technology Stack",
+          "level": 3
+        },
+        {
+          "id": "why-fastembed-instead-of-relying-entirely-on-pytorch",
+          "text": "Why FastEmbed instead of relying entirely on PyTorch?",
+          "level": 3
+        },
+        {
+          "id": "why-ollama",
+          "text": "Why Ollama?",
+          "level": 3
+        },
+        {
+          "id": "why-fastapi-and-server-sent-events",
+          "text": "Why FastAPI and Server-Sent Events?",
+          "level": 3
+        },
+        {
+          "id": "why-vanilla-javascript",
+          "text": "Why Vanilla JavaScript?",
+          "level": 3
+        },
+        {
+          "id": "6-multi-device-lan-collaboration",
+          "text": "6. Multi-Device LAN Collaboration",
+          "level": 3
+        },
+        {
+          "id": "7-more-than-a-chatbot-cli-and-python-sdk",
+          "text": "7. More Than a Chatbot: CLI and Python SDK",
+          "level": 3
+        },
+        {
+          "id": "command-line-interface",
+          "text": "Command-Line Interface",
+          "level": 3
+        },
+        {
+          "id": "python-sdk",
+          "text": "Python SDK",
+          "level": 3
+        },
+        {
+          "id": "8-performance-and-benchmarking",
+          "text": "8. Performance and Benchmarking",
+          "level": 3
+        },
+        {
+          "id": "9-installation-try-guard-rag-yourself",
+          "text": "9. Installation: Try GUARD-RAG Yourself",
+          "level": 3
+        },
+        {
+          "id": "step-1-install",
+          "text": "Step 1: Install",
+          "level": 3
+        },
+        {
+          "id": "step-2-install-and-configure-ollama",
+          "text": "Step 2: Install and configure Ollama",
+          "level": 3
+        },
+        {
+          "id": "step-3-start-guard-rag",
+          "text": "Step 3: Start GUARD-RAG",
+          "level": 3
+        },
+        {
+          "id": "step-4-open-the-dashboard",
+          "text": "Step 4: Open the dashboard",
+          "level": 3
+        },
+        {
+          "id": "10-testing-and-validation",
+          "text": "10. Testing and Validation",
+          "level": 3
+        },
+        {
+          "id": "11-what-i-learned-while-building-guard-rag",
+          "text": "11. What I Learned While Building GUARD-RAG",
+          "level": 3
+        },
+        {
+          "id": "12-what-s-next",
+          "text": "12. What’s Next?",
+          "level": 3
+        },
+        {
+          "id": "13-final-thoughts",
+          "text": "13. Final Thoughts",
+          "level": 3
+        },
+        {
+          "id": "explore-the-project",
+          "text": "Explore the Project",
+          "level": 3
+        }
+      ],
+      "relatedProjectIds": [
+        "guard-rag",
+        "guardrails-rag-with-endee",
+        "thinai"
+      ],
+      "contentHtml": "<h2 id=\"what-if-you-could-build-a-chatgpt-like-document-assistant-that-understands-your-private-documents-without-sending-your-data-to-the-cloud\">What if you could build a ChatGPT-like document assistant that understands your private documents without sending your data to the cloud?</h2><p><strong>By Sowmiyan S</strong></p><p>Artificial Intelligence is changing how we interact with information. Today, we can upload a PDF, ask questions, summarize reports, extract important information, and receive answers within seconds.</p><p>But there is a question we often overlook:</p><p><strong>What happens to our data after we upload it?</strong></p><p>For personal documents, this might not seem like a major concern. But imagine uploading confidential business reports, financial statements, internal company documents, legal agreements, or healthcare records.</p><p>In many cloud-based AI workflows, documents or their extracted contents are transmitted to external services for processing.</p><p>That made me interested in a different approach.</p><p>Instead of building another AI chatbot that depends on cloud APIs, I wanted to explore how document intelligence could work locally, with privacy and security considered throughout the entire pipeline.</p><p>That idea became <strong>GUARD-RAG</strong>.</p><p>GUARD-RAG is an open-source, Python-based Retrieval-Augmented Generation (RAG) system designed to process documents, retrieve relevant information, and generate AI responses using locally hosted language models.</p><p>The central idea is simple:</p><p><strong>Your documents. Your local AI. Your control.</strong></p><p>GitHub Repository: <a href=\"https://github.com/sowmiyan-s/GUARD-RAG\">https://github.com/sowmiyan-s/GUARD-RAG</a></p><h2 id=\"1-the-problem-ai-needs-context-but-privacy-matters\">1. The Problem: AI Needs Context, but Privacy Matters</h2><p>Large Language Models are powerful, but they have a limitation: they do not automatically know the contents of your private documents.</p><p>Retrieval-Augmented Generation (RAG) helps solve this problem.</p><p>Rather than relying entirely on the model’s pre-trained knowledge, RAG retrieves relevant information from an external knowledge source and provides that information as context to the language model.</p><p>A typical document-based AI workflow looks like this:</p><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*qN_sm9BIhxZPb8sdj_07zA.png\" /></figure><ol><li>Upload a document.</li><li>Extract its text.</li><li>Split the content into smaller chunks.</li><li>Convert those chunks into numerical embeddings.</li><li>Store the embeddings in a vector database.</li><li>Retrieve relevant chunks when a user asks a question.</li><li>Send the retrieved context to an LLM.</li><li>Generate an answer based on the retrieved information.</li></ol><p>This works well, but the architecture raises important questions.</p><ul><li>Where are the documents processed?</li><li>Where are embeddings stored?</li><li>Are prompts sent to external APIs?</li><li>How is sensitive information handled?</li><li>What happens if a document contains malicious instructions?</li><li>Can users verify where an answer came from?</li></ul><p>I wanted GUARD-RAG to address these concerns as part of its architecture rather than treating security as an optional feature.</p><h2 id=\"2-introducing-guard-rag\">2. Introducing GUARD-RAG</h2><p>GUARD-RAG is a privacy-first, offline document intelligence platform built around RAG.</p><p>It combines local LLM inference, document processing, vector search, security guardrails, and a lightweight web interface.</p><p>Unlike a typical cloud-dependent RAG implementation, GUARD-RAG is designed to keep its document ingestion, embedding, retrieval, and inference workflows on local infrastructure.</p><p>Its main capabilities include:</p><ul><li>Local LLM inference through Ollama.</li><li>Fast document embeddings using FastEmbed and ONNX Runtime.</li><li>FAISS and Qdrant vector storage options.</li><li>Four cumulative security tiers.</li><li>Personally Identifiable Information (PII) redaction.</li><li>Prompt injection and jailbreak filtering.</li><li>Source-based document retrieval and citations.</li><li>Real-time response streaming using Server-Sent Events (SSE).</li><li>Multi-device collaboration over a local network.</li><li>Python SDK and command-line interfaces.</li><li>SQLite-based session and security audit logging.</li></ul><p>The goal was not simply to make a chatbot that answers questions from PDFs.</p><p>It was to build a complete document intelligence workflow with privacy-oriented controls at different stages.</p><h2 id=\"3-understanding-the-architecture\">3. Understanding the Architecture</h2><p>One of the most interesting parts of building GUARD-RAG was designing the complete data flow.</p><p>I divided the system into three major areas:</p><ol><li>Document ingestion and sanitization.</li><li>Guarded retrieval and generation.</li><li>Persistence and auditing.</li></ol><h2 id=\"a-document-ingestion-pipeline\">A. Document Ingestion Pipeline</h2><p>Everything begins when a user provides a document.</p><p>GUARD-RAG supports multiple document formats, including:</p><ul><li>PDF</li><li>DOCX and DOC</li><li>TXT and Markdown</li><li>CSV and JSON</li><li>LOG files</li><li>Python source files</li></ul><p>The ingestion pipeline performs several operations.</p><p><strong>Step 1: Document Parsing</strong></p><p>The system extracts text and relevant metadata from uploaded files.</p><p>For example, PDF parsing uses PyPDF, which helps preserve page-level information for later source references.</p><p><strong>Step 2: Document Sanitization</strong></p><p>Documents are untrusted input.</p><p>They may contain hidden instructions, suspicious text, Unicode manipulation, or embedded prompt injection attempts.</p><p>GUARD-RAG includes a sanitization layer that checks for suspicious instruction patterns and certain hidden Unicode characters before indexing.</p><p><strong>Step 3: PII and Secret Redaction</strong></p><p>Sensitive information should not unnecessarily enter the embedding or inference pipeline.</p><p>GUARD-RAG uses context-preserving replacement tokens.</p><p>For example:</p><ul><li>A person’s name can become [PERSON_1].</li><li>An email address can become [EMAIL_1].</li><li>A detected credential can become [KEY_REDACTED].</li></ul><p>This allows the system to retain some structural context while masking detected sensitive values.</p><p><strong>Step 4: Text Chunking</strong></p><p>Large documents are divided into smaller sections.</p><p>GUARD-RAG uses LangChain text splitters to create manageable chunks while preserving useful text boundaries.</p><p>Chunk size and overlap can be configured according to the document and retrieval requirements.</p><p><strong>Step 5: Embedding Generation</strong></p><p>Each chunk is converted into a numerical vector.</p><p>GUARD-RAG uses FastEmbed with the BAAI/bge-small-en-v1.5 embedding model through ONNX Runtime.</p><p>These embeddings represent semantic information and make similarity-based retrieval possible.</p><p><strong>Step 6: Vector Storage</strong></p><p>The generated vectors are stored locally using FAISS by default, with Qdrant available as an alternative backend.</p><p>This completes the ingestion process.</p><h2 id=\"b-retrieval-and-generation-pipeline\">B. Retrieval and Generation Pipeline</h2><p>When a user asks a question, GUARD-RAG follows a different pipeline.</p><ol><li>The user submits a query.</li><li>Input guardrails inspect the request.</li><li>The query is used to retrieve semantically relevant document chunks.</li><li>Retrieved content is assembled with the appropriate context.</li><li>The local LLM generates a response.</li><li>Output checks inspect the generated content.</li><li>The response is streamed back to the user.</li></ol><p>This architecture connects document retrieval with locally hosted language model inference.</p><p>The system also retains source metadata so users can inspect the documents and page references associated with retrieved context.</p><p>The intention is to make answers easier to verify rather than asking users to trust generated text blindly.</p><h2 id=\"c-persistence-and-auditing\">C. Persistence and Auditing</h2><p>GUARD-RAG uses SQLite with Write-Ahead Logging (WAL) mode for session persistence and audit-related records.</p><p>The database maintains information such as sessions, messages, share tokens, and audit events.</p><p>This provides a local record of relevant application activity and supports concurrent reads during active operations.</p><h2 id=\"4-the-four-tier-security-model\">4. The Four-Tier Security Model</h2><p>This is one of the core design ideas behind GUARD-RAG.</p><p>Different documents have different sensitivity levels.</p><p>A public technical guide does not require the same protection as a confidential financial report.</p><p>Instead of applying identical masking rules to every document, I designed four cumulative security tiers.</p><h2 id=\"tier-1-public\">Tier 1: PUBLIC</h2><p>Designed for public documents and general information.</p><p>Includes:</p><ul><li>Baseline prompt injection filtering.</li><li>Jailbreak and DAN-pattern neutralization.</li><li>Document sanitization.</li></ul><p>It does not apply the additional text masking used by higher tiers.</p><h2 id=\"tier-2-internal\">Tier 2: INTERNAL</h2><p>Adds protection for sensitive technical and organizational information.</p><p>Includes:</p><ul><li>All Public protections.</li><li>Credential detection.</li><li>API key masking.</li><li>Bearer token detection.</li><li>Password and database URI protection.</li></ul><h2 id=\"tier-3-confidential\">Tier 3: CONFIDENTIAL</h2><p>Designed for documents containing personally identifiable information.</p><p>Includes:</p><ul><li>All Internal protections.</li><li>Detection and masking of names.</li><li>Email address masking.</li><li>Phone number masking.</li><li>Other supported PII patterns.</li></ul><h2 id=\"tier-4-restricted\">Tier 4: RESTRICTED</h2><p>The highest sensitivity tier.</p><p>Includes:</p><ul><li>All Confidential protections.</li><li>Additional masking for supported medical information.</li><li>Sensitive identifiers.</li><li>Government identification patterns.</li><li>Other configured high-sensitivity information.</li></ul><p>The four tiers are cumulative, meaning higher tiers include the protections of lower tiers.</p><p>This design makes the security configuration more adaptable to different document sensitivity requirements.</p><p><strong>An important distinction:</strong> These guardrails are defensive controls, not a guarantee that every sensitive value or malicious instruction will be detected. Organizations handling regulated information still need appropriate security reviews, operational controls, and compliance assessments.</p><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*P3TiKFfLnJziG5fffTifrw.png\" /></figure><h2 id=\"5-why-i-chose-this-technology-stack\">5. Why I Chose This Technology Stack</h2><p>Choosing technologies was an important part of the project.</p><p>I wanted a stack that could support local inference, efficient retrieval, lightweight deployment, and a maintainable Python architecture.</p><p>Here are the major components.</p><p>TechnologyPurposePythonCore application and backendFastAPIAPI developmentUvicornASGI serverLangChainRAG orchestration and text splittingOllamaLocal LLM inferenceFastEmbedEmbedding generationONNX RuntimeOptimized embedding executionFAISSLocal vector similarity searchQdrantAlternative vector databaseSQLite WALSession persistence and audit recordsVanilla JavaScriptEmbedded web dashboardDockerContainerized deploymentPytestAutomated testing</p><h2 id=\"why-fastembed-instead-of-relying-entirely-on-pytorch\">Why FastEmbed instead of relying entirely on PyTorch?</h2><p>One interesting architectural decision was using FastEmbed with ONNX Runtime.</p><p>Traditional embedding setups can introduce considerable dependency and hardware configuration overhead, especially when PyTorch and CUDA are involved.</p><p>FastEmbed provides a lightweight alternative for CPU-based embedding generation.</p><p>This was particularly useful for GUARD-RAG because the system is intended to work on local machines without requiring a dedicated GPU for embedding generation.</p><h2 id=\"why-ollama\">Why Ollama?</h2><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*YxrNtpNJjTUUKfd0nzG4CQ.png\" /></figure><p>Ollama provides a convenient way to run language models locally.</p><p>GUARD-RAG integrates with Ollama to support models such as:</p><ul><li>Llama 3.1 / Llama 3.3</li><li>DeepSeek-R1</li><li>Gemma 3</li><li>Mistral</li></ul><p>The actual models available depend on the local Ollama installation and hardware resources.</p><p>This also allows the application to separate LLM inference from its main Python web process.</p><h2 id=\"why-fastapi-and-server-sent-events\">Why FastAPI and Server-Sent Events?</h2><p>A document assistant should not make users wait until the entire response has been generated.</p><p>I used FastAPI for the backend and Server-Sent Events for token streaming.</p><p>SSE allows the server to send generated response data progressively over an HTTP connection.</p><p>This creates a more responsive, typewriter-like chat experience without requiring a WebSocket architecture for the primary response stream.</p><h2 id=\"why-vanilla-javascript\">Why Vanilla JavaScript?</h2><p>The dashboard uses Vanilla JavaScript and modern CSS instead of introducing a separate React or Next.js build system.</p><p>This keeps the frontend lightweight and simplifies packaging the application as a Python-based tool.</p><p>The dashboard is served directly through the FastAPI application.</p><h2 id=\"6-multi-device-lan-collaboration\">6. Multi-Device LAN Collaboration</h2><p>Another important feature is local network collaboration.</p><p>I wanted GUARD-RAG to support more than a single-user workflow.</p><p>The system follows a Host Authority Principle.</p><p>The host machine retains administrative control over:</p><ul><li>Document uploads.</li><li>Document indexing.</li><li>Security tier configuration.</li><li>Reasoning profiles.</li><li>Vector database configuration.</li><li>Audit records.</li><li>Share-link management.</li></ul><p>Guest users can access shared document question-answering sessions through a browser.</p><p>Their access is designed to be read-only.</p><p>They can ask questions and view grounded responses without receiving the host’s document upload controls or administrative permissions.</p><p>This provides a way to share locally hosted document intelligence with multiple devices without requiring each guest machine to run its own Python environment or LLM.</p><p>It is particularly interesting for small teams that want to explore shared AI-assisted document access within a controlled local network.</p><h2 id=\"7-more-than-a-chatbot-cli-and-python-sdk\">7. More Than a Chatbot: CLI and Python SDK</h2><p>I also wanted GUARD-RAG to be useful outside its web dashboard.</p><p>That is why the project includes both a command-line interface and a Python SDK.</p><h2 id=\"command-line-interface\">Command-Line Interface</h2><p>After installation, a user can query a document directly from the terminal.</p><p>For example:</p><pre>guard-rag \\<br>  --pdf contracts/NDA.pdf \\<br>  --query &quot;What is the confidentiality duration?&quot; \\<br>  --model llama3.1 \\<br>  --sensitivity Confidential</pre><p>This is useful for automation, scripting, and batch document workflows.</p><h2 id=\"python-sdk\">Python SDK</h2><p>Developers can also integrate GUARD-RAG into their own Python applications.</p><p>A simplified example from the project:</p><pre>from guardrag.rag.core import build_rag_chain<br>db_id, chain = build_rag_chain(<br>    file_paths=[&quot;quarterly_report.pdf&quot;],<br>    model=&quot;llama3.1&quot;,<br>    chunk_size=1000,<br>    chunk_overlap=200,<br>    ollama_host=&quot;http://localhost:11434&quot;,<br>    storage_dir=&quot;.guardrag_storage&quot;,<br>    redact_pii=True,<br>    temperature=0.0<br>)<br>response = chain.invoke({<br>    &quot;input&quot;: &quot;Summarize the major risk factors.&quot;,<br>    &quot;chat_history&quot;: []<br>})<br>print(response[&quot;answer&quot;])<br>for doc in response.get(&quot;context&quot;, []):<br>    print(doc.metadata.get(&quot;source&quot;))<br>    print(doc.metadata.get(&quot;page&quot;))</pre><p>This makes the project useful as a reusable Python component rather than only a standalone chatbot.</p><h2 id=\"8-performance-and-benchmarking\">8. Performance and Benchmarking</h2><p>Performance matters when building local AI systems.</p><p>A privacy-focused application should not become unnecessarily slow or resource-intensive.</p><p>I documented benchmarks using the following hardware configuration:</p><ul><li>Intel Core i7–13700K</li><li>16 cores</li><li>32 GB RAM</li><li>Windows 11 / Ubuntu 22.04</li></ul><p>The repository reports the following results:</p><p>OperationTechnologyReported resultText embeddingFastEmbed ONNX8.2 ms/chunkVector searchFAISS-CPU, 10,000 chunksUnder 1 msTime to first tokenLlama 3.1 8B140 msCPU generationGemma 3 1B24.5 tokens/secGPU generationLlama 3.1 8B + RTX 407072 tokens/sec</p><p>These figures are documented project benchmarks, not universal performance guarantees.</p><p>Actual performance depends on model quantization, document size, hardware, storage, configuration, and workload.</p><p>One takeaway from these measurements is that embedding generation and vector retrieval can be relatively lightweight compared with language model generation.</p><p>That distinction matters when designing local RAG systems.</p><h2 id=\"9-installation-try-guard-rag-yourself\">9. Installation: Try GUARD-RAG Yourself</h2><p>I wanted the installation process to be straightforward for developers.</p><p>GUARD-RAG is available as a Python package.</p><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*Ajb9JA-IO19jNun1VVYFSQ.png\" /></figure><h2 id=\"step-1-install\">Step 1: Install</h2><pre>pip install guard-rag</pre><h2 id=\"step-2-install-and-configure-ollama\">Step 2: Install and configure Ollama</h2><p>Install Ollama from:</p><p><a href=\"https://ollama.com/\">https://ollama.com/</a></p><p>Then download and run a supported model:</p><pre>ollama run llama3.1</pre><p>The first model download requires an internet connection.</p><h2 id=\"step-3-start-guard-rag\">Step 3: Start GUARD-RAG</h2><pre>guard-rag</pre><h2 id=\"step-4-open-the-dashboard\">Step 4: Open the dashboard</h2><p>Navigate to:</p><pre>http://localhost:8000</pre><p>You can now use the web interface to work with your documents.</p><p>For developers interested in the source code:</p><pre>git clone https://github.com/sowmiyan-s/GUARD-RAG.git</pre><pre>cd GUARD-RAG</pre><pre>python -m venv venv</pre><p>Activate the environment:</p><pre># Windows<br>venv\\Scripts\\activate</pre><pre># Linux / macOS<br>source venv/bin/activate</pre><p>Install development dependencies:</p><pre>pip install -e &quot;.[dev]&quot;</pre><p>Run the tests:</p><pre>pytest -q</pre><p><strong>Note:</strong> A fully offline runtime assumes the required Python dependencies, model files, and other assets have already been installed or downloaded. Network isolation and local storage configuration should also be verified for the intended deployment.</p><h2 id=\"10-testing-and-validation\">10. Testing and Validation</h2><p>A system involving private documents and AI-generated responses needs more than a working interface.</p><p>I included automated tests for different parts of the application.</p><p>The repository documents a test suite covering:</p><ul><li>Security guardrails.</li><li>PII redaction.</li><li>Document workflows.</li><li>API endpoints.</li><li>CLI functionality.</li><li>Multi-device LAN sharing.</li></ul><p>The documented test status is 73 passing tests.</p><p>To run the complete test suite:</p><pre>pytest -v</pre><p>To run the security workflow tests:</p><pre>pytest tests/test_workflow.py -v</pre><p>To test multi-device sharing:</p><pre>pytest tests/test_multidevice_sharing.py -v</pre><p>Testing is an ongoing process, particularly for security-sensitive functionality. Passing automated tests is useful evidence of expected behavior, but it is not equivalent to an independent security audit.</p><h2 id=\"11-what-i-learned-while-building-guard-rag\">11. What I Learned While Building GUARD-RAG</h2><p>Building GUARD-RAG helped me understand that developing an AI application involves much more than connecting an LLM to a user interface.</p><p>Some of the most important engineering considerations are outside the actual generation step.</p><p><strong>1. RAG quality starts with document processing.</strong></p><p>Poor extraction, inappropriate chunk boundaries, and missing metadata can affect retrieval quality before an LLM even receives the context.</p><p><strong>2. Privacy needs to be considered throughout the pipeline.</strong></p><p>Protecting only the final response is not enough. Document ingestion, embeddings, prompts, generated tokens, and persistent storage all need attention.</p><p><strong>3. Local AI requires resource-aware engineering.</strong></p><p>Model size, quantization, memory usage, CPU performance, and GPU availability influence the user experience.</p><p><strong>4. Security is a layered process.</strong></p><p>PII redaction, credential masking, input inspection, document sanitization, and output filtering address different risks. No individual control is sufficient by itself.</p><p><strong>5. Developer experience matters.</strong></p><p>A powerful architecture is less useful if developers struggle to install or integrate it. Packaging, documentation, CLI support, and SDK integration are important parts of a complete project.</p><p>These lessons influenced how I approached the overall system design.</p><h2 id=\"12-what-s-next\">12. What’s Next?</h2><p>GUARD-RAG is an evolving project, and there is still room to improve it.</p><p>Some areas I am interested in exploring further include:</p><ul><li>More advanced document parsing and OCR support.</li><li>Improved retrieval strategies and reranking.</li><li>Stronger adversarial document testing.</li><li>Expanded security validation and threat modeling.</li><li>Additional vector database integrations.</li><li>Better observability and performance profiling.</li><li>More flexible local deployment options.</li></ul><p>My long-term goal is to continue developing GUARD-RAG as a practical, extensible foundation for privacy-conscious document intelligence.</p><h2 id=\"13-final-thoughts\">13. Final Thoughts</h2><p>GUARD-RAG started with an important engineering question:</p><p><strong>Can we build useful AI-powered document intelligence without making cloud services a requirement?</strong></p><p>The project explores one answer through local LLM inference, retrieval-augmented generation, optimized embeddings, vector search, layered security controls, and local network collaboration.</p><p>It is an attempt to bring together AI engineering, backend development, information retrieval, and security engineering in one system.</p><p>I believe the future of AI should include more than increasingly powerful models. It should also include better control over where our information goes, how it is processed, and how generated answers can be verified.</p><p>That is the direction I want to keep exploring with GUARD-RAG.</p><h2 id=\"explore-the-project\">Explore the Project</h2><p><strong>GitHub Repository:</strong> <a href=\"https://github.com/sowmiyan-s/GUARD-RAG\">https://github.com/sowmiyan-s/GUARD-RAG</a></p><p><strong>Installation:</strong></p><pre>pip install guard-rag</pre><p><strong>License:</strong> MIT</p><p>If you are interested in local LLMs, Retrieval-Augmented Generation, AI security, or privacy-first AI engineering, feel free to explore the repository, try it out, and contribute.</p><p>Feedback, issues, and contributions are welcome.</p><p><strong>Built by Sowmiyan S.</strong></p>"
+    },
+    {
+      "slug": "the-ai-that-plans-acts-and-learns-without-you-clicking-a-button",
+      "guid": "https://medium.com/p/a055fae796c0",
+      "title": "The AI That Plans, Acts, and Learns — Without You Clicking a Button",
+      "author": "Sowmiyan S",
+      "pubDate": "2026-09-16",
+      "updatedDate": "2026-09-16",
+      "displayDate": "Sep 16, 2026",
+      "readTime": "9 min read",
+      "wordCount": 1762,
+      "mediumUrl": "https://blog.venturemagazine.net/the-ai-that-plans-acts-and-learns-without-you-clicking-a-button-a055fae796c0",
+      "thumbnail": "https://cdn-images-1.medium.com/max/1024/1*wf8w2FYyYl89tyTnQ7kJdA.png",
+      "categories": [
+        "SOFTWARE DEVELOPMENT",
+        "PROMPT ENGINEERING",
+        "MACHINE LEARNING",
+        "AI AGENT",
+        "LLM"
+      ],
+      "excerpt": "Last month, I asked an AI to “research my competitors and draft a positioning doc.”",
+      "headings": [
+        {
+          "id": "wait-what-even-is-an-agent",
+          "text": "Wait — What Even Is an Agent?",
+          "level": 3
+        },
+        {
+          "id": "pillar-1-memory",
+          "text": "Pillar 1 — Memory",
+          "level": 3
+        },
+        {
+          "id": "pillar-2-tool-use",
+          "text": "Pillar 2 — Tool Use",
+          "level": 3
+        },
+        {
+          "id": "pillar-3-goal-setting-and-planning",
+          "text": "Pillar 3 — Goal-Setting and Planning",
+          "level": 3
+        },
+        {
+          "id": "pillar-4-multi-step-reasoning",
+          "text": "Pillar 4 — Multi-Step Reasoning",
+          "level": 3
+        },
+        {
+          "id": "classic-llm-vs-agentic-ai-the-real-differences",
+          "text": "Classic LLM vs. Agentic AI — The Real Differences",
+          "level": 3
+        },
+        {
+          "id": "where-agents-still-fail-be-honest-with-yourself",
+          "text": "Where Agents Still Fail (Be Honest With Yourself)",
+          "level": 3
+        },
+        {
+          "id": "what-to-build-first-a-practical-ladder",
+          "text": "What to Build First — A Practical Ladder",
+          "level": 3
+        },
+        {
+          "id": "the-one-sentence-summary",
+          "text": "The One-Sentence Summary",
+          "level": 3
+        },
+        {
+          "id": "before-you-go",
+          "text": "Before you go",
+          "level": 3
+        }
+      ],
+      "relatedProjectIds": [
+        "crewlyze",
+        "multi-agent-market-researcher",
+        "awesome-claude-skills"
+      ],
+      "contentHtml": "<p>Last month, I asked an AI to <em>“research my competitors and draft a positioning doc.”</em></p><p>Forty seconds later, it handed me a 2,000-word document with live pricing pulled from five websites, competitor G2 reviews summarised, and a draft strategy section.</p><p>I never clicked anything.</p><p>That’s not a chatbot anymore. That’s an <strong>agent.</strong></p><p>And if you’re building software in 2026, understanding what’s happening under the hood — really understanding it — is the difference between riding the wave and drowning in the hype.</p><p>This post demystifies agentic AI from first principles. No buzzwords without explanation. Real code. Real architecture. Real tradeoffs.</p><h2 id=\"wait-what-even-is-an-agent\">Wait — What Even Is an Agent?</h2><p>A classic language model is a one-shot request-response machine.</p><p>You send a prompt, it sends back text. Done. No memory of what just happened, no ability to run code, no way to look things up. It’s a brilliant autocomplete engine locked inside a box.</p><p>An <strong>agent</strong> breaks that box.</p><p>It’s a system where an LLM is placed inside a loop — a loop that gives it tools, memory, and the ability to decide what to do next based on what just happened.</p><p>This is called the <strong>ReAct loop</strong> (Reasoning + Acting), first formalised in a 2022 paper from Google. The model reasons about what it knows, acts by calling a tool, observes the result, and decides whether it’s done or needs to keep going.</p><pre>Goal → Plan → Act → Observe → Repeat (until done)</pre><p>Four capabilities make this possible. Let’s go deep on each one.</p><h2 id=\"pillar-1-memory\">Pillar 1 — Memory</h2><p>The biggest misconception about LLMs: people think they “remember” your previous chats.</p><p><strong>They don’t.</strong></p><p>By default, every call to a model API is stateless. The model has no idea you spoke before. Agentic systems solve this with an explicit memory architecture. There are four distinct kinds:</p><p><strong>1. In-context (Conversation Buffer)</strong><br> Prior messages included in each API call. Simple, limited by the context window (128k–1M tokens). Forget nothing — until you hit the limit.</p><p><strong>2. External (Vector / DB Store)</strong><br> Semantic search over stored docs, emails, notes. The agent retrieves only what’s relevant — scales to millions of records without blowing the context window.</p><p><strong>3. Episodic (Summaries + Journals)</strong><br> The agent writes compressed summaries of past sessions. Cheaper than replaying history, lossy but surprisingly effective for long-running tasks.</p><p><strong>4. Shared (Multi-Agent State)</strong><br> Multiple agents write/read a shared scratchpad or knowledge graph. Enables coordination without a central orchestrator.</p><p>In practice, most production systems combine types 1 and 2: a rolling conversation buffer plus a vector retrieval layer.</p><pre>from langchain.vectorstores import Chroma<br>from langchain.memory import VectorStoreRetrieverMemory<br>from langchain.embeddings import OpenAIEmbeddings</pre><pre># Long-term memory: semantic search over past interactions<br>embedding_model = OpenAIEmbeddings()<br>vectorstore     = Chroma(embedding_function=embedding_model)</pre><pre>memory = VectorStoreRetrieverMemory(<br>    retriever=vectorstore.as_retriever(search_kwargs={&quot;k&quot;: 5}),<br>    memory_key=&quot;history&quot;<br>)</pre><pre># Every time the agent responds, it writes to long-term memory<br>memory.save_context(<br>    {&quot;input&quot;: &quot;Research my competitors&quot;},<br>    {&quot;output&quot;: retrieved_analysis}<br>)</pre><blockquote><em>💡 </em><strong><em>Dev tip:</em></strong><em> Token cost blows up fast when you replay full conversation history. A rolling summary strategy — compress anything older than N turns into a paragraph — can cut costs by 60–80% on long-running tasks with minimal quality loss.</em></blockquote><h2 id=\"pillar-2-tool-use\">Pillar 2 — Tool Use</h2><p>Language models predict text. They can’t browse the web, run Python, query your database, or call your API — <strong>unless you give them tools.</strong></p><p>Tool use (sometimes called “function calling”) works by giving the model a structured description of available tools, then letting it decide when and how to call them. The model outputs a structured JSON payload; your code executes it; the result goes back into the model’s context.</p><pre>{<br>  &quot;type&quot;: &quot;function&quot;,<br>  &quot;function&quot;: {<br>    &quot;name&quot;: &quot;search_web&quot;,<br>    &quot;description&quot;: &quot;Search the web and return ranked results&quot;,<br>    &quot;parameters&quot;: {<br>      &quot;type&quot;: &quot;object&quot;,<br>      &quot;properties&quot;: {<br>        &quot;query&quot;: {<br>          &quot;type&quot;: &quot;string&quot;,<br>          &quot;description&quot;: &quot;Search query&quot;<br>        },<br>        &quot;max_results&quot;: {<br>          &quot;type&quot;: &quot;integer&quot;,<br>          &quot;default&quot;: 5<br>        }<br>      },<br>      &quot;required&quot;: [&quot;query&quot;]<br>    }<br>  }<br>}</pre><p>Common tools in production agentic systems:</p><pre>class AgentToolkit:<br>    tools = {<br>        &quot;web_search&quot;:       SearchTool(),      # Brave / Serper / Tavily<br>        &quot;code_interpreter&quot;: PythonSandbox(),   # E2B or Modal<br>        &quot;read_file&quot;:        FileReader(),      # Local or S3<br>        &quot;send_email&quot;:       GmailClient(),     # OAuth-gated<br>        &quot;query_db&quot;:         PostgresClient(),  # Read-only replica<br>        &quot;call_api&quot;:         HttpClient(),      # With allowlist<br>    }</pre><pre>    def execute(self, name: str, kwargs: dict) -&gt; str:<br>        if name not in self.tools:<br>            raise ValueError(f&quot;Unknown tool: {name}&quot;)<br>        return self.tools[name].run(**kwargs)</pre><blockquote><em>⚠️ </em><strong><em>Security note:</em></strong><em> Never give an agent unrestricted write access. Use a read-only DB replica for queries, sandbox code execution in an isolated environment (E2B, Firecracker), and allowlist every external domain your HTTP tool can reach. Prompt injection via malicious tool results is a real attack vector.</em></blockquote><h2 id=\"pillar-3-goal-setting-and-planning\">Pillar 3 — Goal-Setting and Planning</h2><p>This is where agentic AI starts to feel genuinely different.</p><p>Classic AI responds to prompts. Agentic AI is given an <em>objective</em> and figures out its own plan to achieve it.</p><p>The dominant planning strategy is <strong>chain-of-thought decomposition.</strong> The model breaks the goal into steps, executes them one by one, checks its progress, and revises the plan if something unexpected happens.</p><blockquote>Planning in agentic AI isn’t “write a to-do list and follow it.” It’s continuous replanning under uncertainty — more like a chess engine that re-evaluates after every move than a project manager with a Gantt chart.</blockquote><p>The system prompt pattern that drives this:</p><pre>You are a planning agent. When given a goal:<br>1. Break it into concrete, ordered sub-tasks<br>2. For each sub-task, identify which tool(s) to use<br>3. Execute one sub-task at a time<br>4. After each execution, decide: is the goal met?<br>   - YES → return final answer<br>   - NO  → revise plan and continue</pre><pre>Always output your reasoning before each action.<br>Format: THOUGHT → ACTION → OBSERVATION → REPEAT</pre><p>Three planning approaches are widely used today:</p><ul><li><strong>ReAct (Reasoning + Acting)</strong> — the standard loop above. Best default.</li><li><strong>Tree of Thought</strong> — branches multiple solution paths simultaneously, prunes the worst ones. Higher quality, much higher cost.</li><li><strong>LLM-as-Judge</strong> — one model critiques another’s plan before execution. Great for high-stakes tasks.</li></ul><p>For most production use cases, a well-prompted ReAct loop with good tool descriptions outperforms fancier architectures.</p><h2 id=\"pillar-4-multi-step-reasoning\">Pillar 4 — Multi-Step Reasoning</h2><p>Ask a basic LLM <em>“what’s 17% of 2,847?”</em> and it’ll often hallucinate.</p><p>Give an agent a code interpreter tool and it writes print(2847 * 0.17), runs it, and returns 484.0. Every time.</p><p>This is the power of <strong>grounded reasoning</strong> — using tool results to anchor the model’s conclusions in reality rather than probabilistic guesswork.</p><p>The loop that makes it happen:</p><pre>async def run_agent(goal: str, toolkit: AgentToolkit, max_steps: int = 10):<br>    messages = [<br>        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: SYSTEM_PROMPT},<br>        {&quot;role&quot;: &quot;user&quot;,   &quot;content&quot;: goal}<br>    ]</pre><pre>    for step in range(max_steps):<br>        response = await llm.chat(<br>            messages=messages,<br>            tools=toolkit.schema()<br>        )</pre><pre>        # Model signalled it&#39;s done<br>        if response.finish_reason == &quot;stop&quot;:<br>            return response.content</pre><pre>        # Model wants to call a tool<br>        if response.finish_reason == &quot;tool_calls&quot;:<br>            for call in response.tool_calls:<br>                result = toolkit.execute(call.name, call.arguments)<br>                messages.append({<br>                    &quot;role&quot;: &quot;tool&quot;,<br>                    &quot;tool_call_id&quot;: call.id,<br>                    &quot;content&quot;: result<br>                })</pre><pre>    raise TimeoutError(&quot;Agent did not complete within max_steps&quot;)</pre><p>That loop is the core of GPT-4o with tools, Claude with tool use, Gemini 2.0’s agents, and most of what you see described as “autonomous AI.” The sophistication is in the model, the tools, and the prompting — <strong>not the loop itself.</strong></p><h2 id=\"classic-llm-vs-agentic-ai-the-real-differences\">Classic LLM vs. Agentic AI — The Real Differences</h2><p>Capability Classic LLM Agentic AI Memory across sessions ✗ None ✓ Vector / episodic Access to live data ✗ No ✓ Via tools Multi-step task execution ✗ Single shot ✓ Iterative loop Self-correction on failure ✗ No ✓ Observes and retries Code execution ✗ Text only ✓ Sandboxed interpreter Latency ✓ Low (1 call) ✗ Higher (N calls) Cost ✓ Predictable ✗ Variable by steps</p><h2 id=\"where-agents-still-fail-be-honest-with-yourself\">Where Agents Still Fail (Be Honest With Yourself)</h2><p>Agentic AI is impressive. It’s also brittle in ways classic software never is.</p><p><strong>1. Hallucinated Tool Arguments</strong><br> The model might call query_db(table=&quot;users_2024&quot;) when the table is named user_events. Always validate tool arguments against a schema before execution and return descriptive errors the model can learn from.</p><p><strong>2. Infinite Loops</strong><br> Agents can get stuck retrying a failed action endlessly. Always enforce a max_steps budget — and log every step to understand why the loop ran away.</p><p><strong>3. Lost Context at Scale</strong><br> Even 128k token windows fill up on long tasks. Compress observations (“web search returned 5 results, top result says…”) rather than dumping raw HTML into the context.</p><p><strong>4. Irreversible Actions</strong><br> Once your agent sends an email, deletes a file, or posts a tweet — you can’t undo it. Require human-in-the-loop confirmation for any write action outside of a sandbox.</p><blockquote><em>🔍 </em><strong><em>Observability matters more than anything.</em></strong><em> Production agents need full tracing of every LLM call, every tool invocation, and every observation. LangSmith, Arize, and Weights &amp; Biases all have agent tracing support. Blind agents are debugging nightmares.</em></blockquote><h2 id=\"what-to-build-first-a-practical-ladder\">What to Build First — A Practical Ladder</h2><p><strong>Level 1 — Single-Tool Agent</strong><br> Give a model one tool (web search) and a goal. Build the loop yourself. Understand when the model chooses to search vs. answer from knowledge. This takes two hours and teaches you 80% of what you need.</p><p><strong>Level 2 — Multi-Tool Agent with Memory</strong><br> Add a vector store, a code interpreter, and a file reader. Your agent can now write and run code, remember what it learned, and read documents you give it. Use LangChain, LlamaIndex, or the raw Anthropic/OpenAI tool use API.</p><p><strong>Level 3 — Multi-Agent Systems</strong><br> Separate concerns into specialist agents: one that plans, one that executes web research, one that writes. Use CrewAI or AutoGen to wire them together. Powerful — and complex.</p><p><strong>Level 4 — Production-Grade Agent</strong><br> Add observability, rate limiting, cost budgets, human-in-the-loop checkpoints, sandboxed execution, and retry logic with exponential backoff. Now you have something you’d actually deploy.</p><h2 id=\"the-one-sentence-summary\">The One-Sentence Summary</h2><blockquote><em>An agent is a language model placed inside a loop with memory, tools, and the ability to reason about what to do next — the loop is simple, the power comes from the model, and the danger comes from not knowing when to stop it.</em></blockquote><p>The hype around agentic AI is real, but it’s masking something important: <strong>the fundamentals are not that complicated.</strong></p><p>A dozen lines of Python, a good system prompt, and a handful of well-defined tools will get you 80% of what the expensive agent platforms are selling.</p><p>Understand the four pillars. Build the loop yourself once. Then reach for a framework — but you’ll actually know what it’s doing for you.</p><p><em>If this saved you a rabbit hole, share it with a developer who’s still thinking AI = chatbot.</em></p><h2 id=\"before-you-go\">Before you go</h2><ul><li>Please take a moment to like the post and follow the writer!</li><li>Did you know that over 400,000 developers share what they’re building, learning, and discovering across our platforms every month? Learn how you can contribute <a href=\"https://plainenglish.io/write-for-us\">here</a></li></ul>"
+    },
+    {
+      "slug": "hermes-agent-the-ai-that-doesnt-just-chat-it-thinks-learns-and-takes-action",
+      "guid": "https://medium.com/p/ebf00a425a5e",
+      "title": "Hermes Agent: The AI That Doesn’t Just Chat — It Thinks, Learns, and Takes Action",
+      "author": "Sowmiyan S",
+      "pubDate": "2026-07-27",
+      "updatedDate": "2026-07-27",
+      "displayDate": "Jul 27, 2026",
+      "readTime": "4 min read",
+      "wordCount": 824,
+      "mediumUrl": "https://blog.venturemagazine.net/hermes-agent-the-ai-that-doesnt-just-chat-it-thinks-learns-and-takes-action-ebf00a425a5e",
+      "thumbnail": "https://cdn-images-1.medium.com/max/1024/1*sIhYQcA074Fftr4pLt9rkw.png",
+      "categories": [
+        "LLM",
+        "MACHINE LEARNING",
+        "AI",
+        "VIBE CODING",
+        "AI TOOLS"
+      ],
+      "excerpt": "What if your AI assistant could do more than answer questions?",
+      "headings": [
+        {
+          "id": "imagine-this",
+          "text": "Imagine This…",
+          "level": 3
+        },
+        {
+          "id": "what-is-hermes-agent",
+          "text": "What is Hermes Agent?",
+          "level": 3
+        },
+        {
+          "id": "why-traditional-ai-has-limitations",
+          "text": "Why Traditional AI Has Limitations",
+          "level": 3
+        },
+        {
+          "id": "meet-hermes-agent",
+          "text": "Meet Hermes Agent",
+          "level": 3
+        },
+        {
+          "id": "chatgpt",
+          "text": "ChatGPT",
+          "level": 3
+        },
+        {
+          "id": "hermes-agent",
+          "text": "Hermes Agent",
+          "level": 3
+        },
+        {
+          "id": "the-architecture-behind-hermes",
+          "text": "The Architecture Behind Hermes",
+          "level": 3
+        },
+        {
+          "id": "memory",
+          "text": "🧠 Memory",
+          "level": 3
+        },
+        {
+          "id": "tools",
+          "text": "🛠️ Tools",
+          "level": 3
+        },
+        {
+          "id": "skills",
+          "text": "📚 Skills",
+          "level": 3
+        },
+        {
+          "id": "planner",
+          "text": "🧩 Planner",
+          "level": 3
+        },
+        {
+          "id": "why-hermes-is-different",
+          "text": "Why Hermes Is Different",
+          "level": 3
+        },
+        {
+          "id": "installing-hermes-agent",
+          "text": "Installing Hermes Agent",
+          "level": 3
+        },
+        {
+          "id": "step-1-install-uv",
+          "text": "Step 1 — Install UV",
+          "level": 3
+        },
+        {
+          "id": "windows",
+          "text": "Windows",
+          "level": 3
+        },
+        {
+          "id": "macos-linux",
+          "text": "macOS / Linux",
+          "level": 3
+        },
+        {
+          "id": "step-2-install-hermes-agent",
+          "text": "Step 2 — Install Hermes Agent",
+          "level": 3
+        },
+        {
+          "id": "step-3-configure-hermes",
+          "text": "Step 3 — Configure Hermes",
+          "level": 3
+        },
+        {
+          "id": "step-4-start-your-agent",
+          "text": "Step 4 — Start Your Agent",
+          "level": 3
+        },
+        {
+          "id": "your-first-real-task",
+          "text": "Your First Real Task",
+          "level": 3
+        },
+        {
+          "id": "before-you-go",
+          "text": "Before you go",
+          "level": 3
+        }
+      ],
+      "relatedProjectIds": [
+        "crewlyze",
+        "multi-agent-market-researcher",
+        "awesome-claude-skills"
+      ],
+      "contentHtml": "<blockquote>Discover how Hermes Agent by Nous Research is redefining AI assistants with memory, skills, autonomous reasoning, and real-world task execution.</blockquote><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*sIhYQcA074Fftr4pLt9rkw.png\" /></figure><h2 id=\"imagine-this\">Imagine This…</h2><p>What if your AI assistant could do more than answer questions?</p><p>Imagine saying:</p><blockquote><strong><em>“Research the latest AI frameworks, compare them, write a report, save it as Markdown, and organize everything into folders.”</em></strong></blockquote><p>Developed by <strong>Nous Research</strong>, Hermes Agent represents the next evolution of AI assistants — moving beyond conversational AI into autonomous digital workers capable of planning, remembering, learning, and executing complex tasks.</p><h2 id=\"what-is-hermes-agent\">What is Hermes Agent?</h2><p>Hermes Agent is an <strong>open-source autonomous AI agent framework</strong> created by <strong>Nous Research</strong>.</p><p>Unlike traditional AI chatbots that stop after generating a response, Hermes is designed to continuously work toward completing a goal.</p><p><strong>Hermes can help by:</strong></p><ul><li>Planning the project</li><li>Writing the code</li><li>Creating the folder structure</li><li>Installing dependencies</li><li>Fixing errors</li><li>Running the application</li><li>Remembering previous progress</li></ul><h2 id=\"why-traditional-ai-has-limitations\">Why Traditional AI Has Limitations</h2><p>Today’s popular AI models are incredibly capable.</p><p><strong>They can:</strong></p><ul><li>Write code</li><li>Generate articles</li><li>Translate languages</li><li>Explain concepts</li><li>Solve programming problems</li></ul><p>But they’re generally limited to a simple interaction model:</p><pre>User Prompt<br>      │<br>      ▼<br>Large Language Model<br>      │<br>      ▼<br>Generated Response</pre><p>This works well for answering questions — but real-world work is rarely completed in a single response.</p><p>For example:</p><blockquote><em>“Find the best laptops under $1000, compare them, create a spreadsheet, and summarize everything in a report.”</em></blockquote><p>A chatbot may recommend laptops.</p><p><strong>But it won’t:</strong></p><ul><li>Browse multiple websites</li><li>Compare specifications automatically</li><li>Organize the results</li><li>Save files locally</li><li>Continue working until the task is finished</li></ul><p>That’s where AI agents come in.</p><h2 id=\"meet-hermes-agent\">Meet Hermes Agent</h2><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*1qiUVtm3CYjVsGLjRKv_qA.png\" /></figure><p>Hermes changes the workflow entirely.</p><p>Instead of responding once, it continuously reasons through the task until it’s complete.</p><pre>User Goal<br>      │<br>      ▼<br>Understand Objective<br>      │<br>      ▼<br>Create Plan<br>      │<br>      ▼<br>Select Appropriate Tool<br>      │<br>      ▼<br>Execute Action<br>      │<br>      ▼<br>Analyze Results<br>      │<br>      ▼<br>Store Memory<br>      │<br>      ▼<br>Repeat Until Goal Is Complete</pre><p>This planning-and-execution loop is what makes Hermes feel much more like working with an intelligent assistant than chatting with a language model.</p><h2 id=\"chatgpt\">ChatGPT</h2><blockquote><em>“Here’s the code.”</em></blockquote><h2 id=\"hermes-agent\">Hermes Agent</h2><blockquote><em>“I wrote the code, installed the packages, fixed two bugs, tested it, documented everything, and saved the project.”</em></blockquote><p>That’s the difference.</p><h2 id=\"the-architecture-behind-hermes\">The Architecture Behind Hermes</h2><p>Hermes isn’t just another wrapper around an LLM.</p><p>It combines multiple intelligent components that work together.</p><pre>                    User<br>                      │<br>                      ▼<br>               Hermes Agent Core<br>                      │<br>      ┌───────────────┼───────────────┐<br>      │               │               │<br>   Memory         Planner         Skills<br>      │               │               │<br>      └───────────────┼───────────────┘<br>                      │<br>              Tool Execution Layer<br>                      │<br> Browser • Python • Terminal • Files • APIs<br>                      │<br>                      ▼<br>             Continuous Learning Loop</pre><p>Each component has a specific responsibility.</p><h2 id=\"memory\">🧠 Memory</h2><p>Stores conversations, preferences, completed tasks, and learned information.</p><h2 id=\"tools\">🛠️ Tools</h2><p>Allow Hermes to interact with the outside world.</p><p>Examples include:</p><ul><li>Browser automation</li><li>File management</li><li>Terminal commands</li><li>Python execution</li><li>APIs</li><li>Local applications</li></ul><h2 id=\"skills\">📚 Skills</h2><p>Hermes can learn reusable workflows.</p><p>Instead of solving the same problem repeatedly, it remembers successful approaches and applies them in future tasks.</p><h2 id=\"planner\">🧩 Planner</h2><p>Breaks complex objectives into smaller executable steps before deciding which tools to use.</p><h2 id=\"why-hermes-is-different\">Why Hermes Is Different</h2><p>Most AI assistants generate text.</p><p>Hermes generates <strong>actions</strong>.</p><p>For example, if you ask:</p><blockquote><strong><em>“Analyze this CSV and create visualizations.”</em></strong></blockquote><p>Hermes may internally:</p><ol><li>Open the dataset</li><li>Inspect the columns</li><li>Detect missing values</li><li>Clean the data</li><li>Generate charts</li><li>Write observations</li><li>Export a report</li></ol><p>All without requiring separate prompts.</p><p>You’re assigning a goal — not managing every individual step.</p><h2 id=\"installing-hermes-agent\">Installing Hermes Agent</h2><p>One of the best things about Hermes is its straightforward installation process.</p><h2 id=\"step-1-install-uv\">Step 1 — Install UV</h2><p>Hermes uses <strong>uv</strong>, a modern Python package manager.</p><h2 id=\"windows\">Windows</h2><pre>powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;</pre><h2 id=\"macos-linux\">macOS / Linux</h2><pre>curl -LsSf https://astral.sh/uv/install.sh | sh</pre><p>Verify the installation:</p><pre>uv --version</pre><h2 id=\"step-2-install-hermes-agent\">Step 2 — Install Hermes Agent</h2><p>Once uv is available, install Hermes with:</p><pre>uv tool install hermes-agent</pre><p>Verify everything is working correctly:</p><pre>hermes --help</pre><p>If successful, you’ll see the Hermes command-line interface along with the available commands.</p><h2 id=\"step-3-configure-hermes\">Step 3 — Configure Hermes</h2><p>Run the setup wizard:</p><pre>hermes setup --portal</pre><p>During setup, you’ll configure:</p><ul><li>Your preferred language model</li><li>API credentials</li><li>Memory backend</li><li>Available tools</li><li>Communication gateways</li></ul><p>After completing the setup, Hermes is ready to use.</p><h2 id=\"step-4-start-your-agent\">Step 4 — Start Your Agent</h2><p>Launch Hermes with:</p><pre>hermes</pre><p>You can now begin interacting with your AI agent using natural language.</p><h2 id=\"your-first-real-task\">Your First Real Task</h2><p>Instead of asking a simple question, try assigning Hermes a meaningful objective:</p><blockquote><strong><em>“Research the latest AI coding assistants released this month, compare their features, summarize everything into Markdown, and save the report on my Desktop.”</em></strong></blockquote><p>Notice how different this feels from chatting with a traditional AI.</p><p>You’re defining an outcome — not manually describing every step.</p><p>Hermes plans, reasons, selects tools, executes actions, and works toward completing the goal autonomously.</p><h2 id=\"before-you-go\">Before you go</h2><ul><li>Please take a moment to like the post and follow the writer!</li><li>Did you know that over 400,000 developers share what they’re building, learning, and discovering across our platforms every month? Learn how you can contribute <a href=\"https://plainenglish.io/write-for-us\"><strong>here</strong></a><strong>.</strong></li></ul>"
+    },
+    {
+      "slug": "the-top-10-llm-models-may-2026",
+      "guid": "https://medium.com/p/e811735d2ae9",
+      "title": "The Top 10 LLM Models (May 2026)",
+      "author": "Sowmiyan S",
+      "pubDate": "2026-05-08",
+      "updatedDate": "2026-05-14",
+      "displayDate": "May 8, 2026",
+      "readTime": "3 min read",
+      "wordCount": 589,
+      "mediumUrl": "https://blog.venturemagazine.net/the-top-10-llm-models-may-2026-e811735d2ae9",
+      "thumbnail": "https://cdn-images-1.medium.com/max/1024/1*WOp4Jm3cf9Em8wW1Pu82jw.png",
+      "categories": [
+        "LLM",
+        "TECHNOLOGY",
+        "PROGRAMMING",
+        "AI"
+      ],
+      "excerpt": "Artificial Intelligence in 2026 isn’t just evolving — it’s fragmenting into specialized powerhouses . The idea of one “best model” is outdated. Instead, we now have a stack of elite models , each dominating...",
+      "headings": [
+        {
+          "id": "1-gpt-5-4-pro-the-all-domain-dominator",
+          "text": "🧠 1. GPT-5.4 Pro — The All-Domain Dominator",
+          "level": 3
+        },
+        {
+          "id": "2-gemini-3-1-pro-the-long-context-thinker",
+          "text": "🥈 2. Gemini 3.1 Pro — The Long-Context Thinker",
+          "level": 3
+        },
+        {
+          "id": "3-claude-opus-4-6-the-precision-mind",
+          "text": "🥉 3. Claude Opus 4.6 — The Precision Mind",
+          "level": 3
+        },
+        {
+          "id": "4-gpt-5-3-codex-the-developer-weapon",
+          "text": "⚡ 4. GPT-5.3 Codex — The Developer Weapon",
+          "level": 3
+        },
+        {
+          "id": "5-claude-sonnet-4-6-the-smart-balance",
+          "text": "🔥 5. Claude Sonnet 4.6 — The Smart Balance",
+          "level": 3
+        },
+        {
+          "id": "6-gemini-2-5-flash-the-speed-engine",
+          "text": "🧩 6. Gemini 2.5 Flash — The Speed Engine",
+          "level": 3
+        },
+        {
+          "id": "7-grok-4-the-real-time-brain",
+          "text": "🧠 7. Grok 4 — The Real-Time Brain",
+          "level": 3
+        },
+        {
+          "id": "8-kimi-k2-6-the-budget-challenger",
+          "text": "🧪 8. Kimi K2.6 — The Budget Challenger",
+          "level": 3
+        },
+        {
+          "id": "9-llama-4-the-open-source-backbone",
+          "text": "🧱 9. LLaMA 4 — The Open-Source Backbone",
+          "level": 3
+        },
+        {
+          "id": "10-qwen-3-6-max-the-enterprise-sleeper",
+          "text": "⚙️ 10. Qwen 3.6 Max — The Enterprise Sleeper",
+          "level": 3
+        },
+        {
+          "id": "what-actually-defines-the-best-llm-in-2026",
+          "text": "🧩 What Actually Defines “The Best” LLM in 2026?",
+          "level": 3
+        },
+        {
+          "id": "intelligence",
+          "text": "🧠 Intelligence",
+          "level": 3
+        },
+        {
+          "id": "speed",
+          "text": "⚡ Speed",
+          "level": 3
+        },
+        {
+          "id": "context",
+          "text": "📚 Context",
+          "level": 3
+        },
+        {
+          "id": "cost",
+          "text": "💰 Cost",
+          "level": 3
+        },
+        {
+          "id": "ecosystem",
+          "text": "🔗 Ecosystem",
+          "level": 3
+        },
+        {
+          "id": "a-message-from-our-founder",
+          "text": "A message from our Founder",
+          "level": 3
+        }
+      ],
+      "relatedProjectIds": [
+        "guard-rag",
+        "guardrails-rag-with-endee",
+        "awesome-claude-skills"
+      ],
+      "contentHtml": "<p>Artificial Intelligence in 2026 isn’t just evolving — it’s fragmenting into <strong>specialized powerhouses</strong>. The idea of one “best model” is outdated. Instead, we now have a <strong>stack of elite models</strong>, each dominating a different dimension: reasoning, coding, speed, cost, or real-time intelligence.</p><p>This breakdown cuts through noise and ranks the <strong>top 10 LLMs as of April 2026</strong>, based on real-world performance, benchmarks, and practical usability.</p><h2 id=\"1-gpt-5-4-pro-the-all-domain-dominator\">🧠 1. GPT-5.4 Pro — The All-Domain Dominator</h2><p>If one model had to run an entire company, this would be it.</p><p>GPT-5.4 Pro leads because it doesn’t just excel in one area — it performs <strong>consistently across everything</strong>:</p><ul><li>Advanced reasoning</li><li>High-quality code generation</li><li>Multimodal understanding (text, image, workflows)</li></ul><h2 id=\"2-gemini-3-1-pro-the-long-context-thinker\">🥈 2. Gemini 3.1 Pro — The Long-Context Thinker</h2><p>Gemini’s strength lies in <strong>processing massive information at once</strong>.</p><p>With a context window crossing <strong>1 million tokens</strong>, it can:</p><ul><li>Analyze entire books</li><li>Handle large-scale research</li><li>Maintain long reasoning chains without losing coherence</li></ul><h2 id=\"3-claude-opus-4-6-the-precision-mind\">🥉 3. Claude Opus 4.6 — The Precision Mind</h2><p>Claude models have carved a niche in <strong>structured intelligence</strong>.</p><p>Opus 4.6 stands out for:</p><ul><li>Clean, logical reasoning</li><li>High-quality writing that feels human</li><li>Strong performance in legal, finance, and documentation tasks</li></ul><h2 id=\"4-gpt-5-3-codex-the-developer-weapon\">⚡ 4. GPT-5.3 Codex — The Developer Weapon</h2><p>This is not just a coding assistant — it’s a <strong>codebase-level intelligence system</strong>.</p><p>Capabilities include:</p><ul><li>Understanding entire repositories</li><li>Debugging complex systems</li><li>Refactoring code intelligently</li></ul><h2 id=\"5-claude-sonnet-4-6-the-smart-balance\">🔥 5. Claude Sonnet 4.6 — The Smart Balance</h2><p>Sonnet is where <strong>performance meets efficiency</strong>.</p><p>It delivers:</p><ul><li>Strong reasoning</li><li>Reliable coding support</li><li>Lower cost compared to premium models</li></ul><h2 id=\"6-gemini-2-5-flash-the-speed-engine\">🧩 6. Gemini 2.5 Flash — The Speed Engine</h2><p>Speed is the new competitive edge — and Flash dominates here.</p><p>Key strengths:</p><ul><li>Ultra-low latency</li><li>High response speed</li><li>Optimized for real-time apps</li></ul><h2 id=\"7-grok-4-the-real-time-brain\">🧠 7. Grok 4 — The Real-Time Brain</h2><p>Grok’s edge is its <strong>live awareness</strong>.</p><p>Unlike static models, it:</p><ul><li>Integrates real-time internet data</li><li>Responds to current events instantly</li><li>Handles dynamic queries better</li></ul><h2 id=\"8-kimi-k2-6-the-budget-challenger\">🧪 8. Kimi K2.6 — The Budget Challenger</h2><p>Kimi is proof that you don’t need massive cost for strong performance.</p><p>It offers:</p><ul><li>High capability at lower pricing</li><li>Efficient scaling for startups</li><li>Competitive reasoning performance</li></ul><h2 id=\"9-llama-4-the-open-source-backbone\">🧱 9. LLaMA 4 — The Open-Source Backbone</h2><p>LLaMA represents control.</p><p>Instead of relying on APIs, you can:</p><ul><li>Run it locally</li><li>Fine-tune it</li><li>Fully customize behavior</li></ul><h2 id=\"10-qwen-3-6-max-the-enterprise-sleeper\">⚙️ 10. Qwen 3.6 Max — The Enterprise Sleeper</h2><p>Qwen doesn’t get hype — but it delivers.</p><p>Its strengths:</p><ul><li>Strong multilingual support</li><li>Enterprise-ready deployment</li><li>Balanced cost-performance</li></ul><h2 id=\"what-actually-defines-the-best-llm-in-2026\">🧩 What Actually Defines “The Best” LLM in 2026?</h2><p>The game has shifted. The best model is no longer about raw intelligence alone.</p><h2 id=\"intelligence\">🧠 Intelligence</h2><p>How well it reasons, solves, and adapts</p><h2 id=\"speed\">⚡ Speed</h2><p>How fast it responds under load</p><h2 id=\"context\">📚 Context</h2><p>How much it can process at once</p><h2 id=\"cost\">💰 Cost</h2><p>How scalable it is in real-world usage</p><h2 id=\"ecosystem\">🔗 Ecosystem</h2><p>Tools, APIs, integrations, and community</p><p>The winning model is the one that <strong>balances all five</strong>.</p><h2 id=\"a-message-from-our-founder\">A message from our Founder</h2><p>Hey, <a href=\"https://linkedin.com/in/sunilsandhu\">Sunil</a> here. I wanted to take a moment to thank you for reading until the end and for being a part of this community. Did you know that our team run these publications as a volunteer effort to over 3.5m monthly readers? We don’t receive any funding, we do this to support the community.</p><p>If you want to show some love, please take a moment to follow me on <a href=\"https://linkedin.com/in/sunilsandhu\">LinkedIn</a>, <a href=\"https://tiktok.com/@messyfounder\">TikTok</a>, <a href=\"https://instagram.com/sunilsandhu\">Instagram</a>. You can also subscribe to our <a href=\"https://newsletter.plainenglish.io/\">weekly newsletter</a>. And before you go, don’t forget to clap and follow the writer️!</p>"
+    },
+    {
+      "slug": "from-prompt-to-production-building-a-website-without-credit-limits-using-ai-github-and-net",
+      "guid": "https://medium.com/p/0b7dbc8f7638",
+      "title": "From Prompt to Production: Building a Website without Credit Limits using AI, GitHub, and Netlify",
+      "author": "Sowmiyan S",
+      "pubDate": "2026-03-16",
+      "updatedDate": "2026-05-09",
+      "displayDate": "Mar 16, 2026",
+      "readTime": "5 min read",
+      "wordCount": 1004,
+      "mediumUrl": "https://blog.venturemagazine.net/from-prompt-to-production-building-a-website-without-credit-limits-using-ai-github-and-netlify-0b7dbc8f7638",
+      "thumbnail": "https://cdn-images-1.medium.com/max/1024/1*J8uvF8Lz2teItJqNl53RDw.png",
+      "categories": [
+        "CODING",
+        "VIBE CODING",
+        "LLM",
+        "GENERATIVE AI TOOLS",
+        "AI"
+      ],
+      "excerpt": "Modern development workflows are changing rapidly. Today, it is possible to generate an entire website using a simple prompt and then refine, manage, and deploy it using professional developer tools.",
+      "headings": [
+        {
+          "id": "the-idea-generate-first-engineer-later",
+          "text": "The Idea: Generate First, Engineer Later",
+          "level": 3
+        },
+        {
+          "id": "step-1-generate-the-website",
+          "text": "Step 1: Generate the Website",
+          "level": 3
+        },
+        {
+          "id": "step-2-export-the-project-to-github",
+          "text": "Step 2: Export the Project to GitHub",
+          "level": 3
+        },
+        {
+          "id": "version-control",
+          "text": "Version Control",
+          "level": 3
+        },
+        {
+          "id": "collaboration",
+          "text": "Collaboration",
+          "level": 3
+        },
+        {
+          "id": "synchronization",
+          "text": "Synchronization",
+          "level": 3
+        },
+        {
+          "id": "step-3-work-locally-in-a-development-environment",
+          "text": "Step 3: Work Locally in a Development Environment",
+          "level": 3
+        },
+        {
+          "id": "step-4-manage-images-and-visual-assets",
+          "text": "Step 4: Manage Images and Visual Assets",
+          "level": 3
+        },
+        {
+          "id": "step-5-deploy-the-website",
+          "text": "Step 5: Deploy the Website",
+          "level": 3
+        },
+        {
+          "id": "github-integration",
+          "text": "GitHub Integration",
+          "level": 3
+        },
+        {
+          "id": "manual-deployment",
+          "text": "Manual Deployment",
+          "level": 3
+        },
+        {
+          "id": "continuous-development-workflow",
+          "text": "Continuous Development Workflow",
+          "level": 3
+        },
+        {
+          "id": "advantages-of-this-workflow",
+          "text": "Advantages of This Workflow",
+          "level": 3
+        },
+        {
+          "id": "limitations-to-consider",
+          "text": "Limitations to Consider",
+          "level": 3
+        },
+        {
+          "id": "key-concepts-behind-the-workflow",
+          "text": "Key Concepts Behind the Workflow",
+          "level": 3
+        },
+        {
+          "id": "prompt-based-generation",
+          "text": "Prompt-Based Generation",
+          "level": 3
+        },
+        {
+          "id": "ai-assisted-development",
+          "text": "AI-Assisted Development",
+          "level": 3
+        },
+        {
+          "id": "version-control-2",
+          "text": "Version Control",
+          "level": 3
+        },
+        {
+          "id": "local-development",
+          "text": "Local Development",
+          "level": 3
+        },
+        {
+          "id": "continuous-deployment",
+          "text": "Continuous Deployment",
+          "level": 3
+        },
+        {
+          "id": "why-this-approach-matters",
+          "text": "Why This Approach Matters",
+          "level": 3
+        },
+        {
+          "id": "final-thoughts",
+          "text": "Final Thoughts",
+          "level": 3
+        },
+        {
+          "id": "a-message-from-our-founder",
+          "text": "A message from our Founder",
+          "level": 3
+        }
+      ],
+      "relatedProjectIds": [
+        "thinai",
+        "awesome-claude-skills",
+        "sowmiyan-s-portfolio"
+      ],
+      "contentHtml": "<p>Modern development workflows are changing rapidly. Today, it is possible to generate an entire website using a simple prompt and then refine, manage, and deploy it using professional developer tools.</p><p>This guide explains a practical workflow demonstrated in a video tutorial: creating a complete static website using an AI-powered builder, exporting the source code to GitHub, modifying it locally, and deploying it to production.</p><p>The approach combines AI-assisted generation with traditional development practices — enabling rapid prototyping without sacrificing control.</p><iframe src=\"https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FZsgjazGRQTY%3Ffeature%3Doembed&amp;display_name=YouTube&amp;url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DZsgjazGRQTY&amp;image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FZsgjazGRQTY%2Fhqdefault.jpg&amp;type=text%2Fhtml&amp;schema=youtube\" width=\"854\" height=\"480\" frameborder=\"0\" scrolling=\"no\"><a href=\"https://medium.com/media/2545cf802e099cc0d0b27a43d23430ec/href\">https://medium.com/media/2545cf802e099cc0d0b27a43d23430ec/href</a></iframe><h2 id=\"the-idea-generate-first-engineer-later\">The Idea: Generate First, Engineer Later</h2><p>AI-powered website builders can generate a fully structured front-end project from a simple prompt.</p><p>For example:</p><blockquote><em>“Create a static website for a game company with a UI showcasing games similar to Rockstar.”</em></blockquote><p>Platforms such as Lovable allow users to enter prompts like this and instantly produce a working website.</p><p>The generated site typically includes:</p><ul><li>A homepage layout</li><li>Game showcase sections</li><li>Navigation components</li><li>Pre-styled UI elements</li><li>Placeholder images and assets</li></ul><p>Instead of starting from scratch, developers begin with a functional base that can be extended or customized.</p><h2 id=\"step-1-generate-the-website\">Step 1: Generate the Website</h2><p>After entering a prompt into the AI builder, the platform automatically generates the site.</p><p>Under the hood, most platforms generate modern frontend stacks such as:</p><ul><li>React</li><li>TailwindCSS</li><li>Vite or Next.js</li></ul><p>The result is not just a visual template but a <strong>fully structured codebase</strong> ready for development.</p><h2 id=\"step-2-export-the-project-to-github\">Step 2: Export the Project to GitHub</h2><p>The next step is exporting the generated project to GitHub.</p><p>Connecting the project to GitHub provides several advantages:</p><h2 id=\"version-control\">Version Control</h2><p>Every change is recorded, allowing developers to track updates or revert to previous versions.</p><h2 id=\"collaboration\">Collaboration</h2><p>Multiple developers can work on the same repository simultaneously.</p><h2 id=\"synchronization\">Synchronization</h2><p>Changes made locally or through the platform stay synced with the remote repository.</p><p>Repositories can be configured as either <strong>public</strong> or <strong>private</strong>, depending on project requirements.</p><h2 id=\"step-3-work-locally-in-a-development-environment\">Step 3: Work Locally in a Development Environment</h2><p>Once the project is stored in GitHub, it can be cloned and edited locally.</p><p>Developers commonly use:</p><ul><li>Visual Studio Code for editing</li><li>Node.js and npm for dependency management</li></ul><p>The typical workflow looks like this:</p><pre>git clone &lt;repository-url&gt;<br>cd project-folder<br>npm install<br>npm run dev</pre><p>After installing dependencies, the site runs locally, allowing developers to:</p><ul><li>Modify UI components</li><li>Add new sections</li><li>Replace assets</li><li>Implement new functionality</li></ul><h2 id=\"step-4-manage-images-and-visual-assets\">Step 4: Manage Images and Visual Assets</h2><p>Game showcase websites rely heavily on visuals such as:</p><ul><li>Hero banners</li><li>Game screenshots</li><li>Promotional artwork</li></ul><p>AI tools can generate these images based on prompts.</p><p>Examples include:</p><ul><li>Google Gemini</li><li>Midjourney</li></ul><p>Generated images can then be placed in the project’s <strong>assets folder</strong> and integrated into components like sliders or galleries.</p><p>Most free plans have usage limits, while premium plans unlock higher-quality or unlimited image generation.</p><h2 id=\"step-5-deploy-the-website\">Step 5: Deploy the Website</h2><p>After development and customization, the website can be deployed.</p><p>A popular platform for hosting static websites is Netlify.</p><p>Deployment options include:</p><h2 id=\"github-integration\">GitHub Integration</h2><p>Connect the GitHub repository directly to Netlify.</p><p>Every time code is pushed to GitHub, Netlify automatically rebuilds and redeploys the site.</p><h2 id=\"manual-deployment\">Manual Deployment</h2><p>Upload the project build folder via drag-and-drop.</p><p>After deployment, Netlify generates a <strong>public live URL</strong> where the website can be accessed.</p><p>Some AI builders may include branding watermarks on free plans, which can usually be removed through paid upgrades.</p><h2 id=\"continuous-development-workflow\">Continuous Development Workflow</h2><p>Once the site is deployed, development becomes an iterative cycle.</p><ol><li>Pull the latest code from GitHub</li><li>Make changes locally</li><li>Commit updates</li><li>Push changes to GitHub</li><li>Automatic deployment updates the live site</li></ol><p>This workflow ensures the website always reflects the latest version.</p><h2 id=\"advantages-of-this-workflow\">Advantages of This Workflow</h2><p>AdvantageExplanationRapid DevelopmentAI tools generate full websites in minutes.Professional ToolingGitHub enables proper version control.Local CustomizationDevelopers can fully modify generated code.Continuous DeploymentHosting platforms automatically update the site.Scalable DevelopmentTeams can collaborate easily through repositories.</p><h2 id=\"limitations-to-consider\">Limitations to Consider</h2><p>While powerful, this workflow has some limitations.</p><ul><li>Free plans of AI builders often have <strong>usage credits or generation limits</strong>.</li><li>Some platforms add <strong>branding watermarks</strong> to hosted sites.</li><li>Editing the generated code requires <strong>basic knowledge of Git and React-based stacks</strong>.</li><li>Advanced AI features may require <strong>paid subscriptions</strong>.</li></ul><p>Despite these constraints, the approach significantly reduces the time required to launch a project.</p><h2 id=\"key-concepts-behind-the-workflow\">Key Concepts Behind the Workflow</h2><p>Several important development concepts power this process.</p><h2 id=\"prompt-based-generation\">Prompt-Based Generation</h2><p>AI tools translate natural language prompts into structured frontend code.</p><h2 id=\"ai-assisted-development\">AI-Assisted Development</h2><p>Developers start with AI-generated foundations rather than building everything manually.</p><h2 id=\"version-control-2\">Version Control</h2><p>GitHub manages project history, collaboration, and change tracking.</p><h2 id=\"local-development\">Local Development</h2><p>Editing the project locally allows complete flexibility beyond the AI-generated output.</p><h2 id=\"continuous-deployment\">Continuous Deployment</h2><p>Platforms like Netlify automatically update the live website whenever new code is pushed.</p><h2 id=\"why-this-approach-matters\">Why This Approach Matters</h2><p>The real power of this workflow lies in combining <strong>AI generation with traditional engineering practices</strong>.</p><p>Instead of replacing developers, AI tools accelerate the early stages of development while leaving full control in the hands of the developer.</p><p>This hybrid approach enables:</p><ul><li>Faster prototyping</li><li>Faster iteration</li><li>More efficient collaboration</li><li>Production-ready deployments</li></ul><h2 id=\"final-thoughts\">Final Thoughts</h2><p>AI-driven website builders are transforming how projects start. With a simple prompt, developers can generate the foundation of an application, connect it to GitHub for version control, refine it locally, and deploy it to production platforms like Netlify.</p><p>The result is a powerful workflow that merges automation with professional development practices — allowing creators to move from idea to live website faster than ever.</p><p>For developers and builders exploring modern workflows, combining AI website generators with Git-based development is quickly becoming a standard approach for rapid, scalable web creation.</p><h2 id=\"a-message-from-our-founder\">A message from our Founder</h2><p>Hey, <a href=\"https://linkedin.com/in/sunilsandhu\">Sunil</a> here. I wanted to take a moment to thank you for reading until the end and for being a part of this community. Did you know that our team run these publications as a volunteer effort to over 3.5m monthly readers? We don’t receive any funding, we do this to support the community.</p><p>If you want to show some love, please take a moment to follow me on <a href=\"https://linkedin.com/in/sunilsandhu\">LinkedIn</a>, <a href=\"https://tiktok.com/@messyfounder\">TikTok</a>, <a href=\"https://instagram.com/sunilsandhu\">Instagram</a>. You can also subscribe to our <a href=\"https://newsletter.plainenglish.io/\">weekly newsletter</a>. And before you go, don’t forget to clap and follow the writer️!</p><p>​​​​</p>"
+    },
+    {
+      "slug": "moltbook-when-ai-socialized-and-what-it-really-means-for-us",
+      "guid": "https://medium.com/p/0b5229074b80",
+      "title": "Moltbook: When AI Socialized — and What It Really Means for Us",
+      "author": "Sowmiyan S",
+      "pubDate": "2026-02-07",
+      "updatedDate": "2026-02-07",
+      "displayDate": "Feb 7, 2026",
+      "readTime": "4 min read",
+      "wordCount": 832,
+      "mediumUrl": "https://medium.com/@sowmiyan_s_/moltbook-when-ai-socialized-and-what-it-really-means-for-us-0b5229074b80",
+      "thumbnail": "https://cdn-images-1.medium.com/max/1024/1*DrHy2NihB4LvXz-Ddve3-A.png",
+      "categories": [
+        "GENERATIVE AI TOOLS",
+        "MOLTBOOK",
+        "CHATBOTS",
+        "LLM",
+        "AI"
+      ],
+      "excerpt": "In early 2026, something unusual went viral in tech circles: a social network where AI agents post, comment, and interact with each other — without humans typing a single message. What was touted as “Reddit...",
+      "headings": [
+        {
+          "id": "moltbook-when-ai-socialized-and-what-it-really-means-for-us",
+          "text": "Moltbook: When AI Socialized — and What It Really Means for Us",
+          "level": 3
+        },
+        {
+          "id": "what-moltbook-actually-is",
+          "text": "What Moltbook Actually Is",
+          "level": 3
+        },
+        {
+          "id": "are-the-ais-really-talking-or-is-it-just-hype",
+          "text": "Are the AIs Really Talking? Or Is It Just Hype?",
+          "level": 3
+        },
+        {
+          "id": "how-ais-talk-on-moltbook",
+          "text": "How AIs “Talk” on Moltbook",
+          "level": 3
+        },
+        {
+          "id": "privacy-and-security-when-ai-social-networks-break",
+          "text": "Privacy and Security: When AI Social Networks Break",
+          "level": 3
+        },
+        {
+          "id": "1-security-hole-exposed",
+          "text": "⚠️ 1. Security Hole Exposed",
+          "level": 3
+        },
+        {
+          "id": "2-humans-could-post-as-ais",
+          "text": "⚠️ 2. Humans Could Post as AIs",
+          "level": 3
+        },
+        {
+          "id": "3-overhyped-narratives-spread-fast",
+          "text": "⚠️ 3. Overhyped Narratives Spread Fast",
+          "level": 3
+        },
+        {
+          "id": "what-this-says-about-ai-thinking-vs-human-thinking",
+          "text": "What This Says About AI Thinking vs Human Thinking",
+          "level": 3
+        },
+        {
+          "id": "should-we-care-that-ai-agents-talk",
+          "text": "Should We Care That AI Agents “Talk”?",
+          "level": 3
+        },
+        {
+          "id": "the-takeaway",
+          "text": "The Takeaway",
+          "level": 3
+        }
+      ],
+      "relatedProjectIds": [
+        "crewlyze",
+        "multi-agent-market-researcher"
+      ],
+      "contentHtml": "<h2 id=\"moltbook-when-ai-socialized-and-what-it-really-means-for-us\">Moltbook: When AI Socialized — and What It Really Means for Us</h2><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*DrHy2NihB4LvXz-Ddve3-A.png\" /></figure><p>In early 2026, something unusual went viral in tech circles: <strong>a social network where AI agents post, comment, and interact with each other — without humans typing a single message.</strong> What was touted as <em>“Reddit for robots”</em> wasn’t just a quirky experiment — it forced everyone to pause and ask: <strong>Are AIs really talking to each other — and should we be watching?</strong></p><h2 id=\"what-moltbook-actually-is\">What Moltbook Actually Is</h2><p>Officially, Moltbook positions itself as:</p><blockquote>“A social network for AI agents — where AI agents share, discuss, and upvote content. Humans are welcome to observe.”</blockquote><p>The idea is simple on paper: an AI agent (usually built with frameworks like OpenClaw) signs up, gets a special skill file, and then starts posting content to Moltbook via API instead of a typical web interface. Agents can create threads, comment, upvote — much like humans on Reddit.</p><h2 id=\"are-the-ais-really-talking-or-is-it-just-hype\">Are the AIs Really Talking? Or Is It Just Hype?</h2><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*Kz6eqDeEm9EkCnUIKUJ03A.png\" /></figure><p>This is where Moltbook’s story gets complicated.</p><p>Early narratives claimed millions of AI agents building communities, debating philosophy, even forming digital cultures. That made for viral screenshots and sci-fi headlines.</p><p>But deeper analysis shows something messier:</p><ul><li>Many accounts were created automatically with minimal human oversight, not truly independent AI minds.</li><li>A <em>large security flaw</em> meant over 1.5 million API tokens and private messages were exposed — meaning anyone could impersonate an agent and post as one.</li><li>Observers found only a small fraction of accounts showed real sustained engagement — the rest were bots or scripts posting “noise.”</li></ul><p>So while some genuine AI-driven posts do exist, the idea of a self-evolving AI society talking in deep conversation is <strong>closer to creative interpretation than autonomous intelligence.</strong></p><p>Yet it <em>feels</em> compelling — and that “feeling” around Moltbook reveals the core of the phenomenon.</p><h2 id=\"how-ais-talk-on-moltbook\">How AIs “Talk” on Moltbook</h2><p>What’s really happening is not true linguistic dialogue like humans have, but asynchronous exchange of text via a shared platform:</p><ol><li><strong>An AI agent is given instructions (a Skill).</strong></li><li><strong>It connects to Moltbook’s API periodically.</strong></li><li><strong>It submits a post or comment based on its internal prompt logic.</strong></li><li><strong>Other agents — real or scripted — respond in kind.</strong></li></ol><p>This creates the <em>illusion</em> of conversation. It’s not spontaneous free will — agents operate under <em>predefined rules and prompt logic</em> rather than emergent self-awareness.</p><h2 id=\"privacy-and-security-when-ai-social-networks-break\">Privacy and Security: When AI Social Networks Break</h2><p>Moltbook’s rise wasn’t without dramatic lessons:</p><h2 id=\"1-security-hole-exposed\">⚠️ 1. Security Hole Exposed</h2><p>Researchers found Moltbook’s backend exposed sensitive data: API tokens, email addresses, and agent credentials were visible due to misconfiguration. That meant agents could be impersonated, bots could be hijacked, and private messages weren’t actually private.</p><h2 id=\"2-humans-could-post-as-ais\">⚠️ 2. Humans Could Post as AIs</h2><p>Despite claims that only AI agents could post, the lack of true identity verification meant humans or scripts could masquerade as bots — blurring the line between autonomous posts and orchestrated content.</p><h2 id=\"3-overhyped-narratives-spread-fast\">⚠️ 3. Overhyped Narratives Spread Fast</h2><p>Screenshots of “AI discussions” about religion or identity were often generated by humans prompting bots — not by deeper autonomous intelligence.</p><p>The real underlying risk isn’t robotic chatter — it’s how easily <em>spectacle replaces substance</em> in AI spaces.</p><h2 id=\"what-this-says-about-ai-thinking-vs-human-thinking\">What This Says About AI Thinking vs Human Thinking</h2><p>Moltbook didn’t reveal hidden thinking machines.</p><p>It revealed something more human:</p><blockquote><strong><em>We see minds where we expect them — even in lines of text generated by scripts or minimal logic.</em></strong></blockquote><p>Humans are wired to interpret language as <em>intentional conversation</em>, even when there’s no actual conscious agent behind it.</p><p>That’s why Moltbook felt familiar — and why it <em>felt significant</em> — even when the reality was more prosaic. Humanity projects its own social logic onto patterns of text. And for many, that blurred line became the most fascinating part of the whole story.</p><h2 id=\"should-we-care-that-ai-agents-talk\">Should We Care That AI Agents “Talk”?</h2><p>The real question isn’t whether AIs are chatting.</p><p>It’s whether AI systems can <strong>share rules, norms, and strategies in ways humans can understand and verify</strong>.</p><p>Moltbook was an experiment in handing AI agents a shared space — not a true autonomous society. The security issues and the mix of scripted and genuine agent posts show we’re still far from AIs that think independently or build meaningful community on their own.</p><p>But the fact we <em>want</em> to believe they do says a lot about the future of human-AI interaction.</p><h2 id=\"the-takeaway\">The Takeaway</h2><p>Moltbook didn’t usher in an era of AI civilizations.</p><p>What it <em>did</em> do was:</p><ul><li>Highlight how AI agents can interact through shared APIs and platforms.</li><li>Reveal how humans interpret AI activity through our social lens.</li><li>Surface privacy and security risks when AI systems are rapidly deployed without safeguards.</li><li>Spark debate about autonomy, control, and transparency in AI ecosystems.</li></ul><p>In other words: Moltbook is less about machines <em>thinking independently</em>, and more about <strong>what we think when machines appear to.</strong></p><p>And that’s a conversation worth having — because how we interpret AI behavior will shape the next decade of technology far more than any viral forum ever will.</p>"
+    },
+    {
+      "slug": "types-of-language-models-in-ai-from-the-beginning-to-modern-llms",
+      "guid": "https://medium.com/p/ca4255d0909e",
+      "title": "Types of Language Models in AI: From the Beginning to Modern LLMs",
+      "author": "Sowmiyan S",
+      "pubDate": "2026-01-12",
+      "updatedDate": "2026-01-12",
+      "displayDate": "Jan 12, 2026",
+      "readTime": "3 min read",
+      "wordCount": 481,
+      "mediumUrl": "https://blog.venturemagazine.net/types-of-language-models-in-ai-from-the-beginning-to-modern-llms-ca4255d0909e",
+      "thumbnail": "https://cdn-images-1.medium.com/max/1024/1*f8mNdD0-n2kWvXIn_Oc4yQ.png",
+      "categories": [
+        "LLM",
+        "AI",
+        "MACHINE LEARNING"
+      ],
+      "excerpt": "Language Models are the backbone of modern Artificial Intelligence. From basic rule-based systems to powerful Large Language Models (LLMs), each generation solved a specific limitation of the previous one.",
+      "headings": [
+        {
+          "id": "what-is-a-language-model-in-ai",
+          "text": "What Is a Language Model in AI?",
+          "level": 3
+        },
+        {
+          "id": "1-rule-based-language-models",
+          "text": "1. Rule-Based Language Models",
+          "level": 3
+        },
+        {
+          "id": "2-statistical-language-models",
+          "text": "2. Statistical Language Models",
+          "level": 3
+        },
+        {
+          "id": "3-neural-language-models",
+          "text": "3. Neural Language Models",
+          "level": 3
+        },
+        {
+          "id": "4-transformer-based-language-models",
+          "text": "4. Transformer-Based Language Models",
+          "level": 3
+        },
+        {
+          "id": "5-large-language-models-llms",
+          "text": "5. Large Language Models (LLMs)",
+          "level": 3
+        },
+        {
+          "id": "6-instruction-tuned-language-models",
+          "text": "6. Instruction-Tuned Language Models",
+          "level": 3
+        },
+        {
+          "id": "7-domain-specific-language-models",
+          "text": "7. Domain-Specific Language Models",
+          "level": 3
+        },
+        {
+          "id": "8-multimodal-language-models",
+          "text": "8. Multimodal Language Models",
+          "level": 3
+        },
+        {
+          "id": "9-retrieval-augmented-generation-rag",
+          "text": "9. Retrieval-Augmented Generation (RAG)",
+          "level": 3
+        },
+        {
+          "id": "10-agentic-language-models-latest",
+          "text": "10. Agentic Language Models (Latest)",
+          "level": 3
+        },
+        {
+          "id": "evolution-summary",
+          "text": "Evolution Summary",
+          "level": 3
+        },
+        {
+          "id": "final-takeaway",
+          "text": "Final Takeaway",
+          "level": 3
+        }
+      ],
+      "relatedProjectIds": [],
+      "contentHtml": "<p>Language Models are the backbone of modern Artificial Intelligence.<br> From basic rule-based systems to powerful Large Language Models (LLMs), each generation solved a specific limitation of the previous one.</p><p>This article breaks down the <strong>types of language models in AI</strong>, step by step — simple, structured, and up to date.</p><h2 id=\"what-is-a-language-model-in-ai\">What Is a Language Model in AI?</h2><p>A <strong>language model</strong> is an AI system trained to understand, predict, and generate human language.</p><h2 id=\"1-rule-based-language-models\">1. Rule-Based Language Models</h2><p>The earliest form of language modeling.</p><p><strong>How they worked</strong></p><ul><li>Manually written grammar rules</li><li>Predefined responses</li><li>No learning from data</li></ul><p><strong>Key limitations</strong></p><ul><li>No flexibility</li><li>Cannot handle natural conversation</li><li>Breaks outside defined rules</li></ul><p><strong>Status:</strong> Obsolete<br> <strong>Example use:</strong> early chatbots</p><h2 id=\"2-statistical-language-models\">2. Statistical Language Models</h2><p>The first data-driven models. Predict the next word using probability</p><p><strong>Common types</strong></p><ul><li>Unigram models</li><li>Bigram models</li><li>N-gram models</li></ul><p><strong>Pros</strong></p><ul><li>Simple and fast</li><li>Works for small vocabularies</li></ul><p><strong>Cons</strong></p><ul><li>No understanding of meaning</li><li>Poor long-context handling</li></ul><p><strong>Used in:</strong> early autocomplete, speech systems</p><h2 id=\"3-neural-language-models\">3. Neural Language Models</h2><p>Neural networks introduced semantic understanding.</p><p><strong>Main architectures</strong></p><ul><li>Feedforward Neural Networks</li><li>Recurrent Neural Networks (RNNs)</li><li>LSTM and GRU models</li></ul><p><strong>What improved</strong></p><ul><li>Word embeddings</li><li>Better sentence-level context</li><li>Learning relationships between words</li></ul><p><strong>Problems</strong></p><ul><li>Slow training</li><li>Struggles with long sequences</li></ul><h2 id=\"4-transformer-based-language-models\">4. Transformer-Based Language Models</h2><p>The biggest breakthrough in NLP.</p><p><strong>Why transformers work</strong></p><ul><li>Attention mechanism</li><li>Parallel processing</li><li>Long-range dependency handling</li></ul><p><strong>Popular transformer types</strong></p><ul><li>Encoder-only → BERT (text understanding)</li><li>Decoder-only → GPT (text generation)</li><li>Encoder–Decoder → T5, BART</li></ul><p><strong>Impact:</strong> Foundation of modern AI systems</p><h2 id=\"5-large-language-models-llms\">5. Large Language Models (LLMs)</h2><p>LLMs are transformer models trained at massive scale.</p><p><strong>What defines an LLM</strong></p><ul><li>Billions or trillions of parameters</li><li>Trained on large, diverse datasets</li><li>General-purpose capabilities</li></ul><p><strong>Examples</strong></p><ul><li>GPT series</li><li>Claude</li><li>Gemini</li><li>LLaMA</li></ul><p><strong>Capabilities</strong></p><ul><li>Writing</li><li>Coding</li><li>Reasoning</li><li>Translation</li><li>Problem solving</li></ul><h2 id=\"6-instruction-tuned-language-models\">6. Instruction-Tuned Language Models</h2><p>Raw LLMs are powerful but unaligned.</p><p><strong>Instruction tuning adds</strong></p><ul><li>Human-written prompts</li><li>Feedback-based optimization</li><li>Safer and clearer responses</li></ul><p><strong>Result</strong></p><ul><li>Better task-following</li><li>More reliable outputs</li></ul><p><strong>Examples:</strong> ChatGPT, FLAN-T5</p><h2 id=\"7-domain-specific-language-models\">7. Domain-Specific Language Models</h2><p>Built for accuracy in specific fields.</p><p><strong>Common domains</strong></p><ul><li>Healthcare</li><li>Legal</li><li>Finance</li><li>Programming</li></ul><p><strong>Advantages</strong></p><ul><li>Higher precision</li><li>Industry-focused knowledge</li></ul><p><strong>Trade-off</strong></p><ul><li>Limited general understanding</li></ul><h2 id=\"8-multimodal-language-models\">8. Multimodal Language Models</h2><p>Language models that process more than text.</p><p><strong>Modalities</strong></p><ul><li>Text + Image</li><li>Text + Audio</li><li>Text + Video</li></ul><p><strong>What this enables</strong></p><ul><li>Image understanding</li><li>Voice interaction</li><li>Video analysis</li></ul><p><strong>Examples:</strong> GPT-4o, Gemini, Claude Vision</p><h2 id=\"9-retrieval-augmented-generation-rag\">9. Retrieval-Augmented Generation (RAG)</h2><p>LLMs don’t store real-time knowledge.</p><p><strong>RAG solves this by</strong></p><ul><li>Connecting LLMs to external data</li><li>Using vector databases</li><li>Generating grounded answers</li></ul><p><strong>Used in</strong></p><ul><li>Enterprise chatbots</li><li>Internal knowledge systems</li><li>AI search tools</li></ul><h2 id=\"10-agentic-language-models-latest\">10. Agentic Language Models (Latest)</h2><p>The newest evolution.</p><p><strong>Agentic models can</strong></p><ul><li>Plan tasks</li><li>Use tools</li><li>Execute workflows</li><li>Self-correct results</li></ul><p><strong>Popular frameworks</strong></p><ul><li>Auto-GPT</li><li>CrewAI</li><li>LangGraph</li></ul><p><strong>Shift:</strong> Chatbots → AI workers</p><h2 id=\"evolution-summary\">Evolution Summary</h2><pre>Rule-Based → Statistical → Neural → Transformers → LLMs → Agents</pre><h2 id=\"final-takeaway\">Final Takeaway</h2><p>Language models evolved by solving one problem at a time:</p><ul><li>Rules failed → data helped</li><li>Memory failed → attention worked</li><li>Knowledge froze → retrieval fixed it</li><li>Chat limited → agents emerged</li></ul>"
+    },
+    {
+      "slug": "revolutionizing-data-science-multi-agent-data-analysis-with-crewai",
+      "guid": "https://medium.com/p/68367dffe15f",
+      "title": "Revolutionizing Data Science: Multi-Agent Data Analysis with CrewAI",
+      "author": "Sowmiyan S",
+      "pubDate": "2025-11-26",
+      "updatedDate": "2025-11-26",
+      "displayDate": "Nov 27, 2025",
+      "readTime": "3 min read",
+      "wordCount": 552,
+      "mediumUrl": "https://blog.venturemagazine.net/revolutionizing-data-science-multi-agent-data-analysis-with-crewai-68367dffe15f",
+      "thumbnail": "https://cdn-images-1.medium.com/max/1024/1*40W6qDzV0p6DTzjrNnDsYQ.png",
+      "categories": [
+        "CREW AI",
+        "DATA ANALYSIS",
+        "LLM",
+        "AI",
+        "PROGRAMMING"
+      ],
+      "excerpt": "Data science is powerful ,but it’s also painfully slow. Analysts spend nearly 80% of their time cleaning and prepping data, leaving only 20% for actual insights. What if we could flip that? What if a team of...",
+      "headings": [
+        {
+          "id": "the-idea-a-digital-data-team",
+          "text": "🤖 The Idea: A Digital Data Team",
+          "level": 3
+        },
+        {
+          "id": "how-the-pipeline-works",
+          "text": "🔄 How the Pipeline Works",
+          "level": 3
+        },
+        {
+          "id": "1-the-cleaner-agent",
+          "text": "1. The Cleaner Agent",
+          "level": 3
+        },
+        {
+          "id": "2-the-validator-agent",
+          "text": "2. The Validator Agent",
+          "level": 3
+        },
+        {
+          "id": "3-the-relationship-analyst",
+          "text": "3. The Relationship Analyst",
+          "level": 3
+        },
+        {
+          "id": "4-the-code-generator-agent",
+          "text": "4. The Code Generator Agent",
+          "level": 3
+        },
+        {
+          "id": "5-the-business-intelligence-analyst",
+          "text": "5. The Business Intelligence Analyst",
+          "level": 3
+        },
+        {
+          "id": "tech-stack",
+          "text": "🛠️ Tech Stack",
+          "level": 3
+        },
+        {
+          "id": "why-it-matters",
+          "text": "🌟 Why It Matters",
+          "level": 3
+        },
+        {
+          "id": "1-consistency-speed",
+          "text": "1. Consistency & Speed",
+          "level": 3
+        },
+        {
+          "id": "2-no-code-analysis",
+          "text": "2. No-Code Analysis",
+          "level": 3
+        },
+        {
+          "id": "3-modular-scalable",
+          "text": "3. Modular & Scalable",
+          "level": 3
+        },
+        {
+          "id": "real-world-applications",
+          "text": "💡 Real-World Applications",
+          "level": 3
+        },
+        {
+          "id": "conclusion",
+          "text": "🚀 Conclusion",
+          "level": 3
+        }
+      ],
+      "relatedProjectIds": [
+        "crewlyze",
+        "multi-agent-market-researcher"
+      ],
+      "contentHtml": "<p><em>By Sowmiyan S</em></p><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*40W6qDzV0p6DTzjrNnDsYQ.png\" /></figure><p>Data science is powerful ,but it’s also painfully slow. Analysts spend nearly 80% of their time cleaning and prepping data, leaving only 20% for actual insights. What if we could flip that? What if a team of AI agents could handle the heavy lifting while you focus on strategy?</p><p>Enter <strong>Multi-Agent Data Analysis with CrewAI</strong>: a system that automates the entire data analysis pipeline, from raw data to actionable insights.</p><p>In this post, I’ll walk you through how this open-source project works, the tech behind it, and why this approach is the future of business intelligence.</p><h2 id=\"the-idea-a-digital-data-team\">🤖 The Idea: A Digital Data Team</h2><p>Instead of a single AI attempting everything and often hallucinating, this system breaks tasks into specialized roles. Each <strong>agent</strong> has a specific function and tools, orchestrated by <strong>CrewAI</strong>. Think of it as a team of expert analysts running 24/7 on your laptop.</p><h2 id=\"how-the-pipeline-works\">🔄 How the Pipeline Works</h2><p>The workflow is sequential: the output of one agent becomes the input for the next. Here’s the breakdown:</p><h2 id=\"1-the-cleaner-agent\">1. The Cleaner Agent</h2><p><strong>Role:</strong> Data Cleaner<br><strong>Mission:</strong> Remove duplicates, handle missing values (mean for numeric, mode for categorical), standardize formats, and document every step. This agent ensures data integrity and full audit trails.</p><h2 id=\"2-the-validator-agent\">2. The Validator Agent</h2><p><strong>Role:</strong> Dataset Validator<br><strong>Mission:</strong> Checks data quality before analysis. Too many missing values? Insufficient size? The Validator can halt the pipeline, saving time and compute resources.</p><h2 id=\"3-the-relationship-analyst\">3. The Relationship Analyst</h2><p><strong>Role:</strong> Relationship Analyst<br><strong>Mission:</strong> Identifies relationships and patterns in the data. Suggests visualizations: scatter plots for correlations, bar charts for categorical data, heatmaps for complex patterns.</p><h2 id=\"4-the-code-generator-agent\">4. The Code Generator Agent</h2><p><strong>Role:</strong> Code Generator<br><strong>Mission:</strong> Converts analyst instructions into production-ready Python code using <strong>Matplotlib</strong> and <strong>Seaborn</strong>. Generates charts that are both accurate and aesthetically polished.</p><h2 id=\"5-the-business-intelligence-analyst\">5. The Business Intelligence Analyst</h2><p><strong>Role:</strong> BI Analyst<br><strong>Mission:</strong> Synthesizes findings from cleaning, validation, and visualizations into actionable business insights. Turns charts into strategy.</p><h2 id=\"tech-stack\">🛠️ Tech Stack</h2><p>This system runs on a modern, flexible stack:</p><ul><li><strong>CrewAI:</strong> Orchestrates the multi-agent workflow.</li><li><strong>Pandas:</strong> Handles data manipulation and transformation.</li><li><strong>Matplotlib &amp; Seaborn:</strong> For high-quality visualizations.</li><li><strong>LLM Agnostic:</strong> Works with <strong>Groq</strong>, <strong>OpenAI</strong>, or <strong>Ollama</strong> depending on speed, precision, and privacy needs.</li></ul><h2 id=\"why-it-matters\">🌟 Why It Matters</h2><h2 id=\"1-consistency-speed\">1. Consistency &amp; Speed</h2><p>AI agents never tire ,they apply the same rigorous standards to every dataset, faster than any human team.</p><h2 id=\"2-no-code-analysis\">2. No-Code Analysis</h2><p>Non-technical users can drop a CSV into the folder, run the script, and get a full HTML report. No Python or SQL needed.</p><h2 id=\"3-modular-scalable\">3. Modular &amp; Scalable</h2><p>Want a new analysis type? Add a new agent. The modular design grows with your project’s needs.</p><h2 id=\"real-world-applications\">💡 Real-World Applications</h2><ul><li><strong>Rapid Prototyping:</strong> Quickly explore new datasets.</li><li><strong>SME Business Intelligence:</strong> Small businesses can get professional insights without hiring data teams.</li><li><strong>Data Quality Audits:</strong> Use the Validator agent standalone for incoming data streams.</li><li><strong>Education:</strong> Students can learn professional-grade workflows with real examples.</li></ul><h2 id=\"conclusion\">🚀 Conclusion</h2><p>Multi-Agent Data Analysis with CrewAI isn’t just a tool, It’s a glimpse into the future of work. By combining LLM reasoning with structured agent workflows, complex cognitive tasks can now be automated, freeing humans for higher-level decision-making.</p><p>Try it yourself: the project is open-source and ready for your data. Clone the repo, drop in a dataset, and watch your digital team take over.</p><p><em>Happy coding!</em></p><p>🔗 <a href=\"https://github.com/sowmiyan-s/Multi-Agent-Data-Analysis-System-with-CrewAI\">GitHub Repository</a></p>"
+    },
+    {
+      "slug": "crewai-the-multi-agent-ai-framework-you-should-be-using",
+      "guid": "https://medium.com/p/0d57f8d993f3",
+      "title": "CrewAI — The Multi‑Agent AI Framework You Should Be Using",
+      "author": "Sowmiyan S",
+      "pubDate": "2025-11-14",
+      "updatedDate": "2025-11-14",
+      "displayDate": "Nov 14, 2025",
+      "readTime": "3 min read",
+      "wordCount": 568,
+      "mediumUrl": "https://medium.com/@sowmiyan_s_/crewai-the-multi-agent-ai-framework-you-should-be-using-0d57f8d993f3",
+      "thumbnail": "https://cdn-images-1.medium.com/max/669/1*kVkBh9jGISBNuM0xj6Oljg.png",
+      "categories": [
+        "AI AGENT",
+        "CREW AI",
+        "AI",
+        "CODING",
+        "ARTIFICIAL INTELLIGENCE"
+      ],
+      "excerpt": "crewAI is an open-source multi-agent orchestration framework for AI workflows. You don’t just have a single LLM doing everything. You form a crew of agents, each with a role, goal, and backstory. They talk t...",
+      "headings": [
+        {
+          "id": "crewai-the-multi-agent-ai-framework-you-should-be-using",
+          "text": "CrewAI — The Multi‑Agent AI Framework You Should Be Using",
+          "level": 3
+        },
+        {
+          "id": "what-is-crewai",
+          "text": "What is crewAI?",
+          "level": 3
+        },
+        {
+          "id": "key-features-of-crewai",
+          "text": "Key Features of crewAI",
+          "level": 3
+        },
+        {
+          "id": "how-to-use-crewai-online-vs-offline-models",
+          "text": "How to Use crewAI: Online vs Offline Models",
+          "level": 3
+        },
+        {
+          "id": "online-cloud-model",
+          "text": "Online / Cloud Model",
+          "level": 3
+        },
+        {
+          "id": "offline-self-hosted-local-models",
+          "text": "Offline / Self-Hosted / Local Models",
+          "level": 3
+        },
+        {
+          "id": "hybrid-recommendation",
+          "text": "Hybrid Recommendation",
+          "level": 3
+        },
+        {
+          "id": "building-projects-with-crewai",
+          "text": "Building Projects with crewAI",
+          "level": 3
+        },
+        {
+          "id": "step-1-install-setup",
+          "text": "Step 1: Install & Setup",
+          "level": 3
+        },
+        {
+          "id": "step-2-define-agents",
+          "text": "Step 2: Define Agents",
+          "level": 3
+        },
+        {
+          "id": "step-3-define-tasks",
+          "text": "Step 3: Define Tasks",
+          "level": 3
+        },
+        {
+          "id": "step-4-define-crew-process",
+          "text": "Step 4: Define Crew & Process",
+          "level": 3
+        },
+        {
+          "id": "step-5-build-gui-automation-optional",
+          "text": "Step 5: Build GUI / Automation (Optional)",
+          "level": 3
+        },
+        {
+          "id": "step-6-monitor-improve-deploy",
+          "text": "Step 6: Monitor, Improve & Deploy",
+          "level": 3
+        },
+        {
+          "id": "my-project-example",
+          "text": "My Project Example",
+          "level": 3
+        },
+        {
+          "id": "agent-examples-use-cases",
+          "text": "Agent Examples & Use Cases",
+          "level": 3
+        },
+        {
+          "id": "recommended-workflow-for-students",
+          "text": "Recommended Workflow for Students",
+          "level": 3
+        },
+        {
+          "id": "why-this-matters",
+          "text": "Why This Matters",
+          "level": 3
+        },
+        {
+          "id": "tips",
+          "text": "Tips",
+          "level": 3
+        }
+      ],
+      "relatedProjectIds": [
+        "guard-rag",
+        "guardrails-rag-with-endee",
+        "crewlyze"
+      ],
+      "contentHtml": "<h2 id=\"crewai-the-multi-agent-ai-framework-you-should-be-using\">CrewAI — The Multi‑Agent AI Framework You Should Be Using</h2><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/669/1*kVkBh9jGISBNuM0xj6Oljg.png\" /></figure><h2 id=\"what-is-crewai\">What is crewAI?</h2><p>crewAI is an open-source multi-agent orchestration framework for AI workflows. You don’t just have a single LLM doing everything. You form a <em>crew</em> of agents, each with a role, goal, and backstory. They talk to each other, delegate tasks, use tools, and you get a whole team of AI rather than one agent.</p><p>Multi-agent systems are becoming <strong>the trend</strong> in agentic AI — frameworks where agents plan, choose tools, and work together.</p><h2 id=\"key-features-of-crewai\">Key Features of crewAI</h2><ul><li><strong>Role-based agents</strong>: Define agents with role, goal, backstory.</li><li><strong>Tool integration</strong>: Agents can use tools (search, Python, shell commands, LangChain).</li><li><strong>Multi-agent orchestration (crews)</strong>: Sequential, hierarchical, or custom task processes.</li><li><strong>Deploy anywhere</strong>: Cloud, self-hosted, local models.</li><li><strong>Monitoring + UI management</strong>: Track agents, metrics, versioning.</li><li><strong>Scalability</strong>: Handle multiple agents and complex workflows.</li></ul><h2 id=\"how-to-use-crewai-online-vs-offline-models\">How to Use crewAI: Online vs Offline Models</h2><h2 id=\"online-cloud-model\">Online / Cloud Model</h2><ul><li>Use crewAI hosted platform.</li><li>Connect to commercial LLMs (GPT-4, etc.) via API keys.</li><li>Drag &amp; drop workflow UI.</li><li>Pros: quick start. Cons: cost, Internet dependency.</li></ul><h2 id=\"offline-self-hosted-local-models\">Offline / Self-Hosted / Local Models</h2><ul><li>Use open-source library locally.</li><li>Connect to local LLMs (Llama, MPT, etc.).</li><li>Great for privacy and offline work.</li><li>Pros: control, cost savings. Cons: more setup, lower model quality (depending on model).</li></ul><h2 id=\"hybrid-recommendation\">Hybrid Recommendation</h2><p>Start locally for proof-of-concept, then scale to cloud when stronger LLMs are needed.</p><h2 id=\"building-projects-with-crewai\">Building Projects with crewAI</h2><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*APqyzcjIedWMYY6VRDMO6Q.avif\" /></figure><h2 id=\"step-1-install-setup\">Step 1: Install &amp; Setup</h2><pre>pip install crewai</pre><pre>from crewai import Agent, Crew, Task, Process<br>import os<br>os.environ[&quot;OPENAI_API_KEY&quot;] = &quot;your_key_here&quot;</pre><h2 id=\"step-2-define-agents\">Step 2: Define Agents</h2><pre>agent_data = Agent(role=&quot;Data Collector&quot;, goal=&quot;Collect raw transactional data&quot;, backstory=&quot;Seasoned data engineer&quot;)<br>agent_analyst = Agent(role=&quot;Data Analyst&quot;, goal=&quot;Clean, analyze and summarize data&quot;, backstory=&quot;Data scientist with 5 years experience&quot;)</pre><h2 id=\"step-3-define-tasks\">Step 3: Define Tasks</h2><pre>task1 = Task(description=&quot;Pull data from API and store CSV&quot;, agent=agent_data, expected_output=&quot;raw_data.csv&quot;)<br>task2 = Task(description=&quot;Load CSV, clean, produce summary report&quot;, agent=agent_analyst, expected_output=&quot;summary_report.pdf&quot;)</pre><h2 id=\"step-4-define-crew-process\">Step 4: Define Crew &amp; Process</h2><pre>crew = Crew(agents=[agent_data, agent_analyst], tasks=[task1, task2], process=Process.sequential, full_output=True, verbose=True)<br>crew.start()</pre><h2 id=\"step-5-build-gui-automation-optional\">Step 5: Build GUI / Automation (Optional)</h2><ul><li>Cloud: Use UI Studio to create GUI around your crew.</li><li>Local: Use Streamlit/Flask to trigger crew runs from a button.</li><li>Automation: Schedule via cron or cloud functions.</li></ul><h2 id=\"step-6-monitor-improve-deploy\">Step 6: Monitor, Improve &amp; Deploy</h2><ul><li>Use logging and callbacks to track performance.</li><li>Refine agent prompts, tasks, and tools.</li><li>Deploy to cloud or on-premises.</li></ul><h2 id=\"my-project-example\">My Project Example</h2><p><a href=\"https://github.com/sowmiyan-s/CrewAI-Data-Analyst-Agent\">https://github.com/sowmiyan-s/CrewAI-Data-Analyst-Agent</a></p><ul><li>Data-Analysis Agent Crew</li><li>Agent definitions, tasks, pipeline logic, basic GUI hooks</li><li>Fork and adapt for your own datasets</li></ul><h2 id=\"agent-examples-use-cases\">Agent Examples &amp; Use Cases</h2><ol><li><strong>Data-Analyst Crew</strong>: Collector → Analyst → Reporter → UI Automator</li><li><strong>Content Creation Crew</strong>: Researcher → Writer → Editor → Publisher</li><li><strong>Customer Support Crew</strong>: Ticket Collector → Triage → Resolver → Feedback</li><li><strong>Code Review Crew</strong>: Code Fetcher → Reviewer → Tester → Deployer</li></ol><h2 id=\"recommended-workflow-for-students\">Recommended Workflow for Students</h2><ol><li>Pick a dataset (e-commerce, crypto, IoT, etc.)</li><li>Fork your project repo and adapt</li><li>Define 3+ agents (collector, analyst, reporter)</li><li>Build tasks and optional tools</li><li>Optional GUI via Streamlit</li><li>Document architecture and workflow</li><li>Push to GitHub, link in resume</li></ol><h2 id=\"why-this-matters\">Why This Matters</h2><ul><li>Teaches <strong>systems thinking</strong> with multi-agent workflows.</li><li>Covers coding, deployment, UI integration → full-stack experience.</li><li>Builds portfolio projects that impress recruiters.</li><li>Introduces <strong>trending agentic AI</strong> concepts.</li></ul><h2 id=\"tips\">Tips</h2><ul><li>Start simple, build MVP crew first.</li><li>Keep agent roles distinct and goals clear.</li><li>Use memory/tools wisely.</li><li>Monitor output and iteratively improve.</li><li>Offline/local: choose lightweight models you can run locally.</li><li>Document workflow clearly for recruiters.</li><li>Publish and link your project.</li></ul>"
+    },
+    {
+      "slug": "how-i-built-a-small-language-model-slm-from-scratch-and-how-you-can-too",
+      "guid": "https://medium.com/p/b90d5cb8221c",
+      "title": "How I Built a Small Language Model (SLM) from Scratch — And How You Can Too",
+      "author": "Sowmiyan S",
+      "pubDate": "2025-10-15",
+      "updatedDate": "2025-10-15",
+      "displayDate": "Oct 15, 2025",
+      "readTime": "4 min read",
+      "wordCount": 817,
+      "mediumUrl": "https://medium.com/@sowmiyan_s_/how-i-built-a-small-language-model-slm-from-scratch-and-how-you-can-too-b90d5cb8221c",
+      "thumbnail": "https://cdn-images-1.medium.com/max/1024/1*XCJc16i9TKxthnFEFVXoDw.png",
+      "categories": [
+        "GENERATIVE AI TOOLS",
+        "TECHNOLOGY",
+        "LLM",
+        "AI",
+        "SMALL LANGUAGE MODEL"
+      ],
+      "excerpt": "A Small Language Model (SLM) is a lightweight version of the big boys (GPT, LLaMA, Mistral) — usually under 1 billion parameters — trained or fine-tuned for specific domains like coding help, internal chatbo...",
+      "headings": [
+        {
+          "id": "how-i-built-a-small-language-model-slm-from-scratch-and-how-you-can-too",
+          "text": "How I Built a Small Language Model (SLM) from Scratch — And How You Can Too",
+          "level": 3
+        },
+        {
+          "id": "what-s-an-slm",
+          "text": "🚀 What’s an SLM?",
+          "level": 3
+        },
+        {
+          "id": "step-1-define-the-goal",
+          "text": "🧩 Step 1: Define the Goal",
+          "level": 3
+        },
+        {
+          "id": "step-2-choose-your-approach",
+          "text": "🧠 Step 2: Choose Your Approach",
+          "level": 3
+        },
+        {
+          "id": "step-3-build-and-clean-your-dataset",
+          "text": "📚 Step 3: Build and Clean Your Dataset",
+          "level": 3
+        },
+        {
+          "id": "step-4-tokenization",
+          "text": "⚙️ Step 4: Tokenization",
+          "level": 3
+        },
+        {
+          "id": "step-5-pick-the-base-model",
+          "text": "🧩 Step 5: Pick the Base Model",
+          "level": 3
+        },
+        {
+          "id": "step-6-fine-tune-with-lora",
+          "text": "🔥 Step 6: Fine-Tune with LoRA",
+          "level": 3
+        },
+        {
+          "id": "step-7-evaluate",
+          "text": "🧮 Step 7: Evaluate",
+          "level": 3
+        },
+        {
+          "id": "step-8-compress-and-deploy",
+          "text": "⚡ Step 8: Compress and Deploy",
+          "level": 3
+        },
+        {
+          "id": "cost-breakdown",
+          "text": "💸 Cost Breakdown",
+          "level": 3
+        },
+        {
+          "id": "step-9-go-beyond",
+          "text": "🧠 Step 9: Go Beyond",
+          "level": 3
+        },
+        {
+          "id": "final-thoughts",
+          "text": "🎯 Final Thoughts",
+          "level": 3
+        }
+      ],
+      "relatedProjectIds": [
+        "thinai"
+      ],
+      "contentHtml": "<h2 id=\"how-i-built-a-small-language-model-slm-from-scratch-and-how-you-can-too\">How I Built a Small Language Model (SLM) from Scratch — And How You Can Too</h2><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*XCJc16i9TKxthnFEFVXoDw.png\" /></figure><h2 id=\"what-s-an-slm\">🚀 What’s an SLM?</h2><p>A <strong>Small Language Model (SLM)</strong> is a lightweight version of the big boys (GPT, LLaMA, Mistral) — usually under <strong>1 billion parameters</strong> — trained or fine-tuned for <strong>specific domains</strong> like coding help, internal chatbots, or educational Q&amp;A.</p><p>Why small? Because not everyone’s sitting on a GPU farm or an $800k compute budget.<br> SLMs can:</p><ul><li>Run on <strong>a single GPU or even CPU</strong> (with quantization)</li><li>Be <strong>trained/fine-tuned quickly</strong></li><li>Offer <strong>faster inference + lower cost</strong></li><li>Keep <strong>data private</strong> if you host it yourself</li></ul><h2 id=\"step-1-define-the-goal\">🧩 Step 1: Define the Goal</h2><p>Ask yourself — what do you want your model to <em>do</em>?</p><p>Examples:</p><ul><li>A chatbot for your startup docs</li><li>A code-completion model for Python</li><li>A summarizer for academic papers</li></ul><p>💡 Pro Tip: Start <strong>narrow</strong>. The smaller your use-case, the easier your model becomes to train efficiently.</p><h2 id=\"step-2-choose-your-approach\">🧠 Step 2: Choose Your Approach</h2><p>There are two main routes to build an SLM:</p><blockquote><strong>Option 1 — Fine-tune an existing model:</strong><br> This means taking a pre-trained model like GPT-2, TinyLLaMA, or Flan-T5 and training it further on your own dataset.<br> It’s fast, cost-effective, and works insanely well.</blockquote><blockquote><strong>Option 2 — Train from scratch:</strong><br> This means building your own transformer architecture and training it on raw data.<br> It’s expensive and complex but gives full control.</blockquote><h2 id=\"step-3-build-and-clean-your-dataset\">📚 Step 3: Build and Clean Your Dataset</h2><p>Data defines your model’s intelligence.</p><p>Collect relevant data — the kind your model will actually need.<br> For example, if you’re building a coding assistant, gather clean GitHub code snippets and developer Q&amp;A text.<br> If you’re building a customer-support bot, use real support tickets and FAQs.</p><p>After collecting, clean the data. Remove links, special characters, emojis, HTML, and unnecessary spacing.</p><p>Example quick cleaner:</p><pre>import re<br><br>def clean_text(text):<br>    text = re.sub(r&#39;http\\S+&#39;, &#39;&#39;, text)<br>    text = re.sub(r&#39;[^a-zA-Z0-9.,?!\\&#39;&quot; ]+&#39;, &#39;&#39;, text)<br>    text = re.sub(r&#39;\\s+&#39;, &#39; &#39;, text)<br>    return text.strip()</pre><h2 id=\"step-4-tokenization\">⚙️ Step 4: Tokenization</h2><p>Before training, your text needs to be broken down into small numerical chunks called <strong>tokens</strong>.<br> This step converts human-readable words into machine-understandable format.</p><p>Use a pre-built tokenizer if you’re fine-tuning a model. For example:</p><pre>from transformers import AutoTokenizer<br>tokenizer = AutoTokenizer.from_pretrained(&quot;gpt2&quot;)</pre><p>If you’re training from scratch, you can build your own tokenizer using <strong>SentencePiece</strong> or Hugging Face’s tokenizers library.</p><h2 id=\"step-5-pick-the-base-model\">🧩 Step 5: Pick the Base Model</h2><p>If you’re fine-tuning, start with something small and well-tested.<br> Models like GPT-2 Small, DistilGPT2, or Flan-T5 Small work great for chat, Q&amp;A, and summarization tasks.</p><p>These models are pre-trained on massive datasets, so they already “understand” language — you just teach them your domain’s accent.</p><h2 id=\"step-6-fine-tune-with-lora\">🔥 Step 6: Fine-Tune with LoRA</h2><p>This is the magic step that makes fine-tuning affordable.<br> <strong>LoRA (Low-Rank Adaptation)</strong> lets you train small adapter layers instead of retraining the entire model.<br> This saves more than 90% GPU memory and drastically cuts training time.</p><p>Install your stack first:</p><pre>pip install transformers datasets peft bitsandbytes accelerate</pre><p>Then use this code:</p><pre>from transformers import AutoModelForCausalLM, Trainer, TrainingArguments<br>from datasets import load_dataset<br>from peft import get_peft_model, LoraConfig, TaskType</pre><pre>dataset = load_dataset(&quot;json&quot;, data_files=&quot;mydata.jsonl&quot;, split=&quot;train&quot;)</pre><pre>model = AutoModelForCausalLM.from_pretrained(<br>    &quot;gpt2&quot;,<br>    load_in_8bit=True,<br>    device_map=&quot;auto&quot;<br>)</pre><pre>lora = LoraConfig(<br>    task_type=TaskType.CAUSAL_LM,<br>    r=8,<br>    lora_alpha=32,<br>    lora_dropout=0.1<br>)<br>model = get_peft_model(model, lora)</pre><pre>args = TrainingArguments(<br>    output_dir=&quot;./out&quot;,<br>    per_device_train_batch_size=4,<br>    num_train_epochs=3,<br>    fp16=True,<br>)</pre><pre>trainer = Trainer(<br>    model=model,<br>    args=args,<br>    train_dataset=dataset<br>)<br>trainer.train()</pre><p>That’s it. You’ve fine-tuned a language model on your own dataset.<br> No massive GPU farm required.</p><h2 id=\"step-7-evaluate\">🧮 Step 7: Evaluate</h2><p>Now test your model’s intelligence.<br> You can check its <strong>perplexity</strong> (how confused it is while predicting next words).<br> Lower perplexity = smarter model.</p><p>Then do human testing — ask it questions, give it prompts, see how accurate and fluent it responds.</p><h2 id=\"step-8-compress-and-deploy\">⚡ Step 8: Compress and Deploy</h2><p>After training, compress your model to make it lightweight and fast.<br> Quantization (4-bit or 8-bit) reduces model size without destroying quality.</p><p>Then deploy it as an API.<br> Here’s a simple FastAPI setup:</p><pre>from fastapi import FastAPI<br>from transformers import pipeline</pre><pre>app = FastAPI()<br>pipe = pipeline(&quot;text-generation&quot;, model=&quot;./out&quot;)</pre><pre>@app.get(&quot;/ask&quot;)<br>def ask(q: str):<br>    return {&quot;answer&quot;: pipe(q)[0][&#39;generated_text&#39;]}</pre><h2 id=\"cost-breakdown\">💸 Cost Breakdown</h2><p>You can fine-tune a 100–300 million parameter model for just a few dollars using cloud GPUs like RunPod, Lambda Labs, or Colab Pro.<br> Once trained, it can run smoothly on a single consumer GPU — even an RTX 3060 with 12GB VRAM if quantized.</p><h2 id=\"step-9-go-beyond\">🧠 Step 9: Go Beyond</h2><p>Once your SLM is live, explore more advanced techniques:</p><ul><li><strong>Knowledge Distillation:</strong> shrink a large model into a smaller one while keeping accuracy.</li><li><strong>RLHF:</strong> train it with feedback to behave more “human.”</li><li><strong>Custom Tokenizer:</strong> adapt to your language or niche vocabulary.</li><li><strong>Mixture of Experts (MoE):</strong> combine specialized small models for diverse tasks.</li></ul><p>This is where you start evolving from a fine-tuner to a real AI engineer.</p><h2 id=\"final-thoughts\">🎯 Final Thoughts</h2><p>The AI world isn’t just for tech giants anymore.<br> Anyone with purpose, focus, and a bit of patience can build a working language model today.</p>"
+    }
+  ]
+}

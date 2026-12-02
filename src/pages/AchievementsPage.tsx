@@ -4,9 +4,10 @@ import TechNav from '@/components/layout/TechNav';
 import Footer from '@/components/layout/Footer';
 import { certificatesList, Certificate } from '@/lib/certificates';
 import { fetchLeetCodeStats, fallbackLeetCodeStats, LeetCodeStats } from '@/lib/leetcode';
-import SEOKeywords from '@/components/common/SEOKeywords';
 import SEO from '@/components/common/SEO';
 import { FloatingCornerCloud } from '@/components/common/FloatingCornerCloud';
+import { SITE_IDENTITY } from '@/data/siteKnowledge';
+import { buildBreadcrumbSchema, buildPersonSchema } from '@/lib/schema';
 import { 
   BookOpen, 
   ArrowUpRight, 
@@ -123,11 +124,45 @@ export const AchievementsPage: React.FC = () => {
   return (
     <div className="relative min-h-screen bg-[#FAFAF9] text-zinc-900 selection:bg-red-600 selection:text-white font-sans overflow-x-hidden">
       <SEO 
-        title="Achievements, Publications & Certifications — Sowmiyan S"
-        description="Book publication, AI webinars, Indian patent, peer-reviewed journal papers, LeetCode metrics, and accredited certifications by Sowmiyan S."
-        canonical="https://www.sowmiyan.me/achievements"
+        title={`Achievements, Publications & Certifications — ${SITE_IDENTITY.name}`}
+        description="Amazon Kindle Python book, AI workshops, Indian Patent filing, IJCRT peer-reviewed research paper, LeetCode metrics, and technical certifications by Sowmiyan S."
+        canonical={`${SITE_IDENTITY.website}/achievements`}
+        keywords={[
+          'Sowmiyan S Achievements',
+          'Python for Beginners Amazon Kindle',
+          'IJCRT Cybersecurity Paper',
+          'Indian Patent Smart Waste Monitoring',
+          'ServiceNow AWS Microsoft GenAI Certifications',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildPersonSchema(),
+            {
+              '@type': 'Book',
+              name: 'Python for Beginners: Complete Guide & CheatSheet',
+              author: { '@id': `${SITE_IDENTITY.website}/#person` },
+              bookFormat: 'EBook',
+              url: 'https://www.amazon.in/Python-Beginners-Complete-guide-CheetSheet-ebook/dp/B0DJFNG36Y',
+            },
+            {
+              '@type': 'ScholarlyArticle',
+              headline: 'Cyber Threat Analysis & Mitigation Vectors',
+              author: { '@id': `${SITE_IDENTITY.website}/#person` },
+              isPartOf: {
+                '@type': 'Periodical',
+                name: 'International Journal of Creative Research Thoughts (IJCRT)',
+                issn: '2320-2882',
+              },
+              datePublished: '2024',
+            },
+            buildBreadcrumbSchema([
+              { name: 'Home', url: `${SITE_IDENTITY.website}/` },
+              { name: 'Achievements', url: `${SITE_IDENTITY.website}/achievements` },
+            ]),
+          ],
+        }}
       />
-      <SEOKeywords />
       <TechNav />
 
       {/* Decorative Dragon & Art Watermarks */}

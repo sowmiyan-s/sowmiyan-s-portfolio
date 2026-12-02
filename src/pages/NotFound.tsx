@@ -3,6 +3,7 @@ import { useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import CyberBackground from '@/components/effects/CyberBackground';
 import TechNav from '@/components/layout/TechNav';
+import SEO from '@/components/common/SEO';
 
 const NotFound = () => {
   const location = useLocation();
@@ -13,6 +14,11 @@ const NotFound = () => {
 
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-hidden">
+      <SEO
+        title="404 Page Not Found — Sowmiyan S"
+        description="The requested page could not be found."
+        robots="noindex, nofollow"
+      />
       <CyberBackground />
       <TechNav />
 

@@ -15,9 +15,10 @@ import {
 } from 'lucide-react';
 import TechNav from '@/components/layout/TechNav';
 import Footer from '@/components/layout/Footer';
-import SEOKeywords from '@/components/common/SEOKeywords';
 import SEO from '@/components/common/SEO';
 import { FloatingCornerCloud } from '@/components/common/FloatingCornerCloud';
+import { SITE_IDENTITY } from '@/data/siteKnowledge';
+import { buildBreadcrumbSchema, buildPersonSchema } from '@/lib/schema';
 import { toast } from '@/hooks/use-toast';
 
 const EMAIL = "sowmiyan.s.dev@gmail.com";
@@ -153,11 +154,27 @@ const ContactPage: React.FC = () => {
       className="relative min-h-screen bg-[#FAFAF9] text-zinc-900 selection:bg-red-600 selection:text-white font-sans overflow-x-hidden"
     >
       <SEO
-        title="Contact Sowmiyan S — AI Engineer & Software Developer"
-        description="Get in touch with Sowmiyan S for full-time engineering roles, freelance projects, and open collaborations."
-        canonical="https://www.sowmiyan.me/contact"
+        title={`Contact ${SITE_IDENTITY.name} — ${SITE_IDENTITY.fullTitle}`}
+        description={`Contact ${SITE_IDENTITY.name} (${SITE_IDENTITY.email}) for full-time AI engineering roles, freelance AI/web projects, and open-source collaborations.`}
+        canonical={`${SITE_IDENTITY.website}/contact`}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildPersonSchema(),
+            {
+              '@type': 'ContactPage',
+              '@id': `${SITE_IDENTITY.website}/contact#contactpage`,
+              url: `${SITE_IDENTITY.website}/contact`,
+              name: `Contact ${SITE_IDENTITY.name}`,
+              mainEntity: { '@id': `${SITE_IDENTITY.website}/#person` },
+            },
+            buildBreadcrumbSchema([
+              { name: 'Home', url: `${SITE_IDENTITY.website}/` },
+              { name: 'Contact', url: `${SITE_IDENTITY.website}/contact` },
+            ]),
+          ],
+        }}
       />
-      <SEOKeywords />
 
       {/* ─── Decorative Floating Clouds ─── */}
       <FloatingCornerCloud

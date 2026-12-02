@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Github,
   ExternalLink,
@@ -222,7 +223,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         {/* Card Body */}
         <div className="p-4 sm:p-6 flex flex-col gap-2.5 sm:gap-3">
           <h3 className="text-lg sm:text-2xl font-heading font-black text-zinc-950 uppercase tracking-tight group-hover:text-red-600 transition-colors leading-tight">
-            {project.title}
+            <Link to={`/project/${project.id}`} className="hover:underline">
+              {project.title}
+            </Link>
           </h3>
 
           <p className="text-xs font-sans font-bold text-red-600 uppercase tracking-wide leading-tight">
@@ -249,32 +252,37 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
       {/* Card Action Footer */}
       <div className="p-4 sm:p-5 pt-0 mt-1 sm:mt-2">
-        <div className="pt-4 border-t-2 border-zinc-100 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+        <div className="pt-4 border-t-2 border-zinc-100 flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
+            <Link
+              to={`/project/${project.id}`}
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-red-600 hover:bg-red-700 text-white border-2 border-zinc-900 text-xs font-sans font-bold uppercase tracking-wider transition-colors shadow-[2px_2px_0px_#18181B]"
+            >
+              <span>Case Study</span>
+              <ArrowUpRight size={12} />
+            </Link>
+
             {project.githubUrl ? (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-zinc-900 hover:bg-red-600 text-white border-2 border-zinc-900 text-xs font-sans font-bold uppercase tracking-wider transition-colors shadow-[2px_2px_0px_#18181B]"
+                className="inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-900 hover:bg-zinc-800 text-white border-2 border-zinc-900 text-xs font-sans font-bold uppercase tracking-wider transition-colors shadow-[2px_2px_0px_#18181B]"
               >
                 <Github size={13} />
                 <span>GitHub</span>
-                <ArrowUpRight size={12} />
               </a>
-            ) : (
-              <span className="text-xs font-sans text-zinc-400">Proprietary</span>
-            )}
+            ) : null}
 
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-stone-100 text-zinc-950 border-2 border-zinc-900 text-xs font-sans font-bold uppercase tracking-wider transition-colors shadow-[2px_2px_0px_#18181B]"
+                className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-stone-100 text-zinc-950 border-2 border-zinc-900 text-xs font-sans font-bold uppercase tracking-wider transition-colors shadow-[2px_2px_0px_#18181B]"
               >
                 <ExternalLink size={13} />
-                <span>Demo</span>
+                <span>{project.demoLabel || 'Demo'}</span>
               </a>
             )}
           </div>

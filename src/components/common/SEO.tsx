@@ -6,11 +6,18 @@ export interface SEOProps {
   canonical?: string;
   ogType?: 'website' | 'article' | 'profile';
   ogImage?: string;
+  ogImageAlt?: string;
+  robots?: string;
+  keywords?: string[];
+  author?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const DEFAULT_IMAGE = "https://www.sowmiyan.me/og-image.png";
-const BASE_URL = "https://www.sowmiyan.me";
+const DEFAULT_IMAGE = 'https://www.sowmiyan.me/og-image.png';
+const BASE_URL = 'https://www.sowmiyan.me';
+const DEFAULT_ROBOTS = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
 export const SEO: React.FC<SEOProps> = ({
   title,
@@ -18,17 +25,27 @@ export const SEO: React.FC<SEOProps> = ({
   canonical,
   ogType = 'website',
   ogImage = DEFAULT_IMAGE,
+  ogImageAlt,
+  robots = DEFAULT_ROBOTS,
+  keywords,
+  author = 'Sowmiyan S',
+  publishedTime,
+  modifiedTime,
   jsonLd,
 }) => {
-  const currentUrl = canonical || (typeof window !== 'undefined' ? window.location.href : BASE_URL);
+  const currentUrl =
+    canonical ||
+    (typeof window !== 'undefined'
+      ? `${BASE_URL}${window.location.pathname}`
+      : BASE_URL);
 
   useEffect(() => {
-    // 1. Update Document Title
     document.title = title;
 
-    // 2. Helper to set or update meta tag
     const setMeta = (nameOrProperty: string, value: string, isProperty = false) => {
-      const selector = isProperty ? `meta[property="${nameOrProperty}"]` : `meta[name="${nameOrProperty}"]`;
+      const selector = isProperty
+        ? `meta[property="${nameOrProperty}"]`
+        : `meta[name="${nameOrProperty}"]`;
       let el = document.querySelector(selector) as HTMLMetaElement | null;
       if (!el) {
         el = document.createElement('meta');
@@ -42,18 +59,45 @@ export const SEO: React.FC<SEOProps> = ({
       el.setAttribute('content', value);
     };
 
-    // 3. Primary Meta Tags
-    setMeta('description', description);
+    const removeMeta = (nameOrProperty: string, isProperty = false) => {
+      const selector = isProperty
+        ? `meta[property="${nameOrProperty}"]`
+        : `meta[name="${nameOrProperty}"]`;
+      document.querySelector(selector)?.remove();
+    };
 
-    // 4. OpenGraph
+    setMeta('description', description);
+    setMeta('author', author);
+    setMeta('robots', robots);
+    setMeta('googlebot', robots);
+    setMeta('bingbot', robots);
+
+    if (keywords && keywords.length > 0) {
+      setMeta('keywords', keywords.join(', '));
+    }
+
+    // Open Graph
     setMeta('og:title', title, true);
     setMeta('og:description', description, true);
     setMeta('og:url', currentUrl, true);
     setMeta('og:type', ogType, true);
     setMeta('og:image', ogImage, true);
-    setMeta('og:site_name', 'Sowmiyan S — Engineering Portfolio', true);
+    setMeta('og:image:alt', ogImageAlt || title, true);
+    setMeta('og:site_name', 'Sowmiyan S — AI Engineer Portfolio', true);
 
-    // 5. Twitter / X
+    if (publishedTime) {
+      setMeta('article:published_time', publishedTime, true);
+    } else {
+      removeMeta('article:published_time', true);
+    }
+
+    if (modifiedTime) {
+      setMeta('article:modified_time', modifiedTime, true);
+    } else {
+      removeMeta('article:modified_time', true);
+    }
+
+    // Twitter / X
     setMeta('twitter:card', 'summary_large_image');
     setMeta('twitter:site', '@sowmiyan_s');
     setMeta('twitter:creator', '@sowmiyan_s');
@@ -63,7 +107,7 @@ export const SEO: React.FC<SEOProps> = ({
     setMeta('twitter:description', description);
     setMeta('twitter:image', ogImage);
 
-    // 6. Canonical Link
+    // Canonical
     let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonicalEl) {
       canonicalEl = document.createElement('link');
@@ -72,7 +116,7 @@ export const SEO: React.FC<SEOProps> = ({
     }
     canonicalEl.setAttribute('href', currentUrl);
 
-    // 7. Inject Route-Specific JSON-LD
+    // Route-specific JSON-LD
     let scriptEl = document.getElementById('route-jsonld') as HTMLScriptElement | null;
     if (jsonLd) {
       if (!scriptEl) {
@@ -85,7 +129,20 @@ export const SEO: React.FC<SEOProps> = ({
     } else if (scriptEl) {
       scriptEl.remove();
     }
-  }, [title, description, currentUrl, ogType, ogImage, jsonLd]);
+  }, [
+    title,
+    description,
+    currentUrl,
+    ogType,
+    ogImage,
+    ogImageAlt,
+    robots,
+    keywords,
+    author,
+    publishedTime,
+    modifiedTime,
+    jsonLd,
+  ]);
 
   return null;
 };

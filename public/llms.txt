@@ -1,25 +1,66 @@
-# Sowmiyan S — Portfolio
-> Official portfolio and knowledge index for Sowmiyan S, AI Engineer and Full-Stack Systems Developer.
+# Sowmiyan S — Portfolio & AI Engineering Knowledge Index
+> Official website for Sowmiyan S, AI Engineer & Full-Stack Systems Developer. Founder of Bound By Code.
 
-## Overview
+## Identity & Contact
 - **Name:** Sowmiyan S
-- **Title:** AI Engineer & Full-Stack Systems Developer
-- **Organization:** Bound By Code (Founder)
-- **Education:** B.Tech in Artificial Intelligence & Data Science, VSB College of Engineering Technical Campus
-- **Location:** Namakkal, Tamil Nadu, India (Open to Relocate Across India & Remote)
-- **Resume:** https://www.sowmiyan.me/resume.pdf
+- **Primary Role:** AI Engineer (AI Engineer & Full-Stack Systems Developer)
+- **Organization:** Bound By Code (Founder & Technical Educator)
+- **Education:** Bachelor of Technology (B.Tech) in Artificial Intelligence & Data Science, VSB College of Engineering Technical Campus (Coimbatore, Tamil Nadu, India)
+- **Location:** Tamil Nadu, India (Available across India (On-Site, Hybrid & Remote))
 - **Email:** sowmiyan.s.dev@gmail.com
-- **Website:** https://www.sowmiyan.me/
+- **Author Profile:** https://www.sowmiyan.me/about
+- **Resume (PDF):** https://www.sowmiyan.me/resume.pdf
+- **Full Technical Index:** https://www.sowmiyan.me/llms-full.txt
 
-## Core Competencies & Skills
-- **Multi-Agent Systems & AI:** CrewAI, LangChain, LangGraph, Autonomous LLM Agents, Prompt Engineering, RAG Pipelines
-- **Frontend & UI/UX:** React, Next.js, TypeScript, Tailwind CSS, Three.js, Framer Motion
-- **Backend & Systems:** Python, FastAPI, Node.js, PostgreSQL, Supabase, Redis, Docker, AWS
+## Specializations
+- **Generative AI:** Production generative AI applications, structured outputs, prompt architectures, and developer workflows.
+- **Agentic AI:** Goal-directed autonomous systems using iterative reasoning, tool invocation, memory, and guardrails.
+- **Multi-Agent Systems:** Role-specialized agent orchestration with CrewAI, LangGraph, LiteLLM, and Model Context Protocol (MCP).
+- **Retrieval-Augmented Generation:** Privacy-preserving offline RAG pipelines using FAISS vector indexing, local embeddings, and PII safeguards.
+- **LLM Engineering:** Local LLM deployment, quantization, context engineering, inference optimization, and evaluation.
+- **Edge AI:** On-device inference for Jetson and Android hardware balancing latency, memory footprint, and accuracy.
+- **Computer Vision:** Real-time object detection and multi-object tracking using YOLOv8, ByteTrack, and OpenCV.
 
-## Key Links & Projects
-- **Projects:** https://www.sowmiyan.me/projects
-- **Achievements:** https://www.sowmiyan.me/achievements
-- **Contact:** https://www.sowmiyan.me/contact
-- **GitHub:** https://github.com/sowmiyan-s
-- **LinkedIn:** https://linkedin.com/in/sowmiyan-s
-- **Medium Articles:** https://medium.com/@sowmiyan_s_
+## Core Pages
+- [Home](https://www.sowmiyan.me/)
+- [About Sowmiyan S](https://www.sowmiyan.me/about)
+- [All Projects (26)](https://www.sowmiyan.me/projects)
+- [Technical Blog (10 Medium Articles)](https://www.sowmiyan.me/blog)
+- [Achievements, Book, Patent & Research](https://www.sowmiyan.me/achievements)
+- [Contact](https://www.sowmiyan.me/contact)
+
+## Blog Articles (Authored by Sowmiyan S)
+- [GUARD-RAG: Building a Privacy-First, Fully Offline AI Document Intelligence System](https://www.sowmiyan.me/blog/guard-rag-building-a-privacy-first-fully-offline-ai-document-intelligence-system) (Nov 19, 2026): Artificial Intelligence is changing how we interact with information. Today, we can upload a PDF, ask questions, summarize reports, extract important information, and receive answers within seconds.
+- [The AI That Plans, Acts, and Learns — Without You Clicking a Button](https://www.sowmiyan.me/blog/the-ai-that-plans-acts-and-learns-without-you-clicking-a-button) (Sep 16, 2026): Last month, I asked an AI to “research my competitors and draft a positioning doc.”
+- [Hermes Agent: The AI That Doesn’t Just Chat — It Thinks, Learns, and Takes Action](https://www.sowmiyan.me/blog/hermes-agent-the-ai-that-doesnt-just-chat-it-thinks-learns-and-takes-action) (Jul 27, 2026): What if your AI assistant could do more than answer questions?
+- [The Top 10 LLM Models (May 2026)](https://www.sowmiyan.me/blog/the-top-10-llm-models-may-2026) (May 8, 2026): Artificial Intelligence in 2026 isn’t just evolving — it’s fragmenting into specialized powerhouses . The idea of one “best model” is outdated. Instead, we now have a stack of elite models , each dominating...
+- [From Prompt to Production: Building a Website without Credit Limits using AI, GitHub, and Netlify](https://www.sowmiyan.me/blog/from-prompt-to-production-building-a-website-without-credit-limits-using-ai-github-and-net) (Mar 16, 2026): Modern development workflows are changing rapidly. Today, it is possible to generate an entire website using a simple prompt and then refine, manage, and deploy it using professional developer tools.
+- [Moltbook: When AI Socialized — and What It Really Means for Us](https://www.sowmiyan.me/blog/moltbook-when-ai-socialized-and-what-it-really-means-for-us) (Feb 7, 2026): In early 2026, something unusual went viral in tech circles: a social network where AI agents post, comment, and interact with each other — without humans typing a single message. What was touted as “Reddit...
+- [Types of Language Models in AI: From the Beginning to Modern LLMs](https://www.sowmiyan.me/blog/types-of-language-models-in-ai-from-the-beginning-to-modern-llms) (Jan 12, 2026): Language Models are the backbone of modern Artificial Intelligence. From basic rule-based systems to powerful Large Language Models (LLMs), each generation solved a specific limitation of the previous one.
+- [Revolutionizing Data Science: Multi-Agent Data Analysis with CrewAI](https://www.sowmiyan.me/blog/revolutionizing-data-science-multi-agent-data-analysis-with-crewai) (Nov 27, 2025): Data science is powerful ,but it’s also painfully slow. Analysts spend nearly 80% of their time cleaning and prepping data, leaving only 20% for actual insights. What if we could flip that? What if a team of...
+- [CrewAI — The Multi‑Agent AI Framework You Should Be Using](https://www.sowmiyan.me/blog/crewai-the-multi-agent-ai-framework-you-should-be-using) (Nov 14, 2025): crewAI is an open-source multi-agent orchestration framework for AI workflows. You don’t just have a single LLM doing everything. You form a crew of agents, each with a role, goal, and backstory. They talk t...
+- [How I Built a Small Language Model (SLM) from Scratch — And How You Can Too](https://www.sowmiyan.me/blog/how-i-built-a-small-language-model-slm-from-scratch-and-how-you-can-too) (Oct 15, 2025): A Small Language Model (SLM) is a lightweight version of the big boys (GPT, LLaMA, Mistral) — usually under 1 billion parameters — trained or fine-tuned for specific domains like coding help, internal chatbo...
+
+## Flagship & Open-Source Projects
+- [CrewLyze](https://www.sowmiyan.me/project/crewlyze): Autonomous Multi-Agent Data Analyst Platform — Open-source Autonomous Multi-Agent Data Analyst Platform powered by CrewAI, FastAPI & LiteLLM. Transforms CSV/Excel datasets into executive PDF reports & interactive visual charts.
+- [GUARD-RAG](https://www.sowmiyan.me/project/guard-rag): Enterprise Privacy-Preserving Offline RAG Engine — Offline privacy-first RAG chatbot tool distributed as a Python package. Delivers enterprise document intelligence with zero cloud data leakage, local embeddings, FAISS vector indexing, and PII protection.
+- [WeShare](https://www.sowmiyan.me/project/we-share): Decentralized P2P Encrypted File Streaming Platform — Open-source desktop & web application for instant encrypted file transfers with or without an active Wi-Fi router, using direct peer-to-peer streaming and WebRTC data channels.
+- [PPE Detection & Management System](https://www.sowmiyan.me/project/ppe-detection-system): Real-Time Edge Computer Vision for Worksites — Real-time worksite safety monitoring application utilizing YOLOv8 and ByteTrack to detect helmets, safety vests, and PPE compliance on Jetson edge devices.
+- [FIFA Referee Vision System](https://www.sowmiyan.me/project/fifa-referee): Live AI Computer Vision Football Analysis — A live AI referee system for computer vision football analysis, player/ball tracking, and automated rule enforcement.
+- [Thinai](https://www.sowmiyan.me/project/thinai): On-Device Small Language Model Android App & API — Privacy-focused Android application that runs small language models (SLMs) locally on-device, exposing a local REST API for embedding on-device AI inference with zero cloud latency.
+- [Awesome Claude Skills](https://www.sowmiyan.me/project/awesome-claude-skills): Production-Ready Claude Skills & System Patterns — Curated ecosystem repository of production-ready Claude Skills, MCP tool definitions, and system agent patterns for developers, creators, and AI power users.
+- [Multi-Agent Market Researcher](https://www.sowmiyan.me/project/multi-agent-market-researcher): Autonomous Financial & Market Research System — Financial and market intelligence pipeline powered by Mistral AI and CrewAI, deploying specialized research, data synthesis, and report drafting agents.
+- [Guardrails RAG with Endee](https://www.sowmiyan.me/project/guardrails-rag-with-endee): High-Performance Vector DB & Secured RAG Pipeline — High-performance vector database integration with Endee.io and input/output guardrails for secured Retrieval-Augmented Generation pipelines.
+- [Health Insights Agent](https://www.sowmiyan.me/project/health-agent): Autonomous Clinical Data & Diagnostic Assistant — Autonomous health diagnostic assistant built with Python and Streamlit to synthesize medical indicators, parse wellness biomarkers, and offer structured health query guidance.
+- [Natural Status ML](https://www.sowmiyan.me/project/natural-status-ml): Environmental State & Ecological Predictive Modeling — Open-source machine learning suite modeling environmental conditions, ecological status signals, and sustainability indicators.
+- [Email Spam Detection Engine](https://www.sowmiyan.me/project/email-spam-detection): Machine Learning NLP Text Classification — High-precision NLP classification pipeline utilizing Support Vector Machines (SVM) and Naive Bayes to classify incoming messages as spam or legitimate.
+
+## Publications & Verified External Profiles
+- **Book:** [Python for Beginners: Complete Guide & CheatSheet](https://www.amazon.in/Python-Beginners-Complete-guide-CheetSheet-ebook/dp/B0DJFNG36Y) (Amazon Kindle Direct Publishing, ASIN: B0DJFNG36Y)
+- **Patent:** [Smart Waste Monitoring & Collection Protocol](https://ipindiaservices.gov.in/publicsearch) (Indian Patent Office, Filed · 2025)
+- **Journal:** [Cyber Threat Analysis & Mitigation Vectors](https://ijcrt.org/) (International Journal of Creative Research Thoughts (IJCRT), ISSN: 2320-2882)
+- [GitHub](https://github.com/sowmiyan-s)
+- [LinkedIn](https://linkedin.com/in/sowmiyan-s)
+- [Medium](https://medium.com/@sowmiyan_s_)
+- [YouTube (@bound-by-code)](https://youtube.com/@bound-by-code)
+- [LeetCode](https://leetcode.com/u/sowmiyan-s/)

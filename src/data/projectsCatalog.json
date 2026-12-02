@@ -1,0 +1,1343 @@
+{
+  "categories": [
+    {
+      "id": "freelance",
+      "num": "01",
+      "title": "Freelance Projects",
+      "subtitle": "Client Platforms, 3D Web Solutions & Production Systems",
+      "desc": "Bespoke client web applications, 3D showroom portals, symposium platforms, and automated hiring tools."
+    },
+    {
+      "id": "contribution",
+      "num": "02",
+      "title": "Open Source Contributions",
+      "subtitle": "Community Tooling, On-Device AI & Developer Ecosystems",
+      "desc": "Publicly maintained skills, on-device SLM runtimes, health diagnostic agents, and developer tooling."
+    },
+    {
+      "id": "ai",
+      "num": "03",
+      "title": "AI Projects",
+      "subtitle": "Multi-Agent Frameworks, Offline RAG & Computer Vision Systems",
+      "desc": "Autonomous multi-agent data platforms, privacy-first offline RAG packages, edge vision safety systems, and ML classifiers."
+    },
+    {
+      "id": "website",
+      "num": "04",
+      "title": "Websites & Platforms",
+      "subtitle": "Developer Analytics Portals, Conversational Apps & Award-Winning Platforms",
+      "desc": "Interactive LeetCode analytics platforms, private AI chat assistants, and national award-winning environmental systems."
+    },
+    {
+      "id": "other",
+      "num": "05",
+      "title": "Other Projects & Tools",
+      "subtitle": "P2P Networking, Mobile Utilities & Power BI Dashboards",
+      "desc": "Zero-cloud P2P streaming protocols, mobile grocery comparators, GPS geotagging utilities, and BI intelligence dashboards."
+    }
+  ],
+  "projects": [
+    {
+      "id": "crewlyze",
+      "repoName": "crewlyze",
+      "aliases": [
+        "crewlyze-ai"
+      ],
+      "title": "CrewLyze",
+      "tagline": "Autonomous Multi-Agent Data Analyst Platform",
+      "category": "ai",
+      "categoryLabel": "AI & Multi-Agent",
+      "description": "Open-source Autonomous Multi-Agent Data Analyst Platform powered by CrewAI, FastAPI & LiteLLM. Transforms CSV/Excel datasets into executive PDF reports & interactive visual charts.",
+      "tech": [
+        "CrewAI",
+        "LangChain",
+        "FastAPI",
+        "Python",
+        "LiteLLM",
+        "Ollama"
+      ],
+      "image": "/projects/crewlyze.png",
+      "githubUrl": "https://github.com/sowmiyan-s/crewlyze",
+      "demoUrl": "https://www.npmjs.com/package/crewlyze",
+      "demoLabel": "NPM Package",
+      "featured": true,
+      "featuredRank": 1,
+      "year": "2026",
+      "lastUpdated": "2026-08-18",
+      "badge": "Flagship AI",
+      "knowledge": {
+        "problem": "Exploratory data analysis (EDA), statistical profiling, visualization, and executive reporting on raw CSV or Excel datasets typically require repetitive manual Python scripting and BI formatting.",
+        "howItWorks": "CrewLyze orchestrates a multi-agent CrewAI pipeline over a FastAPI backend and LiteLLM model router. Uploaded tabular datasets are profiled for schema, missing values, and distributions; specialized analyst, visualization, and reporting agents execute deterministic pandas/plotting operations and synthesize findings into structured interactive charts and PDF executive briefs.",
+        "architectureNodes": [
+          {
+            "stage": "01. Ingestion",
+            "label": "CSV / Excel Upload",
+            "detail": "FastAPI endpoint validates schema, row types, and dataset summary statistics."
+          },
+          {
+            "stage": "02. Orchestration",
+            "label": "CrewAI Agent Crew",
+            "detail": "Planner, Data Analyst, Visualization, and Report Writer agents coordinate sequentially."
+          },
+          {
+            "stage": "03. Model Router",
+            "label": "LiteLLM / Ollama",
+            "detail": "Unified interface supporting cloud APIs or local Ollama LLMs with structured outputs."
+          },
+          {
+            "stage": "04. Artifacts",
+            "label": "Charts & PDF Report",
+            "detail": "Generates reproducible statistical plots and formatted executive PDF deliverables."
+          }
+        ],
+        "technicalHighlights": [
+          "Role-separated multi-agent design avoids single-prompt context overload when analyzing wide datasets.",
+          "LiteLLM abstraction enables swapping between cloud models and local Ollama inference without rewriting agent logic.",
+          "Distributed via both GitHub source and npm CLI wrapper for rapid developer onboarding."
+        ],
+        "tradeoffs": "Multi-agent sequential execution increases token latency compared to one-shot scripts, so schema profiling is pre-computed deterministically in Python before agent reasoning begins.",
+        "verification": [
+          {
+            "label": "GitHub Repository (sowmiyan-s/crewlyze)",
+            "url": "https://github.com/sowmiyan-s/crewlyze"
+          },
+          {
+            "label": "npm Package (crewlyze)",
+            "url": "https://www.npmjs.com/package/crewlyze"
+          }
+        ],
+        "relatedProjectIds": [
+          "multi-agent-market-researcher",
+          "guard-rag"
+        ],
+        "relatedBlogSlugs": [
+          "revolutionizing-data-science-multi-agent-data-analysis-with-crewai",
+          "crewai-the-multi-agent-ai-framework-you-should-be-using"
+        ]
+      }
+    },
+    {
+      "id": "guard-rag",
+      "repoName": "GUARD-RAG",
+      "aliases": [
+        "guardrag",
+        "guard-rag-ai",
+        "GUARD-RAG"
+      ],
+      "title": "GUARD-RAG",
+      "tagline": "Enterprise Privacy-Preserving Offline RAG Engine",
+      "category": "ai",
+      "categoryLabel": "AI & RAG",
+      "description": "Offline privacy-first RAG chatbot tool distributed as a Python package. Delivers enterprise document intelligence with zero cloud data leakage, local embeddings, FAISS vector indexing, and PII protection.",
+      "tech": [
+        "LangChain",
+        "FAISS",
+        "Python",
+        "Ollama",
+        "PyPI"
+      ],
+      "image": "/projects/guardrag.png",
+      "githubUrl": "https://github.com/sowmiyan-s/GUARD-RAG",
+      "demoUrl": "https://pypi.org/project/guard-rag/",
+      "demoLabel": "PyPI Package",
+      "featured": true,
+      "featuredRank": 2,
+      "year": "2026",
+      "lastUpdated": "2026-08-18",
+      "badge": "Flagship AI",
+      "knowledge": {
+        "problem": "Organizations handling confidential legal, healthcare, or internal engineering documents cannot send proprietary text to third-party cloud LLM or embedding APIs due to privacy and compliance risks.",
+        "howItWorks": "GUARD-RAG runs an end-to-end local Retrieval-Augmented Generation pipeline packaged for Python (PyPI). Documents are parsed and chunked locally, scrubbed/checked by PII guardrails, embedded with local models, indexed in Meta FAISS on disk, and queried via local Ollama LLMs with grounded source citations.",
+        "architectureNodes": [
+          {
+            "stage": "01. Document Parsing",
+            "label": "Local Chunker & PII Guard",
+            "detail": "Extracts text locally and applies privacy/PII filtering before indexing."
+          },
+          {
+            "stage": "02. Embeddings",
+            "label": "Local Embedding Model",
+            "detail": "Generates dense vector representations completely offline."
+          },
+          {
+            "stage": "03. Vector Store",
+            "label": "FAISS Local Index",
+            "detail": "Stores and searches high-dimensional vectors on local disk with sub-second similarity lookup."
+          },
+          {
+            "stage": "04. Grounded Generation",
+            "label": "Ollama Local LLM",
+            "detail": "Synthesizes strictly retrieved-context answers with zero external network calls."
+          }
+        ],
+        "technicalHighlights": [
+          "Zero-exfiltration architecture: embedding, indexing, retrieval, and generation all execute locally.",
+          "Packaged on PyPI (guard-rag) for single-command installation in air-gapped or local developer environments.",
+          "Combines FAISS similarity search with PII-aware guardrails to reduce sensitive exposure."
+        ],
+        "tradeoffs": "Local inference throughput and context window capacity depend on host RAM/VRAM compared to hosted frontier models, making chunk size tuning and top-k retrieval precision critical.",
+        "verification": [
+          {
+            "label": "GitHub Repository (sowmiyan-s/GUARD-RAG)",
+            "url": "https://github.com/sowmiyan-s/GUARD-RAG"
+          },
+          {
+            "label": "PyPI Package (guard-rag)",
+            "url": "https://pypi.org/project/guard-rag/"
+          }
+        ],
+        "relatedProjectIds": [
+          "guardrails-rag-with-endee",
+          "crewlyze"
+        ],
+        "relatedBlogSlugs": [
+          "guard-rag-building-a-privacy-first-fully-offline-ai-document-intelligence-system"
+        ]
+      }
+    },
+    {
+      "id": "we-share",
+      "repoName": "We-Share",
+      "aliases": [
+        "weshare",
+        "we-share-app",
+        "We-Share"
+      ],
+      "title": "WeShare",
+      "tagline": "Decentralized P2P Encrypted File Streaming Platform",
+      "category": "other",
+      "categoryLabel": "Systems & Networking",
+      "description": "Open-source desktop & web application for instant encrypted file transfers with or without an active Wi-Fi router, using direct peer-to-peer streaming and WebRTC data channels.",
+      "tech": [
+        "C#",
+        ".NET",
+        "React",
+        "TypeScript",
+        "WebRTC"
+      ],
+      "image": "/projects/weshare.png",
+      "githubUrl": "https://github.com/sowmiyan-s/We-Share",
+      "demoUrl": "https://we-share-app.vercel.app",
+      "demoLabel": "Live Web App",
+      "featured": true,
+      "featuredRank": 3,
+      "year": "2026",
+      "lastUpdated": "2026-08-18",
+      "badge": "Flagship Web",
+      "knowledge": {
+        "problem": "Transferring large files across devices often depends on cloud upload limits, slow internet connections, or shared Wi-Fi routers that may be unavailable or untrusted.",
+        "howItWorks": "WeShare pairs a native C#/.NET desktop runtime with a React + TypeScript WebRTC web interface. Peers establish encrypted direct data channels over local network links or direct hotspot/ad-hoc discovery, streaming file chunks directly from sender to receiver without storing files on intermediate servers.",
+        "architectureNodes": [
+          {
+            "stage": "01. Peer Discovery",
+            "label": "Signaling / Local Link",
+            "detail": "Establishes session handshake across LAN or routerless local peer connections."
+          },
+          {
+            "stage": "02. Transport",
+            "label": "WebRTC / Direct Socket",
+            "detail": "Opens DTLS-encrypted peer-to-peer data channels."
+          },
+          {
+            "stage": "03. Chunk Streaming",
+            "label": "Buffered Binary Transfer",
+            "detail": "Streams file chunks with backpressure handling to keep memory usage bounded."
+          },
+          {
+            "stage": "04. Client Surfaces",
+            "label": ".NET Desktop + React Web",
+            "detail": "Cross-device compatibility between Windows desktop and browser clients."
+          }
+        ],
+        "technicalHighlights": [
+          "Direct peer-to-peer binary streaming avoids cloud storage bottlenecks and third-party server persistence.",
+          "Supports both browser-to-browser WebRTC transfers and native C#/.NET desktop workflows."
+        ],
+        "tradeoffs": "Browser WebRTC clients still require an initial signaling exchange when across NATs, whereas local subnet transfers avoid external relay bandwidth.",
+        "verification": [
+          {
+            "label": "GitHub Repository (sowmiyan-s/We-Share)",
+            "url": "https://github.com/sowmiyan-s/We-Share"
+          },
+          {
+            "label": "Live Web Portal",
+            "url": "https://we-share-app.vercel.app"
+          }
+        ],
+        "relatedProjectIds": [
+          "crewlyze",
+          "thinai"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "ppe-detection-system",
+      "repoName": "PPE-Detection-and-Management-System",
+      "aliases": [
+        "PPE-Detection-and-Management-System"
+      ],
+      "title": "PPE Detection & Management System",
+      "tagline": "Real-Time Edge Computer Vision for Worksites",
+      "category": "ai",
+      "categoryLabel": "Computer Vision",
+      "description": "Real-time worksite safety monitoring application utilizing YOLOv8 and ByteTrack to detect helmets, safety vests, and PPE compliance on Jetson edge devices.",
+      "tech": [
+        "YOLOv8",
+        "ByteTrack",
+        "Jetson",
+        "TypeScript",
+        "React"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/PPE-Detection-and-Management-System",
+      "githubUrl": "https://github.com/sowmiyan-s/PPE-Detection-and-Management-System",
+      "year": "2026",
+      "lastUpdated": "2026-08-01",
+      "badge": "Edge Vision",
+      "knowledge": {
+        "problem": "Manual safety compliance auditing on industrial and construction worksites cannot scale continuously across multiple camera feeds without real-time automated detection.",
+        "howItWorks": "Video streams are processed on-device by a YOLOv8 object detector trained for helmets, vests, and worker classes, paired with ByteTrack multi-object tracking to maintain persistent worker IDs across frames and avoid duplicate violation alerts, surfaced on a TypeScript/React monitoring dashboard.",
+        "architectureNodes": [
+          {
+            "stage": "01. Video Capture",
+            "label": "Camera Stream Ingestion",
+            "detail": "Captures live RTSP/webcam frames directly at the edge."
+          },
+          {
+            "stage": "02. Detection",
+            "label": "YOLOv8 Inference",
+            "detail": "Detects person, helmet, and high-visibility vest bounding boxes per frame."
+          },
+          {
+            "stage": "03. Tracking",
+            "label": "ByteTrack Association",
+            "detail": "Links detections across frames into persistent track IDs to stabilize compliance state."
+          },
+          {
+            "stage": "04. Dashboard",
+            "label": "React Compliance UI",
+            "detail": "Displays live violation events, zone status, and audit logs."
+          }
+        ],
+        "technicalHighlights": [
+          "Pairs single-frame YOLOv8 detection with ByteTrack temporal association to eliminate flickering false alerts.",
+          "Designed for Jetson edge hardware to keep video frames on-premise and reduce bandwidth cost."
+        ],
+        "tradeoffs": "Edge GPU thermal and memory limits require tuning input resolution and model size (e.g. YOLOv8n/s) to preserve real-time FPS under multi-person occlusion.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/PPE-Detection-and-Management-System"
+          }
+        ],
+        "relatedProjectIds": [
+          "fifa-referee",
+          "dragonball-opencv"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "fifa-referee",
+      "repoName": "FIFA-REFEREE",
+      "aliases": [
+        "FIFA-REFEREE"
+      ],
+      "title": "FIFA Referee Vision System",
+      "tagline": "Live AI Computer Vision Football Analysis",
+      "category": "ai",
+      "categoryLabel": "Computer Vision",
+      "description": "A live AI referee system for computer vision football analysis, player/ball tracking, and automated rule enforcement.",
+      "tech": [
+        "TypeScript",
+        "Computer Vision",
+        "AI Analysis",
+        "Vercel"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/FIFA-REFEREE",
+      "githubUrl": "https://github.com/sowmiyan-s/FIFA-REFEREE",
+      "demoUrl": "https://fifa-referee.vercel.app",
+      "year": "2026",
+      "lastUpdated": "2026-07-17",
+      "badge": "Vision AI",
+      "knowledge": {
+        "problem": "Analyzing fast-moving match footage for spatial positioning, ball events, and officiating rules requires continuous frame-level perception.",
+        "howItWorks": "Processes football match video frames through computer vision detection and spatial tracking logic, rendering real-time officiating overlays and rule evaluation indicators in a TypeScript web interface.",
+        "architectureNodes": [
+          {
+            "stage": "01. Frame Input",
+            "label": "Match Video Stream",
+            "detail": "Ingests live or recorded football footage."
+          },
+          {
+            "stage": "02. Perception",
+            "label": "Object & Pitch Detection",
+            "detail": "Identifies players, ball trajectory, and field boundaries."
+          },
+          {
+            "stage": "03. Decision Logic",
+            "label": "Rule Engine",
+            "detail": "Evaluates spatial relationships for automated officiating signals."
+          }
+        ],
+        "technicalHighlights": [
+          "Interactive web deployment demonstrating real-time sports computer vision event overlays."
+        ],
+        "tradeoffs": "Single-camera broadcast angles introduce perspective distortion and occlusion during crowded penalty-box sequences.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/FIFA-REFEREE"
+          },
+          {
+            "label": "Live Demo",
+            "url": "https://fifa-referee.vercel.app"
+          }
+        ],
+        "relatedProjectIds": [
+          "ppe-detection-system",
+          "dragonball-opencv"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "thinai",
+      "repoName": "Thinai",
+      "aliases": [
+        "Thinai"
+      ],
+      "title": "Thinai",
+      "tagline": "On-Device Small Language Model Android App & API",
+      "category": "contribution",
+      "categoryLabel": "Open Source",
+      "description": "Privacy-focused Android application that runs small language models (SLMs) locally on-device, exposing a local REST API for embedding on-device AI inference with zero cloud latency.",
+      "tech": [
+        "Dart",
+        "Flutter",
+        "On-Device AI",
+        "SLM",
+        "Android API"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/Thinai",
+      "githubUrl": "https://github.com/sowmiyan-s/Thinai",
+      "demoUrl": "https://0xabhi.space",
+      "year": "2026",
+      "lastUpdated": "2026-07-20",
+      "badge": "On-Device AI",
+      "knowledge": {
+        "problem": "Mobile apps integrating AI assistants typically rely on paid cloud endpoints, breaking offline availability and exposing user prompts to external servers.",
+        "howItWorks": "Thinai packages quantized Small Language Models inside a Flutter/Dart Android runtime and exposes an HTTP REST server on localhost so companion apps or workflows can invoke private on-device text generation offline.",
+        "architectureNodes": [
+          {
+            "stage": "01. Client App",
+            "label": "Flutter Mobile UI / Local Caller",
+            "detail": "Accepts user prompts or local REST requests."
+          },
+          {
+            "stage": "02. Local API",
+            "label": "On-Device REST Endpoint",
+            "detail": "Exposes an OpenAI-style local endpoint on Android."
+          },
+          {
+            "stage": "03. Inference",
+            "label": "Quantized SLM Runtime",
+            "detail": "Executes quantized weights directly on mobile CPU/NPU."
+          }
+        ],
+        "technicalHighlights": [
+          "Turns a mobile phone into a self-contained offline SLM inference node accessible over a local REST API.",
+          "Zero external API keys or internet connectivity required once model weights are present."
+        ],
+        "tradeoffs": "Mobile RAM ceilings and thermal throttling limit maximum model parameter count and sustained token generation speed.",
+        "verification": [
+          {
+            "label": "GitHub Repository (sowmiyan-s/Thinai)",
+            "url": "https://github.com/sowmiyan-s/Thinai"
+          }
+        ],
+        "relatedProjectIds": [
+          "guard-rag",
+          "ppe-detection-system"
+        ],
+        "relatedBlogSlugs": [
+          "how-i-built-a-small-language-model-slm-from-scratch-and-how-you-can-too"
+        ]
+      }
+    },
+    {
+      "id": "awesome-claude-skills",
+      "repoName": "awesome-claude-skills",
+      "aliases": [],
+      "title": "Awesome Claude Skills",
+      "tagline": "Production-Ready Claude Skills & System Patterns",
+      "category": "contribution",
+      "categoryLabel": "Open Source",
+      "description": "Curated ecosystem repository of production-ready Claude Skills, MCP tool definitions, and system agent patterns for developers, creators, and AI power users.",
+      "tech": [
+        "TypeScript",
+        "Claude API",
+        "MCP",
+        "Agent Patterns"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/awesome-claude-skills",
+      "githubUrl": "https://github.com/sowmiyan-s/awesome-claude-skills",
+      "year": "2026",
+      "lastUpdated": "2026-07-10",
+      "badge": "Popular Repo",
+      "knowledge": {
+        "problem": "Developers building with agentic coding environments often lack standardized, reusable skill definitions and MCP tool patterns.",
+        "howItWorks": "Organizes modular skill templates, structured prompt workflows, and Model Context Protocol (MCP) integration patterns that can be dropped directly into AI coding agents.",
+        "architectureNodes": [
+          {
+            "stage": "01. Skill Definition",
+            "label": "SKILL.md Instructions",
+            "detail": "Declarative task triggers, constraints, and step-by-step execution rules."
+          },
+          {
+            "stage": "02. Tool Integration",
+            "label": "MCP / CLI Bindings",
+            "detail": "Connects agent reasoning to deterministic local tools and APIs."
+          }
+        ],
+        "technicalHighlights": [
+          "Demonstrates composable agent skill engineering and MCP interoperability."
+        ],
+        "tradeoffs": "Skill instructions must remain concise to avoid bloating the host agent's active context window.",
+        "verification": [
+          {
+            "label": "GitHub Repository (sowmiyan-s/awesome-claude-skills)",
+            "url": "https://github.com/sowmiyan-s/awesome-claude-skills"
+          }
+        ],
+        "relatedProjectIds": [
+          "crewlyze",
+          "multi-agent-market-researcher"
+        ],
+        "relatedBlogSlugs": [
+          "the-ai-that-plans-acts-and-learns-without-you-clicking-a-button",
+          "hermes-agent-the-ai-that-doesnt-just-chat-it-thinks-learns-and-takes-action"
+        ]
+      }
+    },
+    {
+      "id": "multi-agent-market-researcher",
+      "repoName": "Multi-Agent-Market-Researcher",
+      "aliases": [
+        "Multi-Agent-Market-Researcher"
+      ],
+      "title": "Multi-Agent Market Researcher",
+      "tagline": "Autonomous Financial & Market Research System",
+      "category": "ai",
+      "categoryLabel": "AI & Multi-Agent",
+      "description": "Financial and market intelligence pipeline powered by Mistral AI and CrewAI, deploying specialized research, data synthesis, and report drafting agents.",
+      "tech": [
+        "CrewAI",
+        "Mistral AI",
+        "Python",
+        "NLP"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/Multi-Agent-Market-Researcher",
+      "githubUrl": "https://github.com/sowmiyan-s/Multi-Agent-Market-Researcher",
+      "year": "2026",
+      "lastUpdated": "2026-07-05",
+      "badge": "Multi-Agent",
+      "knowledge": {
+        "problem": "Synthesizing competitive positioning, market trends, and financial summaries from fragmented sources is slow when performed manually.",
+        "howItWorks": "Deploys specialized CrewAI agents backed by Mistral AI models: a Market Researcher agent gathers domain signals, an Analyst agent structures comparisons, and a Writer agent outputs a cohesive market brief.",
+        "architectureNodes": [
+          {
+            "stage": "01. Topic Query",
+            "label": "Market Scope Input",
+            "detail": "Defines sector, competitors, and research objectives."
+          },
+          {
+            "stage": "02. Agent Crew",
+            "label": "Researcher + Analyst + Writer",
+            "detail": "CrewAI delegates retrieval, synthesis, and editorial review."
+          },
+          {
+            "stage": "03. Model Engine",
+            "label": "Mistral AI",
+            "detail": "Powers reasoning and structured brief generation."
+          }
+        ],
+        "technicalHighlights": [
+          "Clean separation between evidence gathering and final report synthesis reduces hallucinated claims."
+        ],
+        "tradeoffs": "Output reliability depends directly on source retrieval freshness and explicit verification constraints.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/Multi-Agent-Market-Researcher"
+          }
+        ],
+        "relatedProjectIds": [
+          "crewlyze",
+          "awesome-claude-skills"
+        ],
+        "relatedBlogSlugs": [
+          "the-ai-that-plans-acts-and-learns-without-you-clicking-a-button",
+          "crewai-the-multi-agent-ai-framework-you-should-be-using"
+        ]
+      }
+    },
+    {
+      "id": "guardrails-rag-with-endee",
+      "repoName": "GUADRAILS-RAG-WITH-ENDEE",
+      "aliases": [
+        "GUADRAILS-RAG-WITH-ENDEE"
+      ],
+      "title": "Guardrails RAG with Endee",
+      "tagline": "High-Performance Vector DB & Secured RAG Pipeline",
+      "category": "ai",
+      "categoryLabel": "AI & RAG",
+      "description": "High-performance vector database integration with Endee.io and input/output guardrails for secured Retrieval-Augmented Generation pipelines.",
+      "tech": [
+        "Python",
+        "RAG",
+        "Vector DB",
+        "Guardrails"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/GUADRAILS-RAG-WITH-ENDEE",
+      "githubUrl": "https://github.com/sowmiyan-s/GUADRAILS-RAG-WITH-ENDEE",
+      "demoUrl": "https://endee.io",
+      "year": "2026",
+      "lastUpdated": "2026-05-16",
+      "badge": "Secured RAG",
+      "knowledge": {
+        "problem": "Production RAG pipelines remain vulnerable to prompt injection, off-topic drift, and unvalidated vector retrieval.",
+        "howItWorks": "Pairs Endee vector indexing with validation guardrails on both user queries and retrieved context before generation.",
+        "architectureNodes": [
+          {
+            "stage": "01. Input Guard",
+            "label": "Query Validation",
+            "detail": "Filters prompt injection and out-of-scope inputs."
+          },
+          {
+            "stage": "02. Vector Retrieval",
+            "label": "Endee Vector DB",
+            "detail": "Retrieves relevant domain chunks with low latency."
+          },
+          {
+            "stage": "03. Output Guard",
+            "label": "Grounded Response",
+            "detail": "Validates response adherence to retrieved evidence."
+          }
+        ],
+        "technicalHighlights": [
+          "Adds defense-in-depth validation layers around vector retrieval."
+        ],
+        "tradeoffs": "Additional guardrail checks add modest per-request latency in exchange for safer responses.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/GUADRAILS-RAG-WITH-ENDEE"
+          }
+        ],
+        "relatedProjectIds": [
+          "guard-rag",
+          "health-agent"
+        ],
+        "relatedBlogSlugs": [
+          "guard-rag-building-a-privacy-first-fully-offline-ai-document-intelligence-system"
+        ]
+      }
+    },
+    {
+      "id": "health-agent",
+      "repoName": "Health-Agent",
+      "aliases": [
+        "Health-Agent"
+      ],
+      "title": "Health Insights Agent",
+      "tagline": "Autonomous Clinical Data & Diagnostic Assistant",
+      "category": "contribution",
+      "categoryLabel": "Open Source",
+      "description": "Autonomous health diagnostic assistant built with Python and Streamlit to synthesize medical indicators, parse wellness biomarkers, and offer structured health query guidance.",
+      "tech": [
+        "Python",
+        "Streamlit",
+        "LangChain",
+        "Medical AI"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/Health-Agent",
+      "githubUrl": "https://github.com/sowmiyan-s/Health-Agent",
+      "demoUrl": "https://health-insights-agent.streamlit.app/",
+      "year": "2025",
+      "lastUpdated": "2026-07-10",
+      "badge": "Live App",
+      "knowledge": {
+        "problem": "Patients and researchers often struggle to interpret raw lab biomarker summaries without structured contextual explanations.",
+        "howItWorks": "Accepts user-provided wellness metrics in a Streamlit interface, routes indicators through LangChain reasoning prompts, and presents readable risk explanations and follow-up questions for clinicians.",
+        "architectureNodes": [
+          {
+            "stage": "01. Input UI",
+            "label": "Streamlit Biomarker Form",
+            "detail": "Collects structured health indicators."
+          },
+          {
+            "stage": "02. Agent Chain",
+            "label": "LangChain Reasoning",
+            "detail": "Synthesizes indicator ranges and educational guidance."
+          }
+        ],
+        "technicalHighlights": [
+          "Accessible interactive web deployment for rapid educational health indicator analysis."
+        ],
+        "tradeoffs": "Intended strictly for informational synthesis and educational guidance rather than clinical diagnosis.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/Health-Agent"
+          },
+          {
+            "label": "Live Streamlit App",
+            "url": "https://health-insights-agent.streamlit.app/"
+          }
+        ],
+        "relatedProjectIds": [
+          "guard-rag",
+          "ml-workbench"
+        ],
+        "relatedBlogSlugs": [
+          "the-ai-that-plans-acts-and-learns-without-you-clicking-a-button"
+        ]
+      }
+    },
+    {
+      "id": "natural-status-ml",
+      "repoName": "Natural-status-ml",
+      "aliases": [
+        "Natural-status-ml"
+      ],
+      "title": "Natural Status ML",
+      "tagline": "Environmental State & Ecological Predictive Modeling",
+      "category": "contribution",
+      "categoryLabel": "Open Source",
+      "description": "Open-source machine learning suite modeling environmental conditions, ecological status signals, and sustainability indicators.",
+      "tech": [
+        "Python",
+        "Scikit-Learn",
+        "NumPy",
+        "Data Modeling"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/Natural-status-ml",
+      "githubUrl": "https://github.com/sowmiyan-s/Natural-status-ml",
+      "year": "2026",
+      "lastUpdated": "2026-06-15",
+      "badge": "Machine Learning",
+      "knowledge": {
+        "problem": "Evaluating multi-variable ecological indicators requires reproducible preprocessing and classical ML benchmarking.",
+        "howItWorks": "Implements data cleaning, feature engineering, and Scikit-Learn predictive pipelines over environmental indicator datasets.",
+        "technicalHighlights": [
+          "Reproducible Python & Scikit-Learn modeling workflow."
+        ],
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/Natural-status-ml"
+          }
+        ],
+        "relatedProjectIds": [
+          "ml-workbench",
+          "email-spam-detection"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "email-spam-detection",
+      "repoName": "Email-Spam-Detection",
+      "aliases": [
+        "Email-Spam-Detection"
+      ],
+      "title": "Email Spam Detection Engine",
+      "tagline": "Machine Learning NLP Text Classification",
+      "category": "ai",
+      "categoryLabel": "Machine Learning",
+      "description": "High-precision NLP classification pipeline utilizing Support Vector Machines (SVM) and Naive Bayes to classify incoming messages as spam or legitimate.",
+      "tech": [
+        "Python",
+        "Scikit-Learn",
+        "NLP",
+        "SVM"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/Email-Spam-Detection",
+      "githubUrl": "https://github.com/sowmiyan-s/Email-Spam-Detection",
+      "year": "2025",
+      "lastUpdated": "2026-06-30",
+      "badge": "ML / NLP",
+      "knowledge": {
+        "problem": "Unsolicited and phishing messages require fast, deterministic NLP filtering without heavy LLM overhead.",
+        "howItWorks": "Applies text tokenization, TF-IDF vectorization, and trained SVM / Naive Bayes classifiers to separate spam from legitimate mail with millisecond inference.",
+        "technicalHighlights": [
+          "Lightweight classical NLP pipeline suitable for low-resource deployment."
+        ],
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/Email-Spam-Detection"
+          }
+        ],
+        "relatedProjectIds": [
+          "ml-workbench",
+          "natural-status-ml"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "ml-workbench",
+      "repoName": "ML-WorkBench",
+      "aliases": [
+        "ML-WorkBench"
+      ],
+      "title": "ML-WorkBench",
+      "tagline": "Streamlit Interactive Machine Learning Suite",
+      "category": "ai",
+      "categoryLabel": "AI Platform",
+      "description": "Interactive Streamlit application streamlining the end-to-end ML lifecycle from dataset upload, EDA visual profiling, and feature engineering to model training and evaluation.",
+      "tech": [
+        "Python",
+        "Streamlit",
+        "Scikit-Learn",
+        "Data Science"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/ML-WorkBench",
+      "githubUrl": "https://github.com/sowmiyan-s/ML-WorkBench",
+      "year": "2025",
+      "lastUpdated": "2026-06-01",
+      "badge": "ML Platform",
+      "knowledge": {
+        "problem": "Rapidly prototyping tabular ML experiments across multiple algorithms usually requires writing repetitive boilerplate notebooks.",
+        "howItWorks": "Provides a visual Streamlit workbench where users upload CSV datasets, inspect exploratory statistics, select preprocessing steps, and train/compare Scikit-Learn models interactively.",
+        "technicalHighlights": [
+          "Interactive no-boilerplate EDA and model comparison workflow."
+        ],
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/ML-WorkBench"
+          }
+        ],
+        "relatedProjectIds": [
+          "crewlyze",
+          "email-spam-detection"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "dragonball-opencv",
+      "repoName": "DRAGONBALL-OPENCV",
+      "aliases": [
+        "DRAGONBALL-OPENCV"
+      ],
+      "title": "DragonBall OpenCV Vision",
+      "tagline": "Real-Time Motion Gesture Tracking & VFX",
+      "category": "ai",
+      "categoryLabel": "Computer Vision",
+      "description": "Interactive computer vision project utilizing OpenCV for real-time video frame processing, hand gesture recognition, and anime-styled visual effects rendering.",
+      "tech": [
+        "Python",
+        "OpenCV",
+        "NumPy",
+        "Computer Vision"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/DRAGONBALL-OPENCV",
+      "githubUrl": "https://github.com/sowmiyan-s/DRAGONBALL-OPENCV",
+      "year": "2024",
+      "lastUpdated": "2024-11-10",
+      "badge": "Computer Vision",
+      "knowledge": {
+        "problem": "Demonstrates low-latency webcam frame processing and interactive gesture-triggered overlay compositing in pure OpenCV.",
+        "howItWorks": "Captures live webcam frames, detects hand/motion landmarks, and alpha-blends dynamic VFX layers onto the video stream in real time.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/DRAGONBALL-OPENCV"
+          }
+        ],
+        "relatedProjectIds": [
+          "ppe-detection-system",
+          "fifa-referee"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "sri-mariamman-tractor-center",
+      "repoName": "sri-mariamman-tractor-center",
+      "aliases": [],
+      "title": "Sri Mariamman Tractor Center",
+      "tagline": "Modern 3D Agricultural Equipment Platform",
+      "category": "freelance",
+      "categoryLabel": "Freelance Project",
+      "description": "Modern 3D interactive web portal built with Three.js for an agricultural tractor equipment showroom, service scheduling, and customer inquiry dispatch.",
+      "tech": [
+        "JavaScript",
+        "3D Web",
+        "Three.js",
+        "Vercel"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/sri-mariamman-tractor-center",
+      "githubUrl": "https://github.com/sowmiyan-s/sri-mariamman-tractor-center",
+      "demoUrl": "https://sri-mariamman-tractor-center.vercel.app",
+      "year": "2026",
+      "lastUpdated": "2026-05-01",
+      "badge": "Client Freelance",
+      "knowledge": {
+        "problem": "Local agricultural equipment dealerships rarely have fast, interactive digital showrooms for inspecting tractor offerings and booking service inquiries online.",
+        "howItWorks": "Built a responsive Three.js interactive web portal deployed on Vercel with service inquiry workflows.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/sri-mariamman-tractor-center"
+          },
+          {
+            "label": "Live Client Portal",
+            "url": "https://sri-mariamman-tractor-center.vercel.app"
+          }
+        ],
+        "relatedProjectIds": [
+          "vyuga26-website",
+          "bulk-resume-analyzer"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "makeup-artist-website",
+      "repoName": "Makeup-Artist-Website",
+      "aliases": [
+        "Makeup-Artist-Website"
+      ],
+      "title": "Makeup Artist Studio",
+      "tagline": "Bespoke Luxury Bridal & Beauty Portfolio",
+      "category": "freelance",
+      "categoryLabel": "Freelance Project",
+      "description": "Tailored luxury beauty salon and bridal appointment showcase with responsive gallery layouts, service rate packages, and direct booking communication.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Responsive UI"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/Makeup-Artist-Website",
+      "githubUrl": "https://github.com/sowmiyan-s/Makeup-Artist-Website",
+      "year": "2025",
+      "lastUpdated": "2025-12-01",
+      "badge": "Client Freelance",
+      "knowledge": {
+        "problem": "Independent beauty studios need fast, mobile-first portfolios showcasing bridal packages and direct appointment contact.",
+        "howItWorks": "Lightweight static HTML5/CSS3/JS gallery with structured service tiers and mobile-optimized layout.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/Makeup-Artist-Website"
+          }
+        ],
+        "relatedProjectIds": [
+          "sri-mariamman-tractor-center"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "bulk-resume-analyzer",
+      "repoName": "Bulk-Resume-Analyzer",
+      "aliases": [
+        "Bulk-Resume-Analyzer"
+      ],
+      "title": "Bulk Resume Analyzer",
+      "tagline": "Automated Candidate Screening & Ranking Tool",
+      "category": "freelance",
+      "categoryLabel": "Freelance Project",
+      "description": "Automated hiring intelligence web tool deployed for campus drives that ingests multi-format candidate resumes in bulk and ranks applicants via semantic parsing.",
+      "tech": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Tailwind CSS"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/Bulk-Resume-Analyzer",
+      "githubUrl": "https://github.com/sowmiyan-s/Bulk-Resume-Analyzer",
+      "demoUrl": "https://vsbcetc-resume.vercel.app",
+      "year": "2026",
+      "lastUpdated": "2026-04-15",
+      "badge": "Production Tool",
+      "knowledge": {
+        "problem": "Campus placement cells must review hundreds of multi-format resumes against role requirements under tight drive schedules.",
+        "howItWorks": "Ingests resume batches in React + TypeScript, extracts candidate skills and qualifications, and ranks fit scores against job criteria.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/Bulk-Resume-Analyzer"
+          },
+          {
+            "label": "Live Deployment",
+            "url": "https://vsbcetc-resume.vercel.app"
+          }
+        ],
+        "relatedProjectIds": [
+          "vyuga26-website",
+          "crewlyze"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "vyuga26-website",
+      "repoName": "vyuga26-website",
+      "aliases": [],
+      "title": "Vyuga '26 Symposium Platform",
+      "tagline": "Production Event Registration & QR Attendance System",
+      "category": "freelance",
+      "categoryLabel": "Freelance Project",
+      "description": "Production event management portal handling online registrations, payment verification, real-time QR attendance tracking, and administrative reporting.",
+      "tech": [
+        "TypeScript",
+        "React",
+        "Supabase",
+        "Tailwind CSS"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/vyuga26-website",
+      "githubUrl": "https://github.com/sowmiyan-s/vyuga26-website",
+      "demoUrl": "https://www.vyuga.net.in/",
+      "year": "2026",
+      "lastUpdated": "2026-04-01",
+      "badge": "Live Production",
+      "knowledge": {
+        "problem": "College technical symposiums struggle with fragmented Google Forms, manual check-in queues, and unverified payment spreadsheets.",
+        "howItWorks": "Full-stack React + Supabase platform managing participant registration, unique QR ticket issuance, on-site QR scanning check-in, and real-time admin exports.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/vyuga26-website"
+          },
+          {
+            "label": "Live Event Portal",
+            "url": "https://www.vyuga.net.in/"
+          }
+        ],
+        "relatedProjectIds": [
+          "bulk-resume-analyzer",
+          "sri-mariamman-tractor-center"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "leetcode-insight",
+      "repoName": "leetcode-insight",
+      "aliases": [],
+      "title": "LeetCode Insight",
+      "tagline": "Developer Algorithmic Performance & Ranking Portal",
+      "category": "website",
+      "categoryLabel": "Web Platform",
+      "description": "Web application that tracks, analyzes, and ranks developer performance based on LeetCode contest ratings, problem acceptance distribution, and streaks.",
+      "tech": [
+        "TypeScript",
+        "React",
+        "GraphQL API",
+        "Netlify"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/leetcode-insight",
+      "githubUrl": "https://github.com/sowmiyan-s/leetcode-insight",
+      "demoUrl": "https://leetcode-validator.netlify.app/",
+      "year": "2026",
+      "lastUpdated": "2026-06-30",
+      "badge": "Live App",
+      "knowledge": {
+        "problem": "Students and placement teams lack a unified comparative view of LeetCode problem-solving consistency and difficulty breakdown.",
+        "howItWorks": "Queries public LeetCode GraphQL metrics and renders difficulty distributions, ranking analytics, and comparative leaderboards in React.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/leetcode-insight"
+          },
+          {
+            "label": "Live Portal",
+            "url": "https://leetcode-validator.netlify.app/"
+          }
+        ],
+        "relatedProjectIds": [
+          "rin-chat-website",
+          "bulk-resume-analyzer"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "rin-chat-website",
+      "repoName": "rin-chat-website",
+      "aliases": [],
+      "title": "Rin AI Chat Assistant",
+      "tagline": "Private & Elegant Conversational Assistant",
+      "category": "website",
+      "categoryLabel": "Web Platform",
+      "description": "Fast, private conversational AI web application powered by Mistral AI, Supabase real-time storage, and responsive Next.js design.",
+      "tech": [
+        "TypeScript",
+        "Next.js",
+        "Mistral AI",
+        "Supabase"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/rin-chat-website",
+      "githubUrl": "https://github.com/sowmiyan-s/rin-chat-website",
+      "demoUrl": "https://rinx-ai.vercel.app",
+      "year": "2026",
+      "lastUpdated": "2026-06-01",
+      "badge": "Live AI Web",
+      "knowledge": {
+        "problem": "Provides a clean, low-friction conversational AI workspace with persistent user thread history.",
+        "howItWorks": "Next.js frontend connected to Mistral AI inference endpoints and Supabase authentication/thread persistence.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/rin-chat-website"
+          },
+          {
+            "label": "Live Web App",
+            "url": "https://rinx-ai.vercel.app"
+          }
+        ],
+        "relatedProjectIds": [
+          "crewlyze",
+          "guard-rag"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "ibpfm",
+      "repoName": "IBPFM",
+      "aliases": [
+        "IBPFM"
+      ],
+      "title": "IBPFM (Sparkathon Award Winner)",
+      "tagline": "National Award-Winning Bio-Waste Tracking System",
+      "category": "website",
+      "categoryLabel": "Web Platform",
+      "description": "Award-winning environmental management and bio-waste tracking platform built for Sparkathon '24 (awarded 2nd Place nationally).",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "IoT Sensor Data"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/IBPFM",
+      "githubUrl": "https://github.com/sowmiyan-s/IBPFM",
+      "demoUrl": "https://ibpfm.netlify.app/",
+      "year": "2024",
+      "lastUpdated": "2026-06-30",
+      "badge": "Award Winner",
+      "knowledge": {
+        "problem": "Bio-waste collection and monitoring systems lack transparent tracking from generation through municipal dispatch.",
+        "howItWorks": "Web telemetry portal paired with IoT sensor monitoring concepts, earning 2nd Place nationally at Sparkathon '24.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/IBPFM"
+          },
+          {
+            "label": "Live Demo",
+            "url": "https://ibpfm.netlify.app/"
+          }
+        ],
+        "relatedProjectIds": [
+          "ppe-detection-system"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "discord-promt-bot",
+      "repoName": "discord-promt-bot",
+      "aliases": [],
+      "title": "Discord Prompt Bot",
+      "tagline": "Autonomous Discord AI Prompt & Workflow Bot",
+      "category": "other",
+      "categoryLabel": "Automation & Bots",
+      "description": "Autonomous Discord bot for AI prompt generation, image synthesis workflows, and automated developer community interactions.",
+      "tech": [
+        "JavaScript",
+        "Discord.js",
+        "Node.js",
+        "AI APIs"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/discord-promt-bot",
+      "githubUrl": "https://github.com/sowmiyan-s/discord-promt-bot",
+      "year": "2026",
+      "lastUpdated": "2026-08-03",
+      "badge": "AI Bot",
+      "knowledge": {
+        "problem": "Developer communities on Discord need automated prompt refinement and creative synthesis commands inside chat channels.",
+        "howItWorks": "Node.js Discord bot listening for slash commands and routing requests to generative AI endpoints.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/discord-promt-bot"
+          }
+        ],
+        "relatedProjectIds": [
+          "awesome-claude-skills",
+          "rin-chat-website"
+        ],
+        "relatedBlogSlugs": [
+          "hermes-agent-the-ai-that-doesnt-just-chat-it-thinks-learns-and-takes-action"
+        ]
+      }
+    },
+    {
+      "id": "dish-to-basket",
+      "repoName": "dish-to-basket",
+      "aliases": [],
+      "title": "Dish to Basket",
+      "tagline": "Recipe-to-Ingredient Grocery Price Comparator",
+      "category": "other",
+      "categoryLabel": "Mobile & Consumer",
+      "description": "Mobile application that turns recipe dishes into smart grocery ingredient plans and compares user-entered basket prices across markets.",
+      "tech": [
+        "TypeScript",
+        "React Native",
+        "Mobile UI",
+        "APIs"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/dish-to-basket",
+      "githubUrl": "https://github.com/sowmiyan-s/dish-to-basket",
+      "year": "2026",
+      "lastUpdated": "2026-05-10",
+      "badge": "Mobile App",
+      "knowledge": {
+        "problem": "Converting multi-dish meal plans into itemized ingredient lists and comparing market costs manually is error-prone.",
+        "howItWorks": "React Native + TypeScript mobile app decomposing recipes into structured ingredient quantities and basket totals.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/dish-to-basket"
+          }
+        ],
+        "relatedProjectIds": [
+          "we-share",
+          "thinai"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "gps-camera-pro",
+      "repoName": "sowmiyan-s",
+      "aliases": [],
+      "title": "GPS Camera Pro",
+      "tagline": "Geotagged Survey & Field Location Watermarking",
+      "category": "other",
+      "categoryLabel": "Mobile Utility",
+      "description": "Field photography utility stamping real-time latitude, longitude, elevation, and timestamp data directly onto survey and fieldwork photo captures.",
+      "tech": [
+        "Mobile",
+        "GPS API",
+        "Camera",
+        "Android"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/sowmiyan-s",
+      "githubUrl": "https://github.com/sowmiyan-s",
+      "year": "2025",
+      "lastUpdated": "2025-11-20",
+      "badge": "Mobile Tool",
+      "knowledge": {
+        "problem": "Field surveys require verifiable location and timestamp metadata embedded directly into captured site photographs.",
+        "howItWorks": "Reads device GPS coordinates and altitude sensors at shutter capture and composites structured metadata overlays onto the image.",
+        "verification": [
+          {
+            "label": "GitHub Profile (sowmiyan-s)",
+            "url": "https://github.com/sowmiyan-s"
+          }
+        ],
+        "relatedProjectIds": [
+          "thinai"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "blood-donation-power-bi",
+      "repoName": "Blood-Donation-Analysis-Power-BI",
+      "aliases": [
+        "Blood-Donation-Analysis-Power-BI"
+      ],
+      "title": "Blood Donation Analysis (Power BI)",
+      "tagline": "Healthcare Analytics & Supply Forecasting Dashboard",
+      "category": "other",
+      "categoryLabel": "Business Intelligence",
+      "description": "Power BI business intelligence dashboard tracking donor retention cycles, geographic blood supply distribution, and demand trends.",
+      "tech": [
+        "PowerBI",
+        "DAX",
+        "Data Modeling",
+        "Healthcare BI"
+      ],
+      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/Blood-Donation-Analysis-Power-BI",
+      "githubUrl": "https://github.com/sowmiyan-s/Blood-Donation-Analysis-Power-BI",
+      "year": "2025",
+      "lastUpdated": "2025-11-05",
+      "badge": "Power BI",
+      "knowledge": {
+        "problem": "Blood bank coordinators need clear visibility into donor eligibility cycles, blood group inventory imbalances, and regional demand spikes.",
+        "howItWorks": "Relational data model and DAX measures in Power BI surfacing donor retention cohorts and inventory trends.",
+        "verification": [
+          {
+            "label": "GitHub Repository",
+            "url": "https://github.com/sowmiyan-s/Blood-Donation-Analysis-Power-BI"
+          }
+        ],
+        "relatedProjectIds": [
+          "crewlyze",
+          "ml-workbench"
+        ],
+        "relatedBlogSlugs": []
+      }
+    },
+    {
+      "id": "sowmiyan-s-portfolio",
+      "repoName": "sowmiyan-s-portfolio",
+      "aliases": [],
+      "title": "Sowmiyan S Portfolio Architecture",
+      "tagline": "Search-Engineered React + Static Pre-Rendered Portfolio",
+      "category": "website",
+      "categoryLabel": "Web Platform",
+      "description": "Engineering portfolio built with React, TypeScript, Vite, Tailwind CSS, and build-time static route pre-rendering with Schema.org JSON-LD, llms.txt, and sitemap automation.",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "JSON-LD"
+      ],
+      "image": "/og-image.png",
+      "githubUrl": "https://github.com/sowmiyan-s/sowmiyan-s-portfolio",
+      "demoUrl": "https://www.sowmiyan.me",
+      "year": "2026",
+      "lastUpdated": "2026-12-02",
+      "badge": "Portfolio",
+      "knowledge": {
+        "problem": "Client-side React SPAs often fail AI crawler extraction and route-level indexing because crawlers see an empty root container before JavaScript executes.",
+        "howItWorks": "Combines interactive React routes with a Node build-time pre-renderer that emits route-specific HTML snapshots, canonical metadata, Schema.org graphs, sitemap.xml, and llms.txt from a unified JSON knowledge base.",
+        "verification": [
+          {
+            "label": "Live Site (www.sowmiyan.me)",
+            "url": "https://www.sowmiyan.me"
+          }
+        ],
+        "relatedProjectIds": [
+          "crewlyze",
+          "guard-rag"
+        ],
+        "relatedBlogSlugs": [
+          "from-prompt-to-production-building-a-website-without-credit-limits-using-ai-github-and-netlify"
+        ]
+      }
+    }
+  ]
+}

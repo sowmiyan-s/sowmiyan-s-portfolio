@@ -1,8 +1,9 @@
 import React from 'react';
 import TechNav from '@/components/layout/TechNav';
 import Footer from '@/components/layout/Footer';
-import SEOKeywords from '@/components/common/SEOKeywords';
 import SEO from '@/components/common/SEO';
+import { BLOG_POSTS, SITE_IDENTITY } from '@/data/siteKnowledge';
+import { buildPersonSchema } from '@/lib/schema';
 
 // Ordered Home Page Sections as specified
 import HeroSection from '@/components/home/HeroSection';
@@ -23,12 +24,54 @@ const Home: React.FC = () => {
 
       {/* SEO & Meta Tags */}
       <SEO
-        title="Sowmiyan S — AI Engineer, Systems Developer & Educator"
-        description="Official portfolio of Sowmiyan S. Autonomous AI agents, multi-agent swarms, zero-hallucination RAG pipelines, distributed systems, and creator of Bound By Code."
-        canonical="https://www.sowmiyan.me/"
+        title={`${SITE_IDENTITY.name} — ${SITE_IDENTITY.fullTitle}`}
+        description={`Official portfolio of ${SITE_IDENTITY.name}, AI Engineer & Full-Stack Systems Developer. Building multi-agent AI frameworks (CrewLyze), offline secure RAG engines (GUARD-RAG), edge vision systems, and Bound By Code.`}
+        canonical={`${SITE_IDENTITY.website}/`}
         ogType="profile"
+        keywords={[
+          'Sowmiyan S',
+          'AI Engineer India',
+          'AI Engineer Tamil Nadu',
+          'Generative AI Engineer',
+          'Agentic AI Developer',
+          'Multi-Agent Systems',
+          'Offline RAG',
+          'Bound By Code',
+        ]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildPersonSchema(),
+            {
+              '@type': 'WebSite',
+              '@id': `${SITE_IDENTITY.website}/#website`,
+              name: `${SITE_IDENTITY.name} — Portfolio`,
+              url: `${SITE_IDENTITY.website}/`,
+              inLanguage: 'en-IN',
+              publisher: { '@id': `${SITE_IDENTITY.website}/#person` },
+            },
+            {
+              '@type': 'ProfilePage',
+              '@id': `${SITE_IDENTITY.website}/#profilepage`,
+              url: `${SITE_IDENTITY.website}/`,
+              name: `${SITE_IDENTITY.name} — ${SITE_IDENTITY.fullTitle}`,
+              isPartOf: { '@id': `${SITE_IDENTITY.website}/#website` },
+              mainEntity: { '@id': `${SITE_IDENTITY.website}/#person` },
+              dateModified: '2026-12-02',
+            },
+            {
+              '@type': 'ItemList',
+              name: 'Technical Blog Posts',
+              itemListElement: BLOG_POSTS.slice(0, 6).map((post, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: post.title,
+                url: `${SITE_IDENTITY.website}/blog/${post.slug}`,
+              })),
+            },
+          ],
+        }}
       />
-      <SEOKeywords />
       
       {/* Top Floating Navigation */}
       <TechNav />

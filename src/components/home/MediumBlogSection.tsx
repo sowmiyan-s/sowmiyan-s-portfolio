@@ -1,57 +1,32 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { fetchMediumPosts, MediumPost } from '@/lib/medium';
+import { BLOG_POSTS } from '@/data/siteKnowledge';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { sectionReveal, staggerContainer, viewportConfig } from '@/lib/motionPresets';
 import { FloatingCornerCloud } from '@/components/common/FloatingCornerCloud';
 
 const MEDIUM_PROFILE = 'https://medium.com/@sowmiyan_s_';
 
-const REAL_POSTS: MediumPost[] = [
-  {
-    title: 'The AI That Plans, Acts, and Learns — Without You Clicking a Button',
-    pubDate: 'Sep 16, 2026',
-    link: 'https://blog.venturemagazine.net/the-ai-that-plans-acts-and-learns-without-you-clicking-a-button-a055fae796c0',
-    guid: 'post-1',
-    author: 'Sowmiyan S',
-    thumbnail: 'https://cdn-images-1.medium.com/max/1024/1*wf8w2FYyYl89tyTnQ7kJdA.png',
-    description: 'Demystifying agentic AI from first principles. Exploring ReAct loops, multi-agent architecture, memory tiers, and autonomous task execution.',
-    categories: ['AI AGENTS', 'LLM'],
-  },
-  {
-    title: 'Hermes Agent: The AI That Doesn’t Just Chat — It Thinks, Learns, and Takes Action',
-    pubDate: 'Jul 27, 2026',
-    link: 'https://blog.venturemagazine.net/hermes-agent-the-ai-that-doesnt-just-chat-it-thinks-learns-and-takes-action-ebf00a425a5e',
-    guid: 'post-2',
-    author: 'Sowmiyan S',
-    thumbnail: 'https://cdn-images-1.medium.com/max/1024/1*sIhYQcA074Fftr4pLt9rkw.png',
-    description: 'How Hermes Agent is redefining AI assistants with persistent memory, autonomous reasoning, tool invocation, and real-world execution.',
-    categories: ['LLM', 'AI TOOLS'],
-  },
-  {
-    title: 'The Top 10 LLM Models (May 2026)',
-    pubDate: 'May 8, 2026',
-    link: 'https://blog.venturemagazine.net/the-top-10-llm-models-may-2026-e811735d2ae9',
-    guid: 'post-3',
-    author: 'Sowmiyan S',
-    thumbnail: 'https://cdn-images-1.medium.com/max/1024/1*WOp4Jm3cf9Em8wW1Pu82jw.png',
-    description: 'An in-depth breakdown of the leading frontier foundation models, specialized reasoning architectures, and practical benchmarking across real codebases.',
-    categories: ['LLM', 'AI BENCHMARKS'],
-  },
-  {
-    title: 'From Prompt to Production: Building a Website without Credit Limits using AI, GitHub, and Netlify',
-    pubDate: 'Mar 16, 2026',
-    link: 'https://blog.venturemagazine.net/from-prompt-to-production-building-a-website-without-credit-limits-using-ai-github-and-netlify-0b7dbc8f7638',
-    guid: 'post-4',
-    author: 'Sowmiyan S',
-    thumbnail: 'https://cdn-images-1.medium.com/max/1024/1*J8uvF8Lz2teItJqNl53RDw.png',
-    description: 'Complete engineering workflow on scaffolding, building, and deploying production web applications using natural language vibe coding, GitHub, and Netlify.',
-    categories: ['VIBE CODING', 'DEPLOYMENT'],
-  },
-];
+interface DisplayBlogPost extends MediumPost {
+  slug?: string;
+}
+
+const INITIAL_POSTS: DisplayBlogPost[] = BLOG_POSTS.slice(0, 4).map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  pubDate: p.displayDate,
+  link: p.mediumUrl,
+  guid: p.guid,
+  author: p.author,
+  thumbnail: p.thumbnail,
+  description: p.excerpt,
+  categories: p.categories.slice(0, 2),
+}));
 
 export const MediumBlogSection: React.FC = () => {
-  const [posts, setPosts] = useState<MediumPost[]>(REAL_POSTS);
+  const [posts, setPosts] = useState<DisplayBlogPost[]>(INITIAL_POSTS);
 
   useEffect(() => {
     let mounted = true;
@@ -59,10 +34,20 @@ export const MediumBlogSection: React.FC = () => {
       try {
         const data = await fetchMediumPosts();
         if (mounted && data && data.length > 0) {
-          setPosts(data.slice(0, 4));
+          const enriched = data.slice(0, 4).map((item) => {
+            const cleanUrl = item.link?.split('?')[0];
+            const localMatch = BLOG_POSTS.find(
+              (b) => b.mediumUrl === cleanUrl || b.title.toLowerCase() === item.title.toLowerCase()
+            );
+            return {
+              ...item,
+              slug: localMatch?.slug,
+            };
+          });
+          setPosts(enriched);
         }
       } catch (err) {
-        console.warn('Fallback medium posts loaded:', err);
+        console.warn('Synced blog posts loaded:', err);
       }
     })();
     return () => {
@@ -87,7 +72,7 @@ export const MediumBlogSection: React.FC = () => {
       />
 
       <div className="w-full max-w-7xl mx-auto relative z-10">
-        {/* Header - Clean Styling (No Mini-Title Eyebrows) */}
+        {/* Header */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -97,26 +82,36 @@ export const MediumBlogSection: React.FC = () => {
         >
           <div>
             <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-zinc-950 leading-none">
-              MY ARTICLES
+              MY BLOG
             </h2>
             <p className="font-sans text-sm sm:text-base text-zinc-600 mt-2">
-              Technical articles and guides I write on Medium.
+              Technical articles and deep-dives synced from Medium.
             </p>
           </div>
 
-          <a
-            href={MEDIUM_PROFILE}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 bg-red-600 hover:bg-zinc-900 text-white border-2 border-zinc-900 shadow-brutal font-sans text-xs sm:text-sm font-bold uppercase tracking-wider transition-all self-start sm:self-auto hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:scale-95"
-          >
-            <BookOpen className="w-4 h-4 shrink-0" />
-            <span>Read on Medium</span>
-            <ArrowUpRight className="w-4 h-4 shrink-0" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-stone-100 text-zinc-900 border-2 border-zinc-900 shadow-brutal font-sans text-xs sm:text-sm font-bold uppercase tracking-wider transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:scale-95"
+            >
+              <span>All {BLOG_POSTS.length} Blog Posts</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0 text-red-600" />
+            </Link>
+
+            <a
+              href={MEDIUM_PROFILE}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-red-600 hover:bg-zinc-900 text-white border-2 border-zinc-900 shadow-brutal font-sans text-xs sm:text-sm font-bold uppercase tracking-wider transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:scale-95"
+            >
+              <BookOpen className="w-4 h-4 shrink-0" />
+              <span>Read on Medium</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </a>
+          </div>
         </motion.div>
 
-        {/* 4 Articles Grid (Optimized 2-Cols on Mobile, 4-Cols on Desktop) */}
+        {/* 4 Articles Grid */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -158,26 +153,40 @@ export const MediumBlogSection: React.FC = () => {
 
                 {/* Title */}
                 <h3 className="font-heading font-black text-xs sm:text-lg text-zinc-950 group-hover:text-red-600 transition-colors uppercase tracking-tight line-clamp-2 leading-snug mb-1 sm:mb-2">
-                  {post.title}
+                  {post.slug ? (
+                    <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                  ) : (
+                    <a href={post.link} target="_blank" rel="noreferrer">{post.title}</a>
+                  )}
                 </h3>
 
-                {/* Description (Visible on larger screens, compact on mobile) */}
+                {/* Description */}
                 <p className="hidden sm:block font-sans text-xs text-zinc-600 leading-relaxed line-clamp-3 mb-4">
                   {post.description}
                 </p>
               </div>
 
               {/* Action Link */}
-              <div className="pt-2 sm:pt-3 border-t border-zinc-200">
-                <a
-                  href={post.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs font-sans font-bold text-red-600 group-hover:translate-x-1 transition-transform uppercase"
-                >
-                  <span>Read Article</span>
-                  <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                </a>
+              <div className="pt-2 sm:pt-3 border-t border-zinc-200 flex items-center justify-between gap-2">
+                {post.slug ? (
+                  <Link
+                    to={`/blog/${post.slug}`}
+                    className="inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs font-sans font-bold text-red-600 group-hover:translate-x-1 transition-transform uppercase"
+                  >
+                    <span>Read Article</span>
+                    <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  </Link>
+                ) : (
+                  <a
+                    href={post.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs font-sans font-bold text-red-600 group-hover:translate-x-1 transition-transform uppercase"
+                  >
+                    <span>Read Article</span>
+                    <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  </a>
+                )}
               </div>
             </motion.article>
           ))}
