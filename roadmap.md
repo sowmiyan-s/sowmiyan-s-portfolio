@@ -1,12 +1,7 @@
-# Roadmap — Decoration & Neo-Brutalist Polish Pass
+# Roadmap — Blog and Project Content Reliability
 
-1. [x] Fix build errors: HonorsSection (Certificate type fields), StickerBadge export
-2. [ ] HeroMarquee: remove black dot, guarantee non-stop scroll
-3. [ ] Lightly raise decoration watermark opacities across pages
-4. [ ] ProjectsPage: full-width layout + professional neo-brutalist refresh + motion
-5. [ ] ContactPage: full-width layout + neo-brutalist refresh + decorations + motion
-6. [ ] AchievementsPage: full-width layout
-7. [ ] HireMeSection: improved UI, more decorators, less terminal-style copy
-8. [ ] Add Framer Motion scroll/parallax/slide effects site-wide
-9. [ ] Strip terminal-style filler microcopy
-10. [ ] Verify with build + browser check
+1. [ ] Load all Medium feed entries with safe caching, regular refresh, and a graceful offline fallback.
+2. [ ] Remove blog category labels and related-project cards; rank searches by topic relevance.
+3. [ ] Remove deleted or non-project repository cards; render README files and resolve their images safely.
+4. [ ] Update the Bound By Code Instagram link to @sowmiyan_code.
+5. [ ] Fix the existing preview type errors and run focused behavior checks.
