@@ -139,7 +139,7 @@ const ProjectDetail = () => {
               <span className="inline-flex items-center gap-1">
                 <User className="w-3.5 h-3.5 text-red-600" />
                 <span>Created by </span>
-                <Link to="/about" className="underline hover:text-red-600">
+                <Link to="/" className="underline hover:text-red-600">
                   {SITE_IDENTITY.name}
                 </Link>
               </span>

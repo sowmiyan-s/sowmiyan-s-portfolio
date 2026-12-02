@@ -1,48 +1,196 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookOpen, Calendar, Clock, Search } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Calendar, Clock, Loader2, RefreshCw, Search } from 'lucide-react';
 import TechNav from '@/components/layout/TechNav';
 import Footer from '@/components/layout/Footer';
 import SEO from '@/components/common/SEO';
 import { FloatingCornerCloud } from '@/components/common/FloatingCornerCloud';
-import { BLOG_POSTS, SITE_IDENTITY } from '@/data/siteKnowledge';
+import { BLOG_POSTS, BlogHeading, BlogPost, SITE_IDENTITY } from '@/data/siteKnowledge';
+import { fetchMediumPosts, MediumPost } from '@/lib/medium';
 import { buildBreadcrumbSchema, buildPersonSchema } from '@/lib/schema';
 
+const LIVE_POSTS_CACHE_KEY = 'sowmiyan_live_medium_posts_v2';
+const INITIAL_VISIBLE_COUNT = 50;
+const LOAD_MORE_STEP = 20;
+
+function slugifyTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 96);
+}
+
+function normalizeUrlKey(url: string): string {
+  return url.split('?')[0].replace(/\/+$/, '').toLowerCase();
+}
+
+function extractHeadings(html: string): BlogHeading[] {
+  const headings: BlogHeading[] = [];
+  const regex = /<h([23])[^>]*>(.*?)<\/h\1>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(html)) !== null) {
+    const level = Number(match[1]);
+    const text = match[2].replace(/<[^>]*>/g, '').trim();
+    if (text) {
+      headings.push({
+        id: slugifyTitle(text),
+        text,
+        level,
+      });
+    }
+  }
+  return headings;
+}
+
+function convertMediumPostToBlogPost(item: MediumPost): BlogPost {
+  const contentHtml = item.contentHtml || `<p>${item.description}</p>`;
+  const plainText = contentHtml.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const wordCount = Math.max(120, plainText ? plainText.split(' ').length : 150);
+  const minutes = Math.max(1, Math.round(wordCount / 210));
+  const isoDate = item.isoDate || new Date().toISOString().slice(0, 10);
+
+  return {
+    slug: slugifyTitle(item.title),
+    guid: item.guid,
+    title: item.title,
+    author: item.author || SITE_IDENTITY.name,
+    pubDate: isoDate,
+    updatedDate: isoDate,
+    displayDate: item.pubDate,
+    readTime: `${minutes} min read`,
+    wordCount,
+    mediumUrl: item.link,
+    thumbnail: item.thumbnail || '',
+    categories: item.categories || [],
+    excerpt: item.description,
+    headings: extractHeadings(contentHtml),
+    relatedProjectIds: [],
+    contentHtml,
+  };
+}
+
+function mergePosts(livePosts: MediumPost[], fallbackPosts: BlogPost[]): BlogPost[] {
+  if (!livePosts.length) return fallbackPosts;
+
+  const fallbackByGuid = new Map<string, BlogPost>();
+  const fallbackByTitle = new Map<string, BlogPost>();
+
+  for (const post of fallbackPosts) {
+    fallbackByGuid.set(normalizeUrlKey(post.guid), post);
+    fallbackByGuid.set(normalizeUrlKey(post.mediumUrl), post);
+    fallbackByTitle.set(post.title.trim().toLowerCase(), post);
+  }
+
+  const merged: BlogPost[] = [];
+  const seenKeys = new Set<string>();
+
+  for (const item of livePosts) {
+    const guidKey = normalizeUrlKey(item.guid);
+    const linkKey = normalizeUrlKey(item.link);
+    const titleKey = item.title.trim().toLowerCase();
+
+    const existing =
+      fallbackByGuid.get(guidKey) ||
+      fallbackByGuid.get(linkKey) ||
+      fallbackByTitle.get(titleKey);
+
+    const post = existing || convertMediumPostToBlogPost(item);
+    if (!seenKeys.has(post.slug)) {
+      seenKeys.add(post.slug);
+      merged.push(post);
+    }
+  }
+
+  for (const post of fallbackPosts) {
+    if (!seenKeys.has(post.slug)) {
+      seenKeys.add(post.slug);
+      merged.push(post);
+    }
+  }
+
+  return merged;
+}
+
 const BlogPage: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [posts, setPosts] = useState<BlogPost[]>(() => {
+    try {
+      const cached = sessionStorage.getItem(LIVE_POSTS_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached) as BlogPost[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch {
+      // Ignore sessionStorage errors
+    }
+    return BLOG_POSTS;
+  });
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
+  const [isFetching, setIsFetching] = useState<boolean>(false);
+  const lastFetchedAtRef = useRef<number>(0);
+
+  const syncFromMedium = useCallback(async (cacheBust = false) => {
+    setIsFetching(true);
+    try {
+      const liveItems = await fetchMediumPosts({ cacheBust });
+      if (liveItems.length > 0) {
+        const merged = mergePosts(liveItems, BLOG_POSTS);
+        setPosts(merged);
+        try {
+          sessionStorage.setItem(LIVE_POSTS_CACHE_KEY, JSON.stringify(merged));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+      lastFetchedAtRef.current = Date.now();
+    } catch (err) {
+      console.warn('Using fallback blog posts:', err);
+    } finally {
+      setIsFetching(false);
+    }
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+    syncFromMedium(true);
 
-  const topCategories = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const post of BLOG_POSTS) {
-      for (const cat of post.categories) {
-        counts.set(cat, (counts.get(cat) ?? 0) + 1);
+    // Keep posts updated regularly when returning to the tab
+    const handleFocus = () => {
+      if (Date.now() - lastFetchedAtRef.current > 60_000) {
+        syncFromMedium(true);
       }
-    }
-    return ['ALL', ...Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([cat]) => cat)];
-  }, []);
+    };
+    window.addEventListener('focus', handleFocus);
+    return () => window.removeEventListener('focus', handleFocus);
+  }, [syncFromMedium]);
 
   const filteredPosts = useMemo(() => {
-    return BLOG_POSTS.filter((post) => {
-      const matchesCat = selectedCategory === 'ALL' || post.categories.includes(selectedCategory);
-      if (!matchesCat) return false;
-      if (!searchQuery.trim()) return true;
-      const q = searchQuery.toLowerCase().trim();
-      return (
+    if (!searchQuery.trim()) return posts;
+    const q = searchQuery.toLowerCase().trim();
+    return posts.filter(
+      (post) =>
         post.title.toLowerCase().includes(q) ||
-        post.excerpt.toLowerCase().includes(q) ||
-        post.categories.some((c) => c.toLowerCase().includes(q))
-      );
-    });
-  }, [selectedCategory, searchQuery]);
+        post.excerpt.toLowerCase().includes(q)
+    );
+  }, [posts, searchQuery]);
 
-  const showFeaturedBanner = selectedCategory === 'ALL' && !searchQuery.trim() && filteredPosts.length > 0;
-  const featuredPost = showFeaturedBanner ? filteredPosts[0] : null;
-  const gridPosts = showFeaturedBanner ? filteredPosts.slice(1) : filteredPosts;
+  const visiblePosts = useMemo(
+    () => filteredPosts.slice(0, visibleCount),
+    [filteredPosts, visibleCount]
+  );
+
+  const hasMorePosts = visibleCount < filteredPosts.length;
+  const showFeaturedBanner = !searchQuery.trim() && visiblePosts.length > 0;
+  const featuredPost = showFeaturedBanner ? visiblePosts[0] : null;
+  const gridPosts = showFeaturedBanner ? visiblePosts.slice(1) : visiblePosts;
+
+  const handleShowMore = async () => {
+    await syncFromMedium(true);
+    setVisibleCount((prev) => prev + LOAD_MORE_STEP);
+  };
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -55,7 +203,7 @@ const BlogPage: React.FC = () => {
         name: `Engineering Blog — ${SITE_IDENTITY.name}`,
         description: `Technical articles on Offline RAG, Agentic AI, Multi-Agent Systems (CrewAI), Small Language Models, and LLM Engineering by ${SITE_IDENTITY.name}.`,
         author: { '@id': `${SITE_IDENTITY.website}/#person` },
-        blogPost: BLOG_POSTS.map((post) => ({
+        blogPost: posts.map((post) => ({
           '@type': 'BlogPosting',
           headline: post.title,
           url: `${SITE_IDENTITY.website}/blog/${post.slug}`,
@@ -102,6 +250,28 @@ const BlogPage: React.FC = () => {
         sizeClass="w-40 sm:w-56"
       />
 
+      {/* Decorative Dragon & Ink Art Watermarks */}
+      <div
+        className="absolute right-0 top-44 w-[380px] sm:w-[520px] pointer-events-none opacity-[0.07] select-none z-0"
+        aria-hidden="true"
+      >
+        <img src="/images/decorations/dragon.png" alt="" className="w-full h-auto" />
+      </div>
+
+      <div
+        className="absolute left-0 top-[560px] w-[260px] sm:w-[360px] pointer-events-none opacity-[0.06] select-none z-0"
+        aria-hidden="true"
+      >
+        <img src="/images/decorations/japanese-text.png" alt="" className="w-full h-auto" />
+      </div>
+
+      <div
+        className="absolute -right-8 bottom-32 w-[320px] sm:w-[440px] pointer-events-none opacity-[0.10] select-none z-0"
+        aria-hidden="true"
+      >
+        <img src="/images/decorations/golden-dragon.png" alt="" className="w-full h-auto" />
+      </div>
+
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#18181B_1px,transparent_1px)] [background-size:24px_24px] z-0"
         aria-hidden="true"
@@ -121,10 +291,10 @@ const BlogPage: React.FC = () => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <p className="text-base sm:text-xl text-zinc-700 font-sans max-w-4xl leading-relaxed">
               Full technical articles by{' '}
-              <Link to="/about" className="font-bold text-zinc-950 underline decoration-red-600 decoration-2 hover:text-red-600">
+              <Link to="/" className="font-bold text-zinc-950 underline decoration-red-600 decoration-2 hover:text-red-600">
                 Sowmiyan S
               </Link>{' '}
-              covering offline RAG systems, autonomous multi-agent workflows, small language models, and AI engineering—synced from Medium.
+              covering offline RAG systems, autonomous multi-agent workflows, small language models, and AI engineering—synced live from Medium.
             </p>
 
             <a
@@ -143,31 +313,33 @@ const BlogPage: React.FC = () => {
 
       {/* Wide Main Content */}
       <main className="relative z-10 w-full pt-10 sm:pt-14 pb-24 px-4 sm:px-10 lg:px-16 flex flex-col gap-10 sm:gap-12">
-        {/* Filter & Search Bar */}
-        <div className="w-full bg-white border-3 border-zinc-900 shadow-[6px_6px_0px_#18181B] p-4 sm:p-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {topCategories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 text-xs font-sans font-black uppercase tracking-wider border-2 border-zinc-900 transition-all cursor-pointer ${
-                  selectedCategory === cat
-                    ? 'bg-red-600 text-white shadow-[2px_2px_0px_#18181B]'
-                    : 'bg-stone-50 hover:bg-stone-100 text-zinc-800'
-                }`}
-              >
-                {cat === 'ALL' ? `All Posts (${BLOG_POSTS.length})` : cat}
-              </button>
-            ))}
+        {/* Search & Live Sync Bar (Categories Removed) */}
+        <div className="w-full bg-white border-3 border-zinc-900 shadow-[6px_6px_0px_#18181B] p-4 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-xs font-mono font-bold uppercase tracking-wider text-zinc-700">
+            <span>
+              Showing {visiblePosts.length} of {filteredPosts.length} Articles
+            </span>
+            <button
+              type="button"
+              onClick={() => syncFromMedium(true)}
+              disabled={isFetching}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-100 hover:bg-zinc-900 hover:text-white border-2 border-zinc-900 text-[11px] font-bold uppercase transition-colors cursor-pointer disabled:opacity-60"
+              title="Fetch latest posts from Medium"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? 'animate-spin' : ''}`} />
+              <span>{isFetching ? 'Syncing...' : 'Sync Feed'}</span>
+            </button>
           </div>
 
-          <div className="relative min-w-[260px] sm:min-w-[320px]">
+          <div className="relative min-w-[260px] sm:min-w-[340px]">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setVisibleCount(INITIAL_VISIBLE_COUNT);
+              }}
               placeholder="Search articles or topics..."
               className="w-full pl-10 pr-4 py-2.5 bg-stone-50 border-2 border-zinc-900 font-sans text-xs sm:text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none focus:bg-white focus:border-red-600 transition-colors"
             />
@@ -179,17 +351,35 @@ const BlogPage: React.FC = () => {
           <article className="w-full bg-white border-3 border-zinc-900 shadow-[6px_6px_0px_#18181B] grid grid-cols-1 lg:grid-cols-12 overflow-hidden group">
             <Link
               to={`/blog/${featuredPost.slug}`}
+              state={{ post: featuredPost }}
               className="lg:col-span-7 relative min-h-[260px] sm:min-h-[360px] bg-zinc-950 border-b-3 lg:border-b-0 lg:border-r-3 border-zinc-900 overflow-hidden block"
             >
-              <img
-                src={featuredPost.thumbnail}
-                alt={featuredPost.title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/og-image.png';
-                }}
-              />
+              {featuredPost.thumbnail && !featuredPost.thumbnail.includes('og-image.png') ? (
+                <img
+                  src={featuredPost.thumbnail}
+                  alt={featuredPost.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              ) : (
+                <div className="w-full h-full min-h-[260px] bg-zinc-950 flex flex-col justify-end p-6 sm:p-8 relative overflow-hidden">
+                  <img
+                    src="/images/decorations/dragon.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute -right-8 -top-8 w-64 opacity-20 invert pointer-events-none select-none"
+                  />
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-red-500 mb-2 relative z-10">
+                    Medium Engineering Article
+                  </span>
+                  <span className="text-xl sm:text-2xl font-heading font-black uppercase text-white leading-tight line-clamp-3 relative z-10">
+                    {featuredPost.title}
+                  </span>
+                </div>
+              )}
               <span className="absolute top-4 left-4 px-3 py-1 bg-red-600 text-white text-xs font-mono font-bold uppercase border-2 border-zinc-900 shadow-brutal-sm">
                 Latest Post
               </span>
@@ -209,7 +399,11 @@ const BlogPage: React.FC = () => {
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black text-zinc-950 uppercase tracking-tight leading-tight">
-                  <Link to={`/blog/${featuredPost.slug}`} className="hover:text-red-600 transition-colors">
+                  <Link
+                    to={`/blog/${featuredPost.slug}`}
+                    state={{ post: featuredPost }}
+                    className="hover:text-red-600 transition-colors"
+                  >
                     {featuredPost.title}
                   </Link>
                 </h2>
@@ -217,22 +411,12 @@ const BlogPage: React.FC = () => {
                 <p className="text-sm sm:text-base text-zinc-700 leading-relaxed">
                   {featuredPost.excerpt}
                 </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {featuredPost.categories.slice(0, 4).map((cat) => (
-                    <span
-                      key={cat}
-                      className="px-2 py-0.5 bg-stone-100 border border-zinc-900 text-[11px] font-bold text-zinc-800"
-                    >
-                      {cat}
-                    </span>
-                  ))}
-                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-4 border-t-2 border-zinc-200">
                 <Link
                   to={`/blog/${featuredPost.slug}`}
+                  state={{ post: featuredPost }}
                   className="inline-flex items-center gap-2 px-5 py-3 bg-red-600 hover:bg-zinc-900 text-white text-xs sm:text-sm font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-brutal-sm transition-colors"
                 >
                   <span>Read Full Article</span>
@@ -255,16 +439,13 @@ const BlogPage: React.FC = () => {
         {/* All Posts Grid */}
         {gridPosts.length === 0 && !featuredPost ? (
           <div className="w-full p-12 bg-white border-2 border-zinc-900 text-center">
-            <p className="text-zinc-600 text-sm">No blog posts match your filter.</p>
+            <p className="text-zinc-600 text-sm">No blog posts match your search.</p>
             <button
               type="button"
-              onClick={() => {
-                setSelectedCategory('ALL');
-                setSearchQuery('');
-              }}
+              onClick={() => setSearchQuery('')}
               className="mt-3 px-4 py-2 bg-red-600 text-white text-xs font-bold uppercase border-2 border-zinc-900 cursor-pointer"
             >
-              Reset Filters
+              Reset Search
             </button>
           </div>
         ) : (
@@ -277,22 +458,38 @@ const BlogPage: React.FC = () => {
                 <div>
                   <Link
                     to={`/blog/${post.slug}`}
+                    state={{ post }}
                     className="block relative aspect-[16/9] bg-zinc-950 border-b-3 border-zinc-900 overflow-hidden"
                   >
-                    <img
-                      src={post.thumbnail}
-                      alt={post.title}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = '/og-image.png';
-                      }}
-                    />
-                    {post.categories[0] && (
-                      <span className="absolute top-3 left-3 px-2 py-0.5 bg-red-600 text-white text-[10px] font-bold uppercase border border-white">
-                        {post.categories[0]}
-                      </span>
+                    {post.thumbnail && !post.thumbnail.includes('og-image.png') ? (
+                      <img
+                        src={post.thumbnail}
+                        alt={post.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-zinc-950 flex flex-col justify-between p-4 sm:p-5 relative overflow-hidden">
+                        <img
+                          src="/images/decorations/dragon.png"
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute -right-6 -bottom-6 w-40 opacity-20 invert pointer-events-none select-none"
+                        />
+                        <div className="flex items-center gap-2 relative z-10">
+                          <span className="w-2 h-2 bg-red-600" />
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-400">
+                            Medium Article
+                          </span>
+                        </div>
+                        <span className="font-heading font-black text-sm sm:text-base uppercase text-white leading-snug line-clamp-2 relative z-10">
+                          {post.title}
+                        </span>
+                      </div>
                     )}
                   </Link>
 
@@ -303,7 +500,9 @@ const BlogPage: React.FC = () => {
                     </div>
 
                     <h2 className="text-lg sm:text-xl font-heading font-black text-zinc-950 uppercase tracking-tight leading-snug group-hover:text-red-600 transition-colors">
-                      <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                      <Link to={`/blog/${post.slug}`} state={{ post }}>
+                        {post.title}
+                      </Link>
                     </h2>
 
                     <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed line-clamp-3">
@@ -316,6 +515,7 @@ const BlogPage: React.FC = () => {
                   <div className="pt-4 border-t-2 border-zinc-100 flex items-center justify-between gap-2">
                     <Link
                       to={`/blog/${post.slug}`}
+                      state={{ post }}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-red-600 hover:bg-zinc-900 text-white text-xs font-bold uppercase tracking-wider border-2 border-zinc-900 shadow-[2px_2px_0px_#18181B] transition-colors"
                     >
                       <span>Read Post</span>
@@ -335,6 +535,44 @@ const BlogPage: React.FC = () => {
                 </div>
               </article>
             ))}
+          </div>
+        )}
+
+        {/* Show More Button (fetches latest Medium posts at click time & expands list) */}
+        {(hasMorePosts || filteredPosts.length > 0) && (
+          <div className="flex justify-center pt-2">
+            {hasMorePosts ? (
+              <button
+                type="button"
+                onClick={handleShowMore}
+                disabled={isFetching}
+                className="inline-flex items-center gap-2.5 px-8 py-4 bg-zinc-950 hover:bg-red-600 text-white font-sans text-xs sm:text-sm font-black uppercase tracking-wider border-2 border-zinc-900 shadow-brutal transition-all active:scale-95 cursor-pointer disabled:opacity-70"
+              >
+                {isFetching ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Fetching Latest Posts...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>
+                      Show More ({filteredPosts.length - visiblePosts.length} more)
+                    </span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleShowMore}
+                disabled={isFetching}
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-zinc-950 hover:bg-red-600 text-white font-sans text-xs sm:text-sm font-black uppercase tracking-wider border-2 border-zinc-900 shadow-brutal transition-all active:scale-95 cursor-pointer disabled:opacity-70"
+              >
+                <RefreshCw className={`w-4 h-4 ${isFetching ? 'animate-spin' : ''}`} />
+                <span>{isFetching ? 'Fetching from Medium...' : 'Show More / Sync Latest Posts'}</span>
+              </button>
+            )}
           </div>
         )}
       </main>

@@ -6,7 +6,6 @@ const RESUME_URL = "/resume.pdf";
 
 const navItems = [
     { to: '/', label: 'Home' },
-    { to: '/about', label: 'About' },
     { to: '/projects', label: 'Projects' },
     { to: '/blog', label: 'Blog' },
     { to: '/achievements', label: 'Achievements' },

@@ -8,7 +8,12 @@ const SLIDE_DURATION = 8000;
 
 const ProjectSlideshow: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [imgError, setImgError] = useState(false);
   const projects = TOP_FEATURED_PROJECTS;
+
+  useEffect(() => {
+    setImgError(false);
+  }, [currentIndex]);
 
   useEffect(() => {
     if (projects.length <= 1) return;
@@ -51,14 +56,13 @@ const ProjectSlideshow: React.FC = () => {
           >
             {/* Left Media Preview */}
             <div className="lg:col-span-7 relative w-full h-[240px] sm:h-[340px] lg:h-full min-h-[240px] bg-zinc-950 overflow-hidden flex items-center justify-center border-b lg:border-b-0 lg:border-r-3 border-zinc-900 group">
-              {current.image ? (
+              {current.image && !imgError && !current.image.includes('og-image.png') ? (
                 <img
                   src={current.image}
                   alt={current.title}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center filter contrast-[1.03] transition-transform duration-700 group-hover:scale-105"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = '/og-image.png';
-                  }}
+                  onError={() => setImgError(true)}
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-zinc-900 text-zinc-500 font-sans text-sm p-6 text-center">

@@ -1,8 +1,18 @@
 export interface Certificate {
+  id: string;
   name: string;
   image: string;
   issuer?: string;
+  isCustom?: boolean;
 }
+
+export interface CertificateOverrides {
+  renamed: Record<string, string>;
+  hidden: string[];
+  added: Certificate[];
+}
+
+const CERT_STORAGE_KEY = 'sw_certificates_overrides_v1';
 
 // Dynamically match all image files inside the src/assets/CERTIFICATE directory
 const certModules = import.meta.glob<{ default: string }>('../assets/CERTIFICATE/*.{png,jpg,jpeg,PNG,JPG,JPEG}', { eager: true });
@@ -68,14 +78,12 @@ const PRETTY_TITLES: Record<string, string> = {
   'SKILL INTERN AMBASSATOR': 'Skill Intern Technical Ambassador',
 };
 
-export const certificatesList: Certificate[] = Object.entries(certModules)
-  // Remove Canva milestone completely as requested
+export const baseCertificatesList: Certificate[] = Object.entries(certModules)
   .filter(([path]) => !/canva/i.test(path))
   .map(([path, module]) => {
     const filename = path.split('/').pop() || '';
     const nameWithoutExt = filename.substring(0, filename.lastIndexOf('.')).trim();
 
-    // Match custom title or format default title
     const customTitle = PRETTY_TITLES[nameWithoutExt] || PRETTY_TITLES[nameWithoutExt.replace(/\s+/g, ' ')];
     const defaultTitle = nameWithoutExt
       .replace(/[_-]/g, ' ')
@@ -83,6 +91,7 @@ export const certificatesList: Certificate[] = Object.entries(certModules)
       .trim();
 
     return {
+      id: nameWithoutExt,
       rawKey: nameWithoutExt,
       name: customTitle || defaultTitle,
       image: module.default,
@@ -104,4 +113,50 @@ export const certificatesList: Certificate[] = Object.entries(certModules)
     }
     return a.name.localeCompare(b.name);
   })
-  .map(({ name, image }) => ({ name, image }));
+  .map(({ id, name, image }) => ({ id, name, image }));
+
+export function getCertificateOverrides(): CertificateOverrides {
+  try {
+    const raw = localStorage.getItem(CERT_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<CertificateOverrides>;
+      return {
+        renamed: parsed.renamed || {},
+        hidden: Array.isArray(parsed.hidden) ? parsed.hidden : [],
+        added: Array.isArray(parsed.added) ? parsed.added : [],
+      };
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return { renamed: {}, hidden: [], added: [] };
+}
+
+export function saveCertificateOverrides(overrides: CertificateOverrides): void {
+  localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(overrides));
+  window.dispatchEvent(new Event('certificates-updated'));
+}
+
+export function getManagedCertificates(): Certificate[] {
+  const { renamed, hidden, added } = getCertificateOverrides();
+  const hiddenSet = new Set(hidden);
+
+  const customCerts = added
+    .filter((c) => !hiddenSet.has(c.id))
+    .map((c) => ({
+      ...c,
+      name: renamed[c.id] || c.name,
+      isCustom: true,
+    }));
+
+  const builtInCerts = baseCertificatesList
+    .filter((c) => !hiddenSet.has(c.id))
+    .map((c) => ({
+      ...c,
+      name: renamed[c.id] || c.name,
+    }));
+
+  return [...customCerts, ...builtInCerts];
+}
+
+export const certificatesList: Certificate[] = getManagedCertificates();

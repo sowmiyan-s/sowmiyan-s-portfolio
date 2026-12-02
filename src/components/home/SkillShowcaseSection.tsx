@@ -1,213 +1,197 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { sectionReveal, staggerContainer, viewportConfig } from '@/lib/motionPresets';
-import { Cpu, Code2, Layers, Database } from 'lucide-react';
-import { BrutalistStar, StickerBadge } from './ArtworkAccents';
+import { getSkillIconUrl } from '@/lib/skillIcons';
 
-interface SkillDomain {
-  id: string;
-  name: string;
-  icon: any;
-  description: string;
-  skills: string[];
+interface SkillGroup {
+  num: string;
+  label: string;
+  items: string[];
 }
 
-const SKILL_DOMAINS: SkillDomain[] = [
+const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'ai',
-    name: 'Autonomous AI & Agents',
-    icon: Cpu,
-    description: 'Tools and frameworks I use to build multi-agent swarms, autonomous workflows, and RAG pipelines.',
-    skills: [
+    num: '01',
+    label: 'AI, Agents & Vision',
+    items: [
       'CrewAI',
       'LangChain',
-      'Claude API',
-      'FastAPI',
-      'pgvector',
-      'PyTorch',
+      'LangGraph',
+      'RAG',
+      'FAISS',
       'Ollama',
-      'Hugging Face',
-      'n8n',
-      'RAG Architectures',
+      'Claude API',
+      'MCP',
+      'YOLOv8',
+      'OpenCV',
+      'PyTorch',
     ],
   },
   {
-    id: 'languages',
-    name: 'Programming Languages',
-    icon: Code2,
-    description: 'Core languages I write in daily for backend microservices, data structures, and client apps.',
-    skills: [
+    num: '02',
+    label: 'Languages & ML',
+    items: [
       'Python',
       'TypeScript',
       'JavaScript',
-      'Java',
+      'C#',
+      'Dart',
       'SQL',
+      'HTML5',
+      'CSS3',
+      'Scikit-Learn',
+      'NumPy',
     ],
   },
   {
-    id: 'fullstack',
-    name: 'Full-Stack & Systems',
-    icon: Layers,
-    description: 'Frontend and full-stack libraries I use to build clean, responsive user interfaces and real-time streaming.',
-    skills: [
+    num: '03',
+    label: 'Web, Mobile & APIs',
+    items: [
       'React',
       'Next.js',
+      'FastAPI',
+      'Node.js',
       'Tailwind CSS',
-      'WebRTC P2P',
-      'Framer Motion',
-      'Supabase',
+      'Flutter',
+      'React Native',
+      '.NET',
+      'Three.js',
+      'WebRTC',
+      'Vite',
     ],
   },
   {
-    id: 'devops',
-    name: 'DevOps & Databases',
-    icon: Database,
-    description: 'Databases, containerization, and infrastructure tools I use to deploy and manage applications.',
-    skills: [
-      'Docker',
+    num: '04',
+    label: 'Data, Cloud & Infra',
+    items: [
+      'Supabase',
       'PostgreSQL',
-      'MongoDB',
-      'Linux & Bash',
-      'GitHub Actions',
+      'Power BI',
+      'Docker',
       'AWS',
+      'Vercel',
+      'Netlify',
+      'Jetson',
+      'GitHub',
     ],
   },
 ];
 
-export const SkillShowcaseSection: React.FC = () => {
-  const [activeDomain, setActiveDomain] = useState<string>('all');
+const EXTRA_SLUGS: Record<string, string> = {
+  flutter: 'flutter',
+  dart: 'dart',
+  '.net': 'dotnet',
+  'three.js': 'threedotjs',
+  opencv: 'opencv',
+  numpy: 'numpy',
+  'scikit-learn': 'scikitlearn',
+  css3: 'css',
+  'react native': 'react',
+};
 
-  const filteredDomains = activeDomain === 'all'
-    ? SKILL_DOMAINS
-    : SKILL_DOMAINS.filter((d) => d.id === activeDomain);
+function getLightBgIconUrl(skill: string): string | null {
+  const extra = EXTRA_SLUGS[skill.trim().toLowerCase()];
+  if (extra) return `https://cdn.simpleicons.org/${extra}`;
+  const url = getSkillIconUrl(skill, true);
+  if (!url) return null;
+  return url.endsWith('/ffffff') ? url.replace('/ffffff', '/18181B') : url;
+}
+
+export const SkillShowcaseSection: React.FC = () => {
+  const [failedIcons, setFailedIcons] = useState<Record<string, boolean>>({});
 
   return (
-    <section id="skills" className="w-full py-14 sm:py-24 px-4 sm:px-10 lg:px-16 bg-red-600 text-white border-y-2 border-zinc-900 relative overflow-hidden">
-      {/* Background Graphic Watermark (Wix Studio / Motion aesthetic) */}
-      <div className="absolute -top-12 -right-8 pointer-events-none select-none opacity-10 hidden md:block">
-        <BrutalistStar size={340} color="#FFFFFF" />
+    <section
+      id="skills"
+      className="w-full py-14 sm:py-20 px-4 sm:px-10 lg:px-16 bg-[#FAFAF9] text-zinc-900 border-b-2 border-zinc-200 relative overflow-hidden"
+    >
+      {/* Subtle Background Dot Grid & Samurai Dragon Watermark */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[radial-gradient(#18181B_1px,transparent_1px)] [background-size:24px_24px]"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -right-10 top-1/2 -translate-y-1/2 w-[320px] sm:w-[440px] pointer-events-none select-none opacity-[0.05]"
+        aria-hidden="true"
+      >
+        <img src="/images/decorations/dragon.png" alt="" className="w-full h-auto" />
       </div>
 
       <div className="w-full max-w-7xl mx-auto relative z-10">
-        {/* Header */}
+        {/* Clean Editorial Header */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={viewportConfig}
           variants={sectionReveal}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12 pb-6 border-b-2 border-white/30"
+          className="mb-10 pb-5 border-b-2 border-zinc-900"
         >
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="font-mono text-xs text-white/90 font-bold uppercase tracking-wider">
-                My Tech Stack
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-            </div>
-            <h2 className="text-4xl sm:text-7xl lg:text-8xl font-black uppercase tracking-tight sm:tracking-tighter text-white leading-none">
-              SKILLS
-            </h2>
-            <p className="font-sans text-xs sm:text-base text-white/90 mt-2 max-w-xl leading-relaxed">
-              Here is my core toolkit across autonomous AI, programming languages, full-stack frameworks, and cloud infrastructure.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <StickerBadge text="VERIFIED STACK" bg="bg-white" textColor="text-red-600" rotateDeg={2} />
-          </div>
+          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-zinc-950 leading-none">
+            SKILLS
+          </h2>
+          <p className="font-sans text-sm sm:text-base text-zinc-600 mt-2">
+            Technologies and frameworks powering my AI systems, apps, and open-source tools.
+          </p>
         </motion.div>
 
-        {/* Filter Pills with Horizontal Touch Scroll */}
-        <div className="flex gap-2 overflow-x-auto pb-4 mb-8 sm:mb-10 no-scroll" style={{ scrollbarWidth: 'none' }}>
-          <button
-            onClick={() => setActiveDomain('all')}
-            className={`px-3.5 sm:px-4 py-2 border-2 border-zinc-900 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all whitespace-nowrap active:scale-95 ${
-              activeDomain === 'all'
-                ? 'bg-white text-zinc-950 shadow-brutal-sm'
-                : 'bg-red-700/80 text-white hover:bg-red-700'
-            }`}
-          >
-            All Skills ({SKILL_DOMAINS.reduce((acc, d) => acc + d.skills.length, 0)})
-          </button>
-
-          {SKILL_DOMAINS.map((domain) => {
-            const Icon = domain.icon;
-            const isActive = activeDomain === domain.id;
-            return (
-              <button
-                key={domain.id}
-                onClick={() => setActiveDomain(domain.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 border-2 border-zinc-900 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all whitespace-nowrap active:scale-95 ${
-                  isActive
-                    ? 'bg-white text-zinc-950 shadow-brutal-sm'
-                    : 'bg-red-700/80 text-white hover:bg-red-700'
-                }`}
-              >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-red-600' : 'text-white'}`} />
-                <span>{domain.name}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Responsive Grid with Framer Motion Layout Animation */}
+        {/* 4-Column Vertical Editorial Spec Columns */}
         <motion.div
-          layout
-          variants={staggerContainer}
           initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"
+          whileInView="visible"
+          viewport={viewportConfig}
+          variants={staggerContainer}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10"
         >
-          <AnimatePresence mode="popLayout">
-            {filteredDomains.map((domain) => {
-              const Icon = domain.icon;
-              return (
-                <motion.div
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  whileHover={{ y: -4 }}
-                  key={domain.id}
-                  className="bg-white text-zinc-950 border-2 border-zinc-900 shadow-brutal p-5 sm:p-7 flex flex-col justify-between group transition-shadow hover:shadow-brutal-lg"
-                >
-                  <div>
-                    {/* Domain Title */}
-                    <div className="flex items-center justify-between pb-3 mb-3 border-b-2 border-zinc-900">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 sm:w-9 sm:h-9 bg-red-600 text-white border-2 border-zinc-900 flex items-center justify-center shrink-0">
-                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                        </div>
-                        <h3 className="font-heading text-lg sm:text-xl font-black uppercase tracking-tight text-zinc-950">
-                          {domain.name}
-                        </h3>
-                      </div>
-                      <span className="font-mono text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-2 py-0.5">
-                        {domain.skills.length} skills
+          {SKILL_GROUPS.map((group) => (
+            <motion.div
+              key={group.label}
+              variants={sectionReveal}
+              className="flex flex-col"
+            >
+              {/* Column Top Accent & Heading */}
+              <div className="pb-3 mb-2 border-b-2 border-zinc-900 flex items-baseline gap-2">
+                <span className="font-heading font-black text-base sm:text-lg text-red-600 leading-none">
+                  {group.num}
+                </span>
+                <h3 className="font-heading font-black text-xs sm:text-sm uppercase tracking-wider text-zinc-950 leading-snug">
+                  {group.label}
+                </h3>
+              </div>
+
+              {/* Clean Vertical Skill List */}
+              <ul className="flex flex-col divide-y divide-zinc-200/80">
+                {group.items.map((skill) => {
+                  const iconUrl = getLightBgIconUrl(skill);
+                  const showIcon = Boolean(iconUrl && !failedIcons[skill]);
+                  return (
+                    <li
+                      key={skill}
+                      className="py-2 sm:py-2.5 flex items-center gap-2.5 group"
+                    >
+                      <span className="w-5 h-5 flex items-center justify-center shrink-0">
+                        {showIcon ? (
+                          <img
+                            src={iconUrl!}
+                            alt=""
+                            loading="lazy"
+                            className="w-4 h-4 object-contain group-hover:scale-110 transition-transform"
+                            onError={() =>
+                              setFailedIcons((prev) => ({ ...prev, [skill]: true }))
+                            }
+                          />
+                        ) : (
+                          <span className="w-1.5 h-1.5 bg-red-600 rounded-full" />
+                        )}
                       </span>
-                    </div>
-
-                    <p className="font-sans text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4">
-                      {domain.description}
-                    </p>
-                  </div>
-
-                  {/* Skills Tag Cloud */}
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-3 border-t border-zinc-200">
-                    {domain.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-2.5 py-1 bg-stone-100 border border-zinc-900 font-mono text-xs font-bold text-zinc-900 uppercase hover:bg-red-600 hover:text-white transition-colors cursor-default"
-                      >
+                      <span className="font-sans text-xs sm:text-sm font-bold text-zinc-800 group-hover:text-red-600 transition-colors">
                         {skill}
                       </span>
-                    ))}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
+                    </li>
+                  );
+                })}
+              </ul>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>

@@ -1145,6 +1145,117 @@
         "thinai"
       ],
       "contentHtml": "<h2 id=\"how-i-built-a-small-language-model-slm-from-scratch-and-how-you-can-too\">How I Built a Small Language Model (SLM) from Scratch — And How You Can Too</h2><figure><img loading=\"lazy\" referrerpolicy=\"no-referrer\" alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*XCJc16i9TKxthnFEFVXoDw.png\" /></figure><h2 id=\"what-s-an-slm\">🚀 What’s an SLM?</h2><p>A <strong>Small Language Model (SLM)</strong> is a lightweight version of the big boys (GPT, LLaMA, Mistral) — usually under <strong>1 billion parameters</strong> — trained or fine-tuned for <strong>specific domains</strong> like coding help, internal chatbots, or educational Q&amp;A.</p><p>Why small? Because not everyone’s sitting on a GPU farm or an $800k compute budget.<br> SLMs can:</p><ul><li>Run on <strong>a single GPU or even CPU</strong> (with quantization)</li><li>Be <strong>trained/fine-tuned quickly</strong></li><li>Offer <strong>faster inference + lower cost</strong></li><li>Keep <strong>data private</strong> if you host it yourself</li></ul><h2 id=\"step-1-define-the-goal\">🧩 Step 1: Define the Goal</h2><p>Ask yourself — what do you want your model to <em>do</em>?</p><p>Examples:</p><ul><li>A chatbot for your startup docs</li><li>A code-completion model for Python</li><li>A summarizer for academic papers</li></ul><p>💡 Pro Tip: Start <strong>narrow</strong>. The smaller your use-case, the easier your model becomes to train efficiently.</p><h2 id=\"step-2-choose-your-approach\">🧠 Step 2: Choose Your Approach</h2><p>There are two main routes to build an SLM:</p><blockquote><strong>Option 1 — Fine-tune an existing model:</strong><br> This means taking a pre-trained model like GPT-2, TinyLLaMA, or Flan-T5 and training it further on your own dataset.<br> It’s fast, cost-effective, and works insanely well.</blockquote><blockquote><strong>Option 2 — Train from scratch:</strong><br> This means building your own transformer architecture and training it on raw data.<br> It’s expensive and complex but gives full control.</blockquote><h2 id=\"step-3-build-and-clean-your-dataset\">📚 Step 3: Build and Clean Your Dataset</h2><p>Data defines your model’s intelligence.</p><p>Collect relevant data — the kind your model will actually need.<br> For example, if you’re building a coding assistant, gather clean GitHub code snippets and developer Q&amp;A text.<br> If you’re building a customer-support bot, use real support tickets and FAQs.</p><p>After collecting, clean the data. Remove links, special characters, emojis, HTML, and unnecessary spacing.</p><p>Example quick cleaner:</p><pre>import re<br><br>def clean_text(text):<br>    text = re.sub(r&#39;http\\S+&#39;, &#39;&#39;, text)<br>    text = re.sub(r&#39;[^a-zA-Z0-9.,?!\\&#39;&quot; ]+&#39;, &#39;&#39;, text)<br>    text = re.sub(r&#39;\\s+&#39;, &#39; &#39;, text)<br>    return text.strip()</pre><h2 id=\"step-4-tokenization\">⚙️ Step 4: Tokenization</h2><p>Before training, your text needs to be broken down into small numerical chunks called <strong>tokens</strong>.<br> This step converts human-readable words into machine-understandable format.</p><p>Use a pre-built tokenizer if you’re fine-tuning a model. For example:</p><pre>from transformers import AutoTokenizer<br>tokenizer = AutoTokenizer.from_pretrained(&quot;gpt2&quot;)</pre><p>If you’re training from scratch, you can build your own tokenizer using <strong>SentencePiece</strong> or Hugging Face’s tokenizers library.</p><h2 id=\"step-5-pick-the-base-model\">🧩 Step 5: Pick the Base Model</h2><p>If you’re fine-tuning, start with something small and well-tested.<br> Models like GPT-2 Small, DistilGPT2, or Flan-T5 Small work great for chat, Q&amp;A, and summarization tasks.</p><p>These models are pre-trained on massive datasets, so they already “understand” language — you just teach them your domain’s accent.</p><h2 id=\"step-6-fine-tune-with-lora\">🔥 Step 6: Fine-Tune with LoRA</h2><p>This is the magic step that makes fine-tuning affordable.<br> <strong>LoRA (Low-Rank Adaptation)</strong> lets you train small adapter layers instead of retraining the entire model.<br> This saves more than 90% GPU memory and drastically cuts training time.</p><p>Install your stack first:</p><pre>pip install transformers datasets peft bitsandbytes accelerate</pre><p>Then use this code:</p><pre>from transformers import AutoModelForCausalLM, Trainer, TrainingArguments<br>from datasets import load_dataset<br>from peft import get_peft_model, LoraConfig, TaskType</pre><pre>dataset = load_dataset(&quot;json&quot;, data_files=&quot;mydata.jsonl&quot;, split=&quot;train&quot;)</pre><pre>model = AutoModelForCausalLM.from_pretrained(<br>    &quot;gpt2&quot;,<br>    load_in_8bit=True,<br>    device_map=&quot;auto&quot;<br>)</pre><pre>lora = LoraConfig(<br>    task_type=TaskType.CAUSAL_LM,<br>    r=8,<br>    lora_alpha=32,<br>    lora_dropout=0.1<br>)<br>model = get_peft_model(model, lora)</pre><pre>args = TrainingArguments(<br>    output_dir=&quot;./out&quot;,<br>    per_device_train_batch_size=4,<br>    num_train_epochs=3,<br>    fp16=True,<br>)</pre><pre>trainer = Trainer(<br>    model=model,<br>    args=args,<br>    train_dataset=dataset<br>)<br>trainer.train()</pre><p>That’s it. You’ve fine-tuned a language model on your own dataset.<br> No massive GPU farm required.</p><h2 id=\"step-7-evaluate\">🧮 Step 7: Evaluate</h2><p>Now test your model’s intelligence.<br> You can check its <strong>perplexity</strong> (how confused it is while predicting next words).<br> Lower perplexity = smarter model.</p><p>Then do human testing — ask it questions, give it prompts, see how accurate and fluent it responds.</p><h2 id=\"step-8-compress-and-deploy\">⚡ Step 8: Compress and Deploy</h2><p>After training, compress your model to make it lightweight and fast.<br> Quantization (4-bit or 8-bit) reduces model size without destroying quality.</p><p>Then deploy it as an API.<br> Here’s a simple FastAPI setup:</p><pre>from fastapi import FastAPI<br>from transformers import pipeline</pre><pre>app = FastAPI()<br>pipe = pipeline(&quot;text-generation&quot;, model=&quot;./out&quot;)</pre><pre>@app.get(&quot;/ask&quot;)<br>def ask(q: str):<br>    return {&quot;answer&quot;: pipe(q)[0][&#39;generated_text&#39;]}</pre><h2 id=\"cost-breakdown\">💸 Cost Breakdown</h2><p>You can fine-tune a 100–300 million parameter model for just a few dollars using cloud GPUs like RunPod, Lambda Labs, or Colab Pro.<br> Once trained, it can run smoothly on a single consumer GPU — even an RTX 3060 with 12GB VRAM if quantized.</p><h2 id=\"step-9-go-beyond\">🧠 Step 9: Go Beyond</h2><p>Once your SLM is live, explore more advanced techniques:</p><ul><li><strong>Knowledge Distillation:</strong> shrink a large model into a smaller one while keeping accuracy.</li><li><strong>RLHF:</strong> train it with feedback to behave more “human.”</li><li><strong>Custom Tokenizer:</strong> adapt to your language or niche vocabulary.</li><li><strong>Mixture of Experts (MoE):</strong> combine specialized small models for diverse tasks.</li></ul><p>This is where you start evolving from a fine-tuner to a real AI engineer.</p><h2 id=\"final-thoughts\">🎯 Final Thoughts</h2><p>The AI world isn’t just for tech giants anymore.<br> Anyone with purpose, focus, and a bit of patience can build a working language model today.</p>"
+    },
+    {
+      "slug": "githubs-ai-mission-control-turns-copilot-into-your-24-7-dev-team",
+      "guid": "https://medium.com/p/bdcaa21b945c",
+      "title": "GitHub's 'AI Mission Control' Turns Copilot Into Your 24/7 Dev Team",
+      "author": "Sowmiyan S",
+      "pubDate": "2025-10-01",
+      "updatedDate": "2025-10-01",
+      "displayDate": "Oct 1, 2025",
+      "readTime": "5 min read",
+      "wordCount": 950,
+      "mediumUrl": "https://medium.com/@sowmiyan_s_/githubs-ai-mission-control-turns-copilot-into-your-24-7-dev-team-bdcaa21b945c",
+      "thumbnail": "",
+      "categories": [
+        "AI AGENT",
+        "GITHUB COPILOT"
+      ],
+      "excerpt": "Exploring GitHub's Agent HQ and its centralized Mission Control interface — shifting Copilot from an interactive autocomplete sidekick to autonomous asynchronous teammates.",
+      "headings": [
+        {
+          "id": "the-shift-from-sidekick-to-teammates",
+          "text": "The Shift from Sidekick to Teammates",
+          "level": 2
+        },
+        {
+          "id": "centralized-mission-control-dashboard",
+          "text": "Centralized Mission Control Dashboard",
+          "level": 2
+        },
+        {
+          "id": "impact-on-development-workflows",
+          "text": "Impact on Development Workflows",
+          "level": 2
+        }
+      ],
+      "relatedProjectIds": [],
+      "contentHtml": "<p>GitHub's Agent HQ and its centralized <strong>Mission Control</strong> interface represent a major shift in how developers collaborate with AI—moving past simple inline code autocompletions into full asynchronous teammate orchestration.</p>\n<h2 id=\"the-shift-from-sidekick-to-teammates\">The Shift from Sidekick to Teammates</h2>\n<p>Instead of treating Copilot strictly as an interactive chat window, Mission Control lets engineers assign specialized tasks to autonomous coding agents—handling implementation, automated testing, and pull request preparation in parallel.</p>\n<h2 id=\"centralized-mission-control-dashboard\">Centralized Mission Control Dashboard</h2>\n<p>Acting as a unified engineering cockpit, Mission Control lets you dispatch tasks, inspect live session logs, review diffs, and coordinate multiple background runs from a single hub without losing context across tabs.</p>\n<h2 id=\"impact-on-development-workflows\">Impact on Development Workflows</h2>\n<p>For solo builders and lean teams, parallel agentic workflows dramatically compress iteration cycles—turning repetitive scaffolding, test authoring, and PR prep into background pipelines.</p>\n<p><em>Read the full original article on <a href=\"https://medium.com/@sowmiyan_s_/githubs-ai-mission-control-turns-copilot-into-your-24-7-dev-team-bdcaa21b945c\" target=\"_blank\" rel=\"noreferrer\">Medium</a>.</em></p>"
+    },
+    {
+      "slug": "top-llm-models-you-can-run-smoothly-on-a-gtx-1650-gpu",
+      "guid": "https://medium.com/p/e69c3c536ede",
+      "title": "Top LLM Models You Can Run Smoothly on a GTX 1650 GPU",
+      "author": "Sowmiyan S",
+      "pubDate": "2025-09-05",
+      "updatedDate": "2025-09-05",
+      "displayDate": "Sep 5, 2025",
+      "readTime": "6 min read",
+      "wordCount": 1200,
+      "mediumUrl": "https://medium.com/@sowmiyan_s_/top-llm-models-you-can-run-smoothly-on-a-gtx-1650-gpu-e69c3c536ede",
+      "thumbnail": "",
+      "categories": [
+        "LLM",
+        "LOCAL AI"
+      ],
+      "excerpt": "A practical guide for developers and students on running quantized open-weights LLMs locally on 4GB VRAM GPUs like the NVIDIA GTX 1650 using Ollama, llama.cpp, and GGUF.",
+      "headings": [
+        {
+          "id": "recommended-runtimes-for-4gb-vram",
+          "text": "Recommended Runtimes for 4GB VRAM",
+          "level": 2
+        },
+        {
+          "id": "top-llm-models-for-the-gtx-1650",
+          "text": "Top LLM Models for the GTX 1650",
+          "level": 2
+        },
+        {
+          "id": "key-optimization-tips",
+          "text": "Key Optimization Tips",
+          "level": 2
+        }
+      ],
+      "relatedProjectIds": [],
+      "contentHtml": "<p>You don't need an enterprise H100 or 24GB workstation GPU to experiment with local Large Language Models. With smart <strong>GGUF quantization</strong> and lightweight runtimes, even a 4GB VRAM <strong>NVIDIA GTX 1650</strong> can run capable models smoothly.</p>\n<h2 id=\"recommended-runtimes-for-4gb-vram\">Recommended Runtimes for 4GB VRAM</h2>\n<ul>\n<li><strong>Ollama:</strong> Simple CLI and local API that automatically manages GGUF model weights and VRAM/RAM offloading.</li>\n<li><strong>llama.cpp:</strong> Highly optimized C++ inference engine ideal for squeeze-every-drop performance and partial CPU fallback.</li>\n<li><strong>GPT4All:</strong> Friendly desktop interface for quick local experimentation.</li>\n</ul>\n<h2 id=\"top-llm-models-for-the-gtx-1650\">Top LLM Models for the GTX 1650</h2>\n<ul>\n<li><strong>Microsoft Phi-2 (2.7B):</strong> Fast, compact, and surprisingly strong on reasoning and code tasks.</li>\n<li><strong>TinyLlama (1.1B):</strong> Blazing-fast responses with minimal memory footprint.</li>\n<li><strong>Google Gemma (2B &amp; quantized 7B):</strong> Lightweight open-weights models tuned for constrained environments.</li>\n<li><strong>Mistral-7B / LLaMA variants (Q4_K_M):</strong> Viable at 4-bit quantization when context length is kept concise.</li>\n</ul>\n<h2 id=\"key-optimization-tips\">Key Optimization Tips</h2>\n<p>Stick to <code>Q4_K_M</code> or <code>Q5_K_M</code> GGUF quantizations and cap context windows to 2K–4K tokens so the KV-cache stays comfortably within your 4GB VRAM budget.</p>\n<p><em>Read the full original article on <a href=\"https://medium.com/@sowmiyan_s_/top-llm-models-you-can-run-smoothly-on-a-gtx-1650-gpu-e69c3c536ede\" target=\"_blank\" rel=\"noreferrer\">Medium</a>.</em></p>"
+    },
+    {
+      "slug": "gpt-5-the-next-leap-in-generative-ai",
+      "guid": "https://medium.com/p/b0d8acc89c7d",
+      "title": "GPT-5: The Next Leap in Generative AI",
+      "author": "Sowmiyan S",
+      "pubDate": "2025-08-08",
+      "updatedDate": "2025-08-08",
+      "displayDate": "Aug 8, 2025",
+      "readTime": "5 min read",
+      "wordCount": 1050,
+      "mediumUrl": "https://medium.com/@sowmiyan_s_/gpt-5-the-next-leap-in-generative-ai-b0d8acc89c7d",
+      "thumbnail": "",
+      "categories": [
+        "LLM",
+        "GENERATIVE AI"
+      ],
+      "excerpt": "An analytical look at next-generation foundation models—exploring dynamic context, unified multi-modality, autonomous agentic orchestration, and developer-first memory APIs.",
+      "headings": [
+        {
+          "id": "dynamic-context-and-knowledge-graphs",
+          "text": "Dynamic Context & Knowledge Graphs",
+          "level": 2
+        },
+        {
+          "id": "true-multi-modality",
+          "text": "True Multi-Modality",
+          "level": 2
+        },
+        {
+          "id": "autonomous-orchestration",
+          "text": "Autonomous Orchestration",
+          "level": 2
+        }
+      ],
+      "relatedProjectIds": [],
+      "contentHtml": "<p>Next-generation frontier models represent a paradigm shift from passive text completion to persistent, multi-modal, and agentic reasoning systems.</p>\n<h2 id=\"dynamic-context-and-knowledge-graphs\">Dynamic Context &amp; Knowledge Graphs</h2>\n<p>Moving beyond static token windows, modern architectures prioritize conceptual memory, temporal reasoning, and structured retrieval so models retain long-horizon project state.</p>\n<h2 id=\"true-multi-modality\">True Multi-Modality</h2>\n<p>Text, images, audio, and code operate inside a single unified reasoning loop rather than stitched-together separate pipelines.</p>\n<h2 id=\"autonomous-orchestration\">Autonomous Orchestration</h2>\n<p>Native tool invocation and sub-agent delegation allow models to plan multi-step executions, verify outputs, and collaborate like a junior engineering teammate.</p>\n<p><em>Read the full original article on <a href=\"https://medium.com/@sowmiyan_s_/gpt-5-the-next-leap-in-generative-ai-b0d8acc89c7d\" target=\"_blank\" rel=\"noreferrer\">Medium</a>.</em></p>"
     }
   ]
 }

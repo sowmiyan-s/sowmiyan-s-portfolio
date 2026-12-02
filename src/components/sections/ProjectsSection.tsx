@@ -188,6 +188,8 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}
@@ -198,15 +200,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
     >
       <div>
         {/* Card Header Media or Banner */}
-        {project.image ? (
+        {project.image && !imgError && !project.image.includes('og-image.png') ? (
           <div className="relative w-full h-36 sm:h-44 bg-zinc-950 border-b-3 border-zinc-900 overflow-hidden">
             <img
               src={project.image}
               alt={project.title}
+              loading="lazy"
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center filter contrast-[1.03] group-hover:scale-105 transition-transform duration-500"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = '/og-image.png';
-              }}
+              onError={() => setImgError(true)}
             />
           </div>
         ) : (

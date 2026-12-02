@@ -8,6 +8,7 @@ import { buildPersonSchema } from '@/lib/schema';
 // Ordered Home Page Sections as specified
 import HeroSection from '@/components/home/HeroSection';
 import HeroMarquee from '@/components/home/HeroMarquee';
+import SkillShowcaseSection from '@/components/home/SkillShowcaseSection';
 import MediumBlogSection from '@/components/home/MediumBlogSection';
 import BoundByCodeSection from '@/components/home/BoundByCodeSection';
 import FeaturedWorkSection from '@/components/home/FeaturedWorkSection';
@@ -83,7 +84,10 @@ const Home: React.FC = () => {
         {/* 02. MARQUEE TEXT: AI Engineer, Freelancer, Software Developer, Content Creator, Forward Deploy Engineer */}
         <HeroMarquee />
 
-        {/* 03. MY ARTICLES: Medium Articles (Max 4) with Read More options */}
+        {/* 03. SKILLS SECTION: Core AI, Programming, Full-Stack & DevOps Stack */}
+        <SkillShowcaseSection />
+
+        {/* 04. MY ARTICLES: Medium Articles (Max 4) with Read More options */}
         <MediumBlogSection />
 
         {/* 04. BOUND BY CODE SECTION: 4 Last Published Videos & links to YouTube & Instagram below */}

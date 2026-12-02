@@ -55,9 +55,6 @@ export const Footer: React.FC = () => {
                 <Link to="/" className="hover:text-red-600 transition-colors">Home</Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-red-600 transition-colors">About Author</Link>
-              </li>
-              <li>
                 <Link to="/projects" className="hover:text-red-600 transition-colors">Projects</Link>
               </li>
               <li>
@@ -133,13 +130,13 @@ export const Footer: React.FC = () => {
               </a>
 
               <a
-                href="https://instagram.com/bound_by_code"
+                href="https://instagram.com/sowmiyan_code"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 hover:text-red-600 transition-colors"
               >
                 <Instagram size={14} className="text-red-600 shrink-0" />
-                <span>Instagram (@bound_by_code)</span>
+                <span>Instagram (@sowmiyan_code)</span>
               </a>
 
               <a

@@ -6,7 +6,7 @@ import { sectionReveal, staggerContainer, viewportConfig } from '@/lib/motionPre
 import { FloatingCornerCloud } from '@/components/common/FloatingCornerCloud';
 
 const YOUTUBE_URL = 'https://youtube.com/@bound-by-code';
-const INSTAGRAM_URL = 'https://instagram.com/bound_by_code';
+const INSTAGRAM_URL = 'https://instagram.com/sowmiyan_code';
 const UDEMY_COURSE_URL = 'https://www.udemy.com/course/master-generative-ai-without-the-tech-overload/';
 
 export const BoundByCodeSection: React.FC = () => {
@@ -327,7 +327,7 @@ export const BoundByCodeSection: React.FC = () => {
                   Instagram Profile
                 </span>
                 <span className="font-heading font-black text-sm sm:text-lg text-white group-hover:text-fuchsia-400 transition-colors uppercase truncate block">
-                  @bound_by_code
+                  @sowmiyan_code
                 </span>
               </div>
             </div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import TechNav from '@/components/layout/TechNav';
 import Footer from '@/components/layout/Footer';
-import { certificatesList, Certificate } from '@/lib/certificates';
+import { getManagedCertificates, Certificate } from '@/lib/certificates';
 import { fetchLeetCodeStats, fallbackLeetCodeStats, LeetCodeStats } from '@/lib/leetcode';
 import SEO from '@/components/common/SEO';
 import { FloatingCornerCloud } from '@/components/common/FloatingCornerCloud';
@@ -99,14 +99,25 @@ export const AchievementsPage: React.FC = () => {
     return data;
   }, []);
 
-  // Certifications state
+  // Certifications state (synced with Admin certificate manager)
+  const [certs, setCerts] = useState<Certificate[]>(() => getManagedCertificates());
   const [showAllCerts, setShowAllCerts] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
 
+  useEffect(() => {
+    const refreshCerts = () => setCerts(getManagedCertificates());
+    window.addEventListener('certificates-updated', refreshCerts);
+    window.addEventListener('storage', refreshCerts);
+    return () => {
+      window.removeEventListener('certificates-updated', refreshCerts);
+      window.removeEventListener('storage', refreshCerts);
+    };
+  }, []);
+
   const filteredCerts = useMemo(() => {
-    return certificatesList.filter(cert => {
+    return certs.filter(cert => {
       const matchesSearch = cert.name.toLowerCase().includes(searchQuery.toLowerCase());
       if (!matchesSearch) return false;
 
@@ -117,7 +128,7 @@ export const AchievementsPage: React.FC = () => {
       if (selectedCategory === 'dev') return /web|javascript|fullstack|html|tailwind|java|sql/i.test(lower);
       return true;
     });
-  }, [searchQuery, selectedCategory]);
+  }, [certs, searchQuery, selectedCategory]);
 
   const displayedCerts = showAllCerts ? filteredCerts : filteredCerts.slice(0, 4);
 
@@ -483,7 +494,7 @@ export const AchievementsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    const found = certificatesList.find(c => c.name.toLowerCase().includes('ijcrt'));
+                    const found = certs.find(c => c.name.toLowerCase().includes('ijcrt'));
                     if (found) setSelectedCert(found);
                   }}
                   className="text-zinc-900 hover:text-red-600 font-bold underline transition-colors cursor-pointer"
@@ -650,8 +661,8 @@ export const AchievementsPage: React.FC = () => {
               </h2>
               <p className="text-xs sm:text-sm text-zinc-600 mt-1 font-sans">
                 {showAllCerts 
-                  ? `Showing ${filteredCerts.length} of ${certificatesList.length} verified credentials.` 
-                  : `Showing 4 featured credentials of ${certificatesList.length} verified certificates.`}
+                  ? `Showing ${filteredCerts.length} of ${certs.length} verified credentials.` 
+                  : `Showing 4 featured credentials of ${certs.length} verified certificates.`}
               </p>
             </div>
 
@@ -734,7 +745,7 @@ export const AchievementsPage: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <span>See All Certifications ({certificatesList.length}+)</span>
+                  <span>See All Certifications ({certs.length}+)</span>
                   <ChevronDown size={16} />
                 </>
               )}
