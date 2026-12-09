@@ -131,28 +131,6 @@ export const fallbackRepos: GitHubRepo[] = [
     forks_count: 0
   },
   {
-    id: 758135187,
-    name: "emeralz",
-    description: "Interactive web showcase and digital product portal.",
-    html_url: "https://github.com/sowmiyan-s/emeralz",
-    homepage: "https://emeralz.pages.dev/",
-    stargazers_count: 0,
-    language: "HTML",
-    updated_at: "2026-02-25T17:40:04Z",
-    forks_count: 0
-  },
-  {
-    id: 1296125389,
-    name: "FIFA-REFEREE",
-    description: "A live AI referee system for computer vision football analysis and automated rule enforcement.",
-    html_url: "https://github.com/sowmiyan-s/FIFA-REFEREE",
-    homepage: "https://fifa-referee.vercel.app",
-    stargazers_count: 2,
-    language: "TypeScript",
-    updated_at: "2026-07-17T18:17:43Z",
-    forks_count: 0
-  },
-  {
     id: 1127630641,
     name: "free-for-dev",
     description: "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev.",
@@ -161,17 +139,6 @@ export const fallbackRepos: GitHubRepo[] = [
     stargazers_count: 0,
     language: "Markdown",
     updated_at: "2026-01-04T09:31:17Z",
-    forks_count: 0
-  },
-  {
-    id: 1210113778,
-    name: "GUADRAILS-RAG-WITH-ENDEE",
-    description: "Endee.io – High-performance vector database integration with guardrails for secured RAG pipelines.",
-    html_url: "https://github.com/sowmiyan-s/GUADRAILS-RAG-WITH-ENDEE",
-    homepage: "https://endee.io",
-    stargazers_count: 0,
-    language: "Python",
-    updated_at: "2026-05-16T03:48:07Z",
     forks_count: 0
   },
   {
@@ -307,17 +274,6 @@ export const fallbackRepos: GitHubRepo[] = [
     forks_count: 0
   },
   {
-    id: 1342524820,
-    name: "resume-radiance",
-    description: "Modern ATS-optimized resume builder and verification platform.",
-    html_url: "https://github.com/sowmiyan-s/resume-radiance",
-    homepage: "https://vsbcetc-resume.vercel.app",
-    stargazers_count: 1,
-    language: "TypeScript",
-    updated_at: "2026-08-27T14:03:13Z",
-    forks_count: 0
-  },
-  {
     id: 1131240617,
     name: "rin-chat-website",
     description: "A fast, private, and elegant AI chat assistant — powered by Mistral AI and Supabase.",
@@ -403,28 +359,6 @@ export const fallbackRepos: GitHubRepo[] = [
     stargazers_count: 1,
     language: "TypeScript",
     updated_at: "2026-09-07T12:29:09Z",
-    forks_count: 0
-  },
-  {
-    id: 1358075738,
-    name: "Bus-pass",
-    description: "A digital bus ticketing application helps conductors issue tickets fast and lets managers track everything from an office.",
-    html_url: "https://github.com/sowmiyan-s/Bus-pass",
-    homepage: "",
-    stargazers_count: 1,
-    language: "Kotlin",
-    updated_at: "2026-09-07T03:58:02Z",
-    forks_count: 0
-  },
-  {
-    id: 1332248122,
-    name: "data-canvas-pro",
-    description: "Interactive data visualization and workflow canvas platform.",
-    html_url: "https://github.com/sowmiyan-s/data-canvas-pro",
-    homepage: "",
-    stargazers_count: 0,
-    language: "TypeScript",
-    updated_at: "2026-08-28T18:42:36Z",
     forks_count: 0
   }
 ];
@@ -591,22 +525,85 @@ export const fetchRepos = async (forceRefresh = false): Promise<GitHubRepo[]> =>
   }
 };
 
-export const fetchReadme = async (repoName: string): Promise<string> => {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 5000);
-  try {
-    const response = await fetch(`https://raw.githubusercontent.com/${GITHUB_USERNAME}/${repoName}/main/README.md`, {
-      signal: controller.signal,
-    });
-    clearTimeout(timeoutId);
-    if (!response.ok) {
-      const altResponse = await fetch(`https://raw.githubusercontent.com/${GITHUB_USERNAME}/${repoName}/master/README.md`);
-      if (!altResponse.ok) return '# No README found for this project.';
-      return await altResponse.text();
+function resolveGitHubRelativeUrl(rawUrl: string, repoName: string, branch: string, isImage: boolean): string {
+  const url = rawUrl.trim();
+  if (!url || /^(https?:|mailto:|tel:|data:|#)/i.test(url)) {
+    if (isImage) {
+      const blobMatch = url.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^?#]+)/i);
+      if (blobMatch) {
+        return `https://raw.githubusercontent.com/${blobMatch[1]}/${blobMatch[2]}/${blobMatch[3]}`;
+      }
+      if (/^https?:\/\/github\.com\/[^/]+\/[^/]+\/raw\//i.test(url)) {
+        return url.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/raw/', '/');
+      }
     }
-    return await response.text();
-  } catch (error) {
-    clearTimeout(timeoutId);
-    return '# Error loading README.';
+    return url;
   }
+
+  const cleanRel = url.replace(/^\.?\//, '');
+  if (isImage) {
+    return `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${repoName}/${branch}/${cleanRel}`;
+  }
+  return `https://github.com/${GITHUB_USERNAME}/${repoName}/blob/${branch}/${cleanRel}`;
+}
+
+export function rewriteGitHubReadme(markdown: string, repoName: string, branch = 'main'): string {
+  if (!markdown) return '';
+  const codeBlocks: string[] = [];
+  let masked = markdown.replace(/```[\s\S]*?```/g, (block) => {
+    const token = `__CODE_BLOCK_${codeBlocks.length}__`;
+    codeBlocks.push(block);
+    return token;
+  });
+
+  // Markdown images and links: ![alt](url) or [text](url)
+  masked = masked.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)(\s+"[^"]*")?\)/g, (_full, bang, label, url, title = '') => {
+    const isImage = bang === '!';
+    const resolved = resolveGitHubRelativeUrl(url, repoName, branch, isImage);
+    return `${bang}[${label}](${resolved}${title})`;
+  });
+
+  // HTML <img src="..."> and <source srcset="...">
+  masked = masked.replace(/(<img\b[^>]*?\bsrc=["'])([^"']+)(["'][^>]*>)/gi, (_full, pre, url, post) => {
+    const resolved = resolveGitHubRelativeUrl(url, repoName, branch, true);
+    return `${pre}${resolved}${post}`;
+  });
+  masked = masked.replace(/(<source\b[^>]*?\bsrcset=["'])([^"']+)(["'][^>]*>)/gi, (_full, pre, url, post) => {
+    const resolved = resolveGitHubRelativeUrl(url, repoName, branch, true);
+    return `${pre}${resolved}${post}`;
+  });
+
+  // HTML <a href="...">
+  masked = masked.replace(/(<a\b[^>]*?\bhref=["'])([^"']+)(["'][^>]*>)/gi, (_full, pre, url, post) => {
+    const resolved = resolveGitHubRelativeUrl(url, repoName, branch, false);
+    return `${pre}${resolved}${post}`;
+  });
+
+  return masked.replace(/__CODE_BLOCK_(\d+)__/g, (_, idx) => codeBlocks[Number(idx)] ?? '');
+}
+
+export const fetchReadme = async (repoName: string, preferredBranch = 'main'): Promise<string> => {
+  const branches = Array.from(new Set([preferredBranch, 'main', 'master']));
+  const filenames = ['README.md', 'readme.md'];
+
+  for (const branch of branches) {
+    for (const filename of filenames) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+      try {
+        const response = await fetch(
+          `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${repoName}/${branch}/${filename}`,
+          { signal: controller.signal }
+        );
+        clearTimeout(timeoutId);
+        if (response.ok) {
+          const raw = await response.text();
+          return rewriteGitHubReadme(raw, repoName, branch);
+        }
+      } catch {
+        clearTimeout(timeoutId);
+      }
+    }
+  }
+  return '';
 };

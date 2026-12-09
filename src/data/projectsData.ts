@@ -1,4 +1,5 @@
 import projectsCatalog from './projectsCatalog.json';
+import projectReadmesRaw from './projectReadmes.json';
 
 export type ProjectCategory = 'freelance' | 'contribution' | 'ai' | 'website' | 'other';
 
@@ -27,6 +28,7 @@ export interface ProjectKnowledge {
 export interface ProjectItem {
   id: string;
   repoName: string;
+  defaultBranch?: string;
   aliases?: string[];
   title: string;
   tagline: string;
@@ -75,4 +77,11 @@ export function findProjectByIdOrAlias(rawId?: string): ProjectItem | undefined 
       p.repoName.toLowerCase() === needle ||
       (p.aliases ?? []).some((alias) => alias.toLowerCase() === needle)
   );
+}
+
+const cachedReadmes = (projectReadmesRaw as { readmes: Record<string, { branch: string; markdown: string }> }).readmes;
+
+export function getCachedProjectReadme(id?: string): string {
+  if (!id) return '';
+  return cachedReadmes[id]?.markdown ?? '';
 }

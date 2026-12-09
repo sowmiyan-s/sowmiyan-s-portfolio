@@ -114,7 +114,8 @@
           "revolutionizing-data-science-multi-agent-data-analysis-with-crewai",
           "crewai-the-multi-agent-ai-framework-you-should-be-using"
         ]
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "guard-rag",
@@ -187,13 +188,13 @@
           }
         ],
         "relatedProjectIds": [
-          "guardrails-rag-with-endee",
           "crewlyze"
         ],
         "relatedBlogSlugs": [
           "guard-rag-building-a-privacy-first-fully-offline-ai-document-intelligence-system"
         ]
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "we-share",
@@ -269,7 +270,8 @@
           "thinai"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "ppe-detection-system",
@@ -331,75 +333,11 @@
           }
         ],
         "relatedProjectIds": [
-          "fifa-referee",
           "dragonball-opencv"
         ],
         "relatedBlogSlugs": []
-      }
-    },
-    {
-      "id": "fifa-referee",
-      "repoName": "FIFA-REFEREE",
-      "aliases": [
-        "FIFA-REFEREE"
-      ],
-      "title": "FIFA Referee Vision System",
-      "tagline": "Live AI Computer Vision Football Analysis",
-      "category": "ai",
-      "categoryLabel": "Computer Vision",
-      "description": "A live AI referee system for computer vision football analysis, player/ball tracking, and automated rule enforcement.",
-      "tech": [
-        "TypeScript",
-        "Computer Vision",
-        "AI Analysis",
-        "Vercel"
-      ],
-      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/FIFA-REFEREE",
-      "githubUrl": "https://github.com/sowmiyan-s/FIFA-REFEREE",
-      "demoUrl": "https://fifa-referee.vercel.app",
-      "year": "2026",
-      "lastUpdated": "2026-07-17",
-      "badge": "Vision AI",
-      "knowledge": {
-        "problem": "Analyzing fast-moving match footage for spatial positioning, ball events, and officiating rules requires continuous frame-level perception.",
-        "howItWorks": "Processes football match video frames through computer vision detection and spatial tracking logic, rendering real-time officiating overlays and rule evaluation indicators in a TypeScript web interface.",
-        "architectureNodes": [
-          {
-            "stage": "01. Frame Input",
-            "label": "Match Video Stream",
-            "detail": "Ingests live or recorded football footage."
-          },
-          {
-            "stage": "02. Perception",
-            "label": "Object & Pitch Detection",
-            "detail": "Identifies players, ball trajectory, and field boundaries."
-          },
-          {
-            "stage": "03. Decision Logic",
-            "label": "Rule Engine",
-            "detail": "Evaluates spatial relationships for automated officiating signals."
-          }
-        ],
-        "technicalHighlights": [
-          "Interactive web deployment demonstrating real-time sports computer vision event overlays."
-        ],
-        "tradeoffs": "Single-camera broadcast angles introduce perspective distortion and occlusion during crowded penalty-box sequences.",
-        "verification": [
-          {
-            "label": "GitHub Repository",
-            "url": "https://github.com/sowmiyan-s/FIFA-REFEREE"
-          },
-          {
-            "label": "Live Demo",
-            "url": "https://fifa-referee.vercel.app"
-          }
-        ],
-        "relatedProjectIds": [
-          "ppe-detection-system",
-          "dragonball-opencv"
-        ],
-        "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "thinai",
@@ -463,7 +401,8 @@
         "relatedBlogSlugs": [
           "how-i-built-a-small-language-model-slm-from-scratch-and-how-you-can-too"
         ]
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "awesome-claude-skills",
@@ -518,7 +457,8 @@
           "the-ai-that-plans-acts-and-learns-without-you-clicking-a-button",
           "hermes-agent-the-ai-that-doesnt-just-chat-it-thinks-learns-and-takes-action"
         ]
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "multi-agent-market-researcher",
@@ -580,69 +520,8 @@
           "the-ai-that-plans-acts-and-learns-without-you-clicking-a-button",
           "crewai-the-multi-agent-ai-framework-you-should-be-using"
         ]
-      }
-    },
-    {
-      "id": "guardrails-rag-with-endee",
-      "repoName": "GUADRAILS-RAG-WITH-ENDEE",
-      "aliases": [
-        "GUADRAILS-RAG-WITH-ENDEE"
-      ],
-      "title": "Guardrails RAG with Endee",
-      "tagline": "High-Performance Vector DB & Secured RAG Pipeline",
-      "category": "ai",
-      "categoryLabel": "AI & RAG",
-      "description": "High-performance vector database integration with Endee.io and input/output guardrails for secured Retrieval-Augmented Generation pipelines.",
-      "tech": [
-        "Python",
-        "RAG",
-        "Vector DB",
-        "Guardrails"
-      ],
-      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/GUADRAILS-RAG-WITH-ENDEE",
-      "githubUrl": "https://github.com/sowmiyan-s/GUADRAILS-RAG-WITH-ENDEE",
-      "demoUrl": "https://endee.io",
-      "year": "2026",
-      "lastUpdated": "2026-05-16",
-      "badge": "Secured RAG",
-      "knowledge": {
-        "problem": "Production RAG pipelines remain vulnerable to prompt injection, off-topic drift, and unvalidated vector retrieval.",
-        "howItWorks": "Pairs Endee vector indexing with validation guardrails on both user queries and retrieved context before generation.",
-        "architectureNodes": [
-          {
-            "stage": "01. Input Guard",
-            "label": "Query Validation",
-            "detail": "Filters prompt injection and out-of-scope inputs."
-          },
-          {
-            "stage": "02. Vector Retrieval",
-            "label": "Endee Vector DB",
-            "detail": "Retrieves relevant domain chunks with low latency."
-          },
-          {
-            "stage": "03. Output Guard",
-            "label": "Grounded Response",
-            "detail": "Validates response adherence to retrieved evidence."
-          }
-        ],
-        "technicalHighlights": [
-          "Adds defense-in-depth validation layers around vector retrieval."
-        ],
-        "tradeoffs": "Additional guardrail checks add modest per-request latency in exchange for safer responses.",
-        "verification": [
-          {
-            "label": "GitHub Repository",
-            "url": "https://github.com/sowmiyan-s/GUADRAILS-RAG-WITH-ENDEE"
-          }
-        ],
-        "relatedProjectIds": [
-          "guard-rag",
-          "health-agent"
-        ],
-        "relatedBlogSlugs": [
-          "guard-rag-building-a-privacy-first-fully-offline-ai-document-intelligence-system"
-        ]
-      }
+      },
+      "defaultBranch": "master"
     },
     {
       "id": "health-agent",
@@ -703,7 +582,8 @@
         "relatedBlogSlugs": [
           "the-ai-that-plans-acts-and-learns-without-you-clicking-a-button"
         ]
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "natural-status-ml",
@@ -744,7 +624,8 @@
           "email-spam-detection"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "email-spam-detection",
@@ -785,7 +666,8 @@
           "natural-status-ml"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "ml-workbench",
@@ -826,7 +708,8 @@
           "email-spam-detection"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "dragonball-opencv",
@@ -860,11 +743,11 @@
           }
         ],
         "relatedProjectIds": [
-          "ppe-detection-system",
-          "fifa-referee"
+          "ppe-detection-system"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "sri-mariamman-tractor-center",
@@ -905,7 +788,8 @@
           "bulk-resume-analyzer"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "makeup-artist-website",
@@ -942,7 +826,8 @@
           "sri-mariamman-tractor-center"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "bulk-resume-analyzer",
@@ -985,7 +870,8 @@
           "crewlyze"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "vyuga26-website",
@@ -1026,7 +912,8 @@
           "sri-mariamman-tractor-center"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "leetcode-insight",
@@ -1067,7 +954,8 @@
           "bulk-resume-analyzer"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "rin-chat-website",
@@ -1108,7 +996,8 @@
           "guard-rag"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "ibpfm",
@@ -1150,7 +1039,8 @@
           "ppe-detection-system"
         ],
         "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "discord-promt-bot",
@@ -1188,7 +1078,8 @@
         "relatedBlogSlugs": [
           "hermes-agent-the-ai-that-doesnt-just-chat-it-thinks-learns-and-takes-action"
         ]
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "dish-to-basket",
@@ -1224,42 +1115,8 @@
           "thinai"
         ],
         "relatedBlogSlugs": []
-      }
-    },
-    {
-      "id": "gps-camera-pro",
-      "repoName": "sowmiyan-s",
-      "aliases": [],
-      "title": "GPS Camera Pro",
-      "tagline": "Geotagged Survey & Field Location Watermarking",
-      "category": "other",
-      "categoryLabel": "Mobile Utility",
-      "description": "Field photography utility stamping real-time latitude, longitude, elevation, and timestamp data directly onto survey and fieldwork photo captures.",
-      "tech": [
-        "Mobile",
-        "GPS API",
-        "Camera",
-        "Android"
-      ],
-      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/sowmiyan-s",
-      "githubUrl": "https://github.com/sowmiyan-s",
-      "year": "2025",
-      "lastUpdated": "2025-11-20",
-      "badge": "Mobile Tool",
-      "knowledge": {
-        "problem": "Field surveys require verifiable location and timestamp metadata embedded directly into captured site photographs.",
-        "howItWorks": "Reads device GPS coordinates and altitude sensors at shutter capture and composites structured metadata overlays onto the image.",
-        "verification": [
-          {
-            "label": "GitHub Profile (sowmiyan-s)",
-            "url": "https://github.com/sowmiyan-s"
-          }
-        ],
-        "relatedProjectIds": [
-          "thinai"
-        ],
-        "relatedBlogSlugs": []
-      }
+      },
+      "defaultBranch": "main"
     },
     {
       "id": "blood-donation-power-bi",
@@ -1297,47 +1154,8 @@
           "ml-workbench"
         ],
         "relatedBlogSlugs": []
-      }
-    },
-    {
-      "id": "sowmiyan-s-portfolio",
-      "repoName": "sowmiyan-s-portfolio",
-      "aliases": [],
-      "title": "Sowmiyan S Portfolio Architecture",
-      "tagline": "Search-Engineered React + Static Pre-Rendered Portfolio",
-      "category": "website",
-      "categoryLabel": "Web Platform",
-      "description": "Engineering portfolio built with React, TypeScript, Vite, Tailwind CSS, and build-time static route pre-rendering with Schema.org JSON-LD, llms.txt, and sitemap automation.",
-      "tech": [
-        "React",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS",
-        "JSON-LD"
-      ],
-      "image": "https://opengraph.githubassets.com/1/sowmiyan-s/sowmiyan-s-portfolio",
-      "githubUrl": "https://github.com/sowmiyan-s/sowmiyan-s-portfolio",
-      "demoUrl": "https://www.sowmiyan.me",
-      "year": "2026",
-      "lastUpdated": "2026-12-02",
-      "badge": "Portfolio",
-      "knowledge": {
-        "problem": "Client-side React SPAs often fail AI crawler extraction and route-level indexing because crawlers see an empty root container before JavaScript executes.",
-        "howItWorks": "Combines interactive React routes with a Node build-time pre-renderer that emits route-specific HTML snapshots, canonical metadata, Schema.org graphs, sitemap.xml, and llms.txt from a unified JSON knowledge base.",
-        "verification": [
-          {
-            "label": "Live Site (www.sowmiyan.me)",
-            "url": "https://www.sowmiyan.me"
-          }
-        ],
-        "relatedProjectIds": [
-          "crewlyze",
-          "guard-rag"
-        ],
-        "relatedBlogSlugs": [
-          "from-prompt-to-production-building-a-website-without-credit-limits-using-ai-github-and-netlify"
-        ]
-      }
+      },
+      "defaultBranch": "main"
     }
   ]
 }

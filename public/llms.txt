@@ -24,8 +24,8 @@
 ## Core Pages
 - [Home](https://www.sowmiyan.me/)
 - [About Sowmiyan S](https://www.sowmiyan.me/about)
-- [All Projects (26)](https://www.sowmiyan.me/projects)
-- [Technical Blog (10 Medium Articles)](https://www.sowmiyan.me/blog)
+- [All Projects (22)](https://www.sowmiyan.me/projects)
+- [Technical Blog (13 Medium Articles)](https://www.sowmiyan.me/blog)
 - [Achievements, Book, Patent & Research](https://www.sowmiyan.me/achievements)
 - [Contact](https://www.sowmiyan.me/contact)
 
@@ -40,20 +40,23 @@
 - [Revolutionizing Data Science: Multi-Agent Data Analysis with CrewAI](https://www.sowmiyan.me/blog/revolutionizing-data-science-multi-agent-data-analysis-with-crewai) (Nov 27, 2025): Data science is powerful ,but it’s also painfully slow. Analysts spend nearly 80% of their time cleaning and prepping data, leaving only 20% for actual insights. What if we could flip that? What if a team of...
 - [CrewAI — The Multi‑Agent AI Framework You Should Be Using](https://www.sowmiyan.me/blog/crewai-the-multi-agent-ai-framework-you-should-be-using) (Nov 14, 2025): crewAI is an open-source multi-agent orchestration framework for AI workflows. You don’t just have a single LLM doing everything. You form a crew of agents, each with a role, goal, and backstory. They talk t...
 - [How I Built a Small Language Model (SLM) from Scratch — And How You Can Too](https://www.sowmiyan.me/blog/how-i-built-a-small-language-model-slm-from-scratch-and-how-you-can-too) (Oct 15, 2025): A Small Language Model (SLM) is a lightweight version of the big boys (GPT, LLaMA, Mistral) — usually under 1 billion parameters — trained or fine-tuned for specific domains like coding help, internal chatbo...
+- [GitHub's 'AI Mission Control' Turns Copilot Into Your 24/7 Dev Team](https://www.sowmiyan.me/blog/githubs-ai-mission-control-turns-copilot-into-your-24-7-dev-team) (Oct 1, 2025): Exploring GitHub's Agent HQ and its centralized Mission Control interface — shifting Copilot from an interactive autocomplete sidekick to autonomous asynchronous teammates.
+- [Top LLM Models You Can Run Smoothly on a GTX 1650 GPU](https://www.sowmiyan.me/blog/top-llm-models-you-can-run-smoothly-on-a-gtx-1650-gpu) (Sep 5, 2025): A practical guide for developers and students on running quantized open-weights LLMs locally on 4GB VRAM GPUs like the NVIDIA GTX 1650 using Ollama, llama.cpp, and GGUF.
+- [GPT-5: The Next Leap in Generative AI](https://www.sowmiyan.me/blog/gpt-5-the-next-leap-in-generative-ai) (Aug 8, 2025): An analytical look at next-generation foundation models—exploring dynamic context, unified multi-modality, autonomous agentic orchestration, and developer-first memory APIs.
 
 ## Flagship & Open-Source Projects
 - [CrewLyze](https://www.sowmiyan.me/project/crewlyze): Autonomous Multi-Agent Data Analyst Platform — Open-source Autonomous Multi-Agent Data Analyst Platform powered by CrewAI, FastAPI & LiteLLM. Transforms CSV/Excel datasets into executive PDF reports & interactive visual charts.
 - [GUARD-RAG](https://www.sowmiyan.me/project/guard-rag): Enterprise Privacy-Preserving Offline RAG Engine — Offline privacy-first RAG chatbot tool distributed as a Python package. Delivers enterprise document intelligence with zero cloud data leakage, local embeddings, FAISS vector indexing, and PII protection.
 - [WeShare](https://www.sowmiyan.me/project/we-share): Decentralized P2P Encrypted File Streaming Platform — Open-source desktop & web application for instant encrypted file transfers with or without an active Wi-Fi router, using direct peer-to-peer streaming and WebRTC data channels.
 - [PPE Detection & Management System](https://www.sowmiyan.me/project/ppe-detection-system): Real-Time Edge Computer Vision for Worksites — Real-time worksite safety monitoring application utilizing YOLOv8 and ByteTrack to detect helmets, safety vests, and PPE compliance on Jetson edge devices.
-- [FIFA Referee Vision System](https://www.sowmiyan.me/project/fifa-referee): Live AI Computer Vision Football Analysis — A live AI referee system for computer vision football analysis, player/ball tracking, and automated rule enforcement.
 - [Thinai](https://www.sowmiyan.me/project/thinai): On-Device Small Language Model Android App & API — Privacy-focused Android application that runs small language models (SLMs) locally on-device, exposing a local REST API for embedding on-device AI inference with zero cloud latency.
 - [Awesome Claude Skills](https://www.sowmiyan.me/project/awesome-claude-skills): Production-Ready Claude Skills & System Patterns — Curated ecosystem repository of production-ready Claude Skills, MCP tool definitions, and system agent patterns for developers, creators, and AI power users.
 - [Multi-Agent Market Researcher](https://www.sowmiyan.me/project/multi-agent-market-researcher): Autonomous Financial & Market Research System — Financial and market intelligence pipeline powered by Mistral AI and CrewAI, deploying specialized research, data synthesis, and report drafting agents.
-- [Guardrails RAG with Endee](https://www.sowmiyan.me/project/guardrails-rag-with-endee): High-Performance Vector DB & Secured RAG Pipeline — High-performance vector database integration with Endee.io and input/output guardrails for secured Retrieval-Augmented Generation pipelines.
 - [Health Insights Agent](https://www.sowmiyan.me/project/health-agent): Autonomous Clinical Data & Diagnostic Assistant — Autonomous health diagnostic assistant built with Python and Streamlit to synthesize medical indicators, parse wellness biomarkers, and offer structured health query guidance.
 - [Natural Status ML](https://www.sowmiyan.me/project/natural-status-ml): Environmental State & Ecological Predictive Modeling — Open-source machine learning suite modeling environmental conditions, ecological status signals, and sustainability indicators.
 - [Email Spam Detection Engine](https://www.sowmiyan.me/project/email-spam-detection): Machine Learning NLP Text Classification — High-precision NLP classification pipeline utilizing Support Vector Machines (SVM) and Naive Bayes to classify incoming messages as spam or legitimate.
+- [ML-WorkBench](https://www.sowmiyan.me/project/ml-workbench): Streamlit Interactive Machine Learning Suite — Interactive Streamlit application streamlining the end-to-end ML lifecycle from dataset upload, EDA visual profiling, and feature engineering to model training and evaluation.
+- [DragonBall OpenCV Vision](https://www.sowmiyan.me/project/dragonball-opencv): Real-Time Motion Gesture Tracking & VFX — Interactive computer vision project utilizing OpenCV for real-time video frame processing, hand gesture recognition, and anime-styled visual effects rendering.
 
 ## Publications & Verified External Profiles
 - **Book:** [Python for Beginners: Complete Guide & CheatSheet](https://www.amazon.in/Python-Beginners-Complete-guide-CheetSheet-ebook/dp/B0DJFNG36Y) (Amazon Kindle Direct Publishing, ASIN: B0DJFNG36Y)
@@ -63,4 +66,5 @@
 - [LinkedIn](https://linkedin.com/in/sowmiyan-s)
 - [Medium](https://medium.com/@sowmiyan_s_)
 - [YouTube (@bound-by-code)](https://youtube.com/@bound-by-code)
+- [Instagram (@sowmiyan_code)](https://instagram.com/sowmiyan_code)
 - [LeetCode](https://leetcode.com/u/sowmiyan-s/)

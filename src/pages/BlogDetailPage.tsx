@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Calendar,
   Clock,
@@ -14,36 +15,45 @@ import TechNav from '@/components/layout/TechNav';
 import Footer from '@/components/layout/Footer';
 import SEO from '@/components/common/SEO';
 import { BLOG_POSTS, BlogPost, findBlogPostBySlug, SITE_IDENTITY } from '@/data/siteKnowledge';
+import { fetchFullMediumBlogPosts } from '@/lib/medium';
 import { buildBlogPostJsonLd } from '@/lib/schema';
-
-const LIVE_POSTS_CACHE_KEY = 'sowmiyan_live_medium_posts_v2';
 
 const BlogDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const location = useLocation();
-  const statePost = (location.state as { post?: BlogPost } | null)?.post;
-
-  const allPosts = useMemo<BlogPost[]>(() => {
-    try {
-      const cached = sessionStorage.getItem(LIVE_POSTS_CACHE_KEY);
-      if (cached) {
-        const parsed = JSON.parse(cached) as BlogPost[];
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {
-      // Ignore storage errors
-    }
-    return BLOG_POSTS;
-  }, []);
-
-  const post = useMemo(() => {
-    if (statePost && statePost.slug === slug) return statePost;
-    return allPosts.find((p) => p.slug === slug) || findBlogPostBySlug(slug);
-  }, [allPosts, slug, statePost]);
+  const [posts, setPosts] = useState<BlogPost[]>(BLOG_POSTS);
+  const [resolved, setResolved] = useState<boolean>(() => Boolean(findBlogPostBySlug(slug)));
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    let mounted = true;
+    fetchFullMediumBlogPosts()
+      .then((merged) => {
+        if (mounted && merged.length > 0) {
+          setPosts(merged);
+          setResolved(true);
+        }
+      })
+      .catch(() => {
+        if (mounted) setResolved(true);
+      });
+    return () => {
+      mounted = false;
+    };
   }, [slug]);
+
+  const post = posts.find((p) => p.slug === slug);
+
+  if (!post && !resolved) {
+    return (
+      <div className="relative min-h-screen bg-[#FAFAF9] text-zinc-900 font-sans">
+        <TechNav />
+        <main className="max-w-4xl mx-auto pt-36 pb-24 px-4 text-center font-mono text-sm text-zinc-500">
+          Loading article...
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   if (!post) {
     return (
@@ -54,24 +64,6 @@ const BlogDetailPage: React.FC = () => {
           robots="noindex, nofollow"
         />
         <TechNav />
-
-      {/* Decorative Dragon & Ink Art Watermarks */}
-      <div
-        className="absolute right-0 top-32 w-[360px] sm:w-[480px] pointer-events-none opacity-[0.06] select-none z-0"
-        aria-hidden="true"
-      >
-        <img src="/images/decorations/dragon.png" alt="" className="w-full h-auto" />
-      </div>
-      <div
-        className="absolute left-0 top-[480px] w-[240px] sm:w-[340px] pointer-events-none opacity-[0.05] select-none z-0"
-        aria-hidden="true"
-      >
-        <img src="/images/decorations/japanese-text.png" alt="" className="w-full h-auto" />
-      </div>
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#18181B_1px,transparent_1px)] [background-size:24px_24px] z-0"
-        aria-hidden="true"
-      />
         <main className="max-w-4xl mx-auto pt-36 pb-24 px-4 text-center flex flex-col items-center gap-5">
           <h1 className="text-4xl font-heading font-black uppercase">Blog Post Not Found</h1>
           <p className="text-zinc-600">Browse all technical engineering posts synced from Medium.</p>
@@ -87,9 +79,9 @@ const BlogDetailPage: React.FC = () => {
     );
   }
 
-  const currentIdx = allPosts.findIndex((p) => p.slug === post.slug);
-  const prevPost = currentIdx > 0 ? allPosts[currentIdx - 1] : null;
-  const nextPost = currentIdx >= 0 && currentIdx < allPosts.length - 1 ? allPosts[currentIdx + 1] : null;
+  const currentIdx = posts.findIndex((p) => p.slug === post.slug);
+  const prevPost = currentIdx > 0 ? posts[currentIdx - 1] : null;
+  const nextPost = currentIdx >= 0 && currentIdx < posts.length - 1 ? posts[currentIdx + 1] : null;
   const tocHeadings = post.headings.filter((h) => h.text.length > 3).slice(0, 14);
 
   return (
@@ -100,31 +92,13 @@ const BlogDetailPage: React.FC = () => {
         canonical={`${SITE_IDENTITY.website}/blog/${post.slug}`}
         ogType="article"
         ogImage={post.thumbnail.startsWith('/') ? `${SITE_IDENTITY.website}${post.thumbnail}` : post.thumbnail}
-        keywords={[...post.categories, SITE_IDENTITY.name, 'AI Engineering']}
+        keywords={[SITE_IDENTITY.name, 'AI Engineering']}
         publishedTime={post.pubDate}
         modifiedTime={post.updatedDate}
         jsonLd={buildBlogPostJsonLd(post)}
       />
 
       <TechNav />
-
-      {/* Decorative Dragon & Ink Art Watermarks */}
-      <div
-        className="absolute right-0 top-32 w-[360px] sm:w-[480px] pointer-events-none opacity-[0.06] select-none z-0"
-        aria-hidden="true"
-      >
-        <img src="/images/decorations/dragon.png" alt="" className="w-full h-auto" />
-      </div>
-      <div
-        className="absolute left-0 top-[480px] w-[240px] sm:w-[340px] pointer-events-none opacity-[0.05] select-none z-0"
-        aria-hidden="true"
-      >
-        <img src="/images/decorations/japanese-text.png" alt="" className="w-full h-auto" />
-      </div>
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.035] bg-[radial-gradient(#18181B_1px,transparent_1px)] [background-size:24px_24px] z-0"
-        aria-hidden="true"
-      />
 
       <main className="relative z-10 w-full max-w-[1440px] mx-auto pt-28 sm:pt-36 pb-24 px-4 sm:px-10 lg:px-16 flex flex-col gap-8">
         {/* Breadcrumb Navigation */}
@@ -142,13 +116,8 @@ const BlogDetailPage: React.FC = () => {
 
         {/* Full-Width Article Header */}
         <header className="w-full bg-white border-3 border-zinc-900 shadow-brutal p-6 sm:p-10 flex flex-col gap-5">
-          <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono font-bold uppercase text-zinc-600">
-            {post.categories.slice(0, 4).map((cat) => (
-              <span key={cat} className="px-2.5 py-0.5 bg-red-600 text-white border border-zinc-900">
-                {cat}
-              </span>
-            ))}
-            <span className="inline-flex items-center gap-1 ml-auto">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-mono font-bold uppercase text-zinc-600">
+            <span className="inline-flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5 text-red-600" />
               <span>{post.displayDate}</span>
             </span>
@@ -170,7 +139,7 @@ const BlogDetailPage: React.FC = () => {
                 className="w-10 h-10 rounded-full object-cover border-2 border-zinc-900"
               />
               <div className="text-xs">
-                <Link to="/" className="font-heading font-black uppercase text-zinc-950 hover:text-red-600 inline-flex items-center gap-1">
+                <Link to="/about" className="font-heading font-black uppercase text-zinc-950 hover:text-red-600 inline-flex items-center gap-1">
                   <User className="w-3.5 h-3.5 text-red-600" />
                   <span>{post.author}</span>
                 </Link>
@@ -195,7 +164,7 @@ const BlogDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Wide Main Article Column */}
           <div className="lg:col-span-8 xl:col-span-9 flex flex-col gap-6 min-w-0">
-            {post.thumbnail && !post.thumbnail.includes('og-image.png') && (
+            {post.thumbnail && post.thumbnail !== '/og-image.png' && (
               <div className="w-full bg-zinc-950 border-3 border-zinc-900 shadow-brutal overflow-hidden">
                 <img
                   src={post.thumbnail}
@@ -203,8 +172,7 @@ const BlogDetailPage: React.FC = () => {
                   referrerPolicy="no-referrer"
                   className="w-full max-h-[520px] object-cover object-center"
                   onError={(e) => {
-                    const parent = e.currentTarget.parentElement;
-                    if (parent) parent.style.display = 'none';
+                    (e.currentTarget as HTMLImageElement).src = '/og-image.png';
                   }}
                 />
               </div>
@@ -224,7 +192,7 @@ const BlogDetailPage: React.FC = () => {
             />
           </div>
 
-          {/* Sticky Right Rail: TOC, Related Projects, Author */}
+          {/* Sticky Right Rail: TOC & Author */}
           <aside className="lg:col-span-4 xl:col-span-3 flex flex-col gap-6 lg:sticky lg:top-28">
             {tocHeadings.length > 0 && (
               <div className="bg-white border-2 border-zinc-900 shadow-brutal-sm p-5 flex flex-col gap-3">
@@ -256,11 +224,18 @@ const BlogDetailPage: React.FC = () => {
                 {SITE_IDENTITY.fullTitle}. Building multi-agent frameworks, offline RAG engines, and Edge AI systems.
               </p>
               <div className="flex flex-col gap-2 pt-2">
+                <Link
+                  to="/about"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase border border-white"
+                >
+                  <span>View Author Profile</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
                 <a
                   href={post.mediumUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold uppercase border border-white"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-bold uppercase border border-zinc-700"
                 >
                   <span>Read on Medium</span>
                   <ExternalLink className="w-3.5 h-3.5" />

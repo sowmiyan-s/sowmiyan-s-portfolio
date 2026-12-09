@@ -15,11 +15,15 @@ const projectsCatalog = JSON.parse(
 const blogPostsData = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'src/data/blogPosts.json'), 'utf8')
 );
+const projectReadmesData = fs.existsSync(path.join(ROOT, 'src/data/projectReadmes.json'))
+  ? JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/projectReadmes.json'), 'utf8'))
+  : { readmes: {} };
 
 const BASE_URL = siteIdentity.website;
-const TODAY = '2026-12-02';
+const TODAY = '2026-12-09';
 const projects = projectsCatalog.projects;
 const posts = blogPostsData.posts;
+const readmes = projectReadmesData.readmes || {};
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -37,6 +41,39 @@ function escapeXml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
+}
+
+function markdownToSummaryHtml(md) {
+  if (!md) return '';
+  // Convert basic Markdown headings, links (already rewritten to absolute github.com URLs), and paragraphs for crawlable HTML
+  const lines = md
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .split(/\r?\n/);
+
+  const blocks = [];
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line || /^[-*_]{3,}$/.test(line) || /^!\[/.test(line)) continue;
+    const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
+    if (hMatch) {
+      const level = Math.min(4, Math.max(2, hMatch[1].length));
+      const cleanHeading = hMatch[2]
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '$1')
+        .replace(/[*`]/g, '');
+      blocks.push(`<h${level}>${escapeHtml(cleanHeading)}</h${level}>`);
+      continue;
+    }
+    const cleanText = line
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '$1')
+      .replace(/[*`_>#]/g, '')
+      .trim();
+    if (cleanText.length > 20) {
+      blocks.push(`<p>${escapeHtml(cleanText)}</p>`);
+    }
+    if (blocks.length >= 24) break;
+  }
+  return blocks.join('\n');
 }
 
 function buildPersonSchema() {
@@ -198,29 +235,26 @@ ${siteIdentity.publications.map((pub) => `- **${pub.type}:** [${pub.title}](${pu
 - [LinkedIn](https://linkedin.com/in/sowmiyan-s)
 - [Medium](https://medium.com/@sowmiyan_s_)
 - [YouTube (@bound-by-code)](https://youtube.com/@bound-by-code)
+- [Instagram (@sowmiyan_code)](https://instagram.com/sowmiyan_code)
 - [LeetCode](https://leetcode.com/u/sowmiyan-s/)
 `;
 
   const llmsFullTxt = `${llmsTxt}
 ---
 
-## Detailed Project Knowledge Base
+## Detailed Project Index
 
 ${projects
-  .map((p) => {
-    const k = p.knowledge;
-    return `### ${p.title} (${p.year})
+  .map(
+    (p) => `### ${p.title} (${p.year})
 - **Canonical Page:** ${BASE_URL}/project/${p.id}
 - **Category:** ${p.categoryLabel}
 - **Tagline:** ${p.tagline}
 - **Tech Stack:** ${p.tech.join(', ')}
 - **Summary:** ${p.description}
-${k?.problem ? `- **Problem Solved:** ${k.problem}` : ''}
-${k?.howItWorks ? `- **How It Works:** ${k.howItWorks}` : ''}
-${k?.tradeoffs ? `- **Engineering Trade-offs:** ${k.tradeoffs}` : ''}
 - **GitHub:** ${p.githubUrl || 'N/A'}
-${p.demoUrl ? `- **Live Demo / Package:** ${p.demoUrl}` : ''}`;
-  })
+${p.demoUrl ? `- **Live Demo / Package:** ${p.demoUrl}` : ''}`
+  )
   .join('\n\n')}
 
 ---
@@ -472,11 +506,13 @@ function buildRoutes() {
     </main>${renderFooterHtml()}`,
   });
 
-  // /project/:id
+  // /project/:id (clean header + real GitHub README content, no unwanted cards or relative .md links)
   for (const p of projects) {
     const canonical = `${BASE_URL}/project/${p.id}`;
-    const k = p.knowledge;
     const ogImg = p.image?.startsWith('/') ? `${BASE_URL}${p.image}` : p.image || siteIdentity.ogImage;
+    const readmeMd = readmes[p.id]?.markdown || '';
+    const readmeSummaryHtml = markdownToSummaryHtml(readmeMd);
+
     routes.push({
       outPath: `project/${p.id}/index.html`,
       title: `${p.title} — ${p.tagline} | ${siteIdentity.name}`,
@@ -515,23 +551,8 @@ function buildRoutes() {
           <p>Created by <a href="/about">${escapeHtml(siteIdentity.name)}</a> · Category: ${escapeHtml(p.categoryLabel)} · Year: ${escapeHtml(p.year)}</p>
           <p>${escapeHtml(p.description)}</p>
           <p>Technologies: ${escapeHtml(p.tech.join(', '))}</p>
-          ${k?.problem ? `<h2>Problem Statement</h2><p>${escapeHtml(k.problem)}</p>` : ''}
-          ${k?.howItWorks ? `<h2>How It Works</h2><p>${escapeHtml(k.howItWorks)}</p>` : ''}
-          ${
-            k?.architectureNodes?.length
-              ? `<h2>System Architecture</h2><ol>${k.architectureNodes
-                  .map((n) => `<li><strong>${escapeHtml(n.stage)} — ${escapeHtml(n.label)}:</strong> ${escapeHtml(n.detail)}</li>`)
-                  .join('')}</ol>`
-              : ''
-          }
-          ${
-            k?.technicalHighlights?.length
-              ? `<h2>Engineering Highlights</h2><ul>${k.technicalHighlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul>`
-              : ''
-          }
-          ${k?.tradeoffs ? `<h2>Design Trade-offs</h2><p>${escapeHtml(k.tradeoffs)}</p>` : ''}
-          <h2>Verification Links</h2>
-          <ul>${(k?.verification || [{ label: 'GitHub', url: p.githubUrl }]).map((v) => `<li><a href="${escapeHtml(v.url)}">${escapeHtml(v.label)}</a></li>`).join('')}</ul>
+          <p><a href="${escapeHtml(p.githubUrl)}">View Source on GitHub</a>${p.demoUrl ? ` · <a href="${escapeHtml(p.demoUrl)}">Live Demo</a>` : ''}</p>
+          ${readmeSummaryHtml ? `<section>${readmeSummaryHtml}</section>` : ''}
         </article>
       </main>${renderFooterHtml()}`,
     });
@@ -572,7 +593,7 @@ function buildRoutes() {
     </main>${renderFooterHtml()}`,
   });
 
-  // /blog/:slug (full Medium post content pre-rendered in crawlable HTML!)
+  // /blog/:slug
   for (const post of posts) {
     const canonical = `${BASE_URL}/blog/${post.slug}`;
     const ogImg = post.thumbnail?.startsWith('/') ? `${BASE_URL}${post.thumbnail}` : post.thumbnail || siteIdentity.ogImage;
@@ -583,7 +604,7 @@ function buildRoutes() {
       canonical,
       ogType: 'article',
       ogImage: ogImg,
-      keywords: [...post.categories, siteIdentity.name],
+      keywords: [siteIdentity.name, 'AI Engineering'],
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -598,7 +619,6 @@ function buildRoutes() {
             datePublished: post.pubDate,
             dateModified: post.updatedDate,
             wordCount: post.wordCount,
-            keywords: post.categories.join(', '),
             author: { '@id': `${BASE_URL}/#person` },
             publisher: { '@id': `${BASE_URL}/#person` },
             mainEntityOfPage: canonical,
@@ -673,7 +693,17 @@ function buildRoutes() {
     </main>${renderFooterHtml()}`,
   });
 
-  // /404.html
+  // /admin (pre-rendered with noindex so direct access works without a catch-all rewrite)
+  routes.push({
+    outPath: 'admin/index.html',
+    title: `Admin — ${siteIdentity.name}`,
+    description: 'Portfolio admin dashboard.',
+    canonical: `${BASE_URL}/admin`,
+    robots: 'noindex, nofollow',
+    bodyHtml: `<main><h1>Admin</h1></main>`,
+  });
+
+  // /404.html (Vercel serves this automatically with HTTP 404 for unknown routes!)
   routes.push({
     outPath: '404.html',
     title: `404 Page Not Found — ${siteIdentity.name}`,

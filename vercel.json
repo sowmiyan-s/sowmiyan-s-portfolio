@@ -1,11 +1,18 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "redirects": [
+    { "source": "/insights", "destination": "/blog", "permanent": true },
+    { "source": "/insights/:slug", "destination": "/blog", "permanent": true },
+    { "source": "/project/guardrag", "destination": "/project/guard-rag", "permanent": true },
+    { "source": "/project/guard-rag-ai", "destination": "/project/guard-rag", "permanent": true },
+    { "source": "/project/GUARD-RAG", "destination": "/project/guard-rag", "permanent": true },
+    { "source": "/project/crewlyze-ai", "destination": "/project/crewlyze", "permanent": true },
+    { "source": "/project/weshare", "destination": "/project/we-share", "permanent": true },
+    { "source": "/project/we-share-app", "destination": "/project/we-share", "permanent": true },
+    { "source": "/project/We-Share", "destination": "/project/we-share", "permanent": true },
+    { "source": "/project/ML-WorkBench", "destination": "/project/ml-workbench", "permanent": true },
+    { "source": "/project/Email-Spam-Detection", "destination": "/project/email-spam-detection", "permanent": true }
   ],
   "headers": [
     {
